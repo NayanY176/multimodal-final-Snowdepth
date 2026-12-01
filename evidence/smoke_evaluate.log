@@ -1,0 +1,38 @@
+train=30 val=10 test=10 features=11
+/usr/local/lib/python3.12/dist-packages/numpy/lib/_function_base_impl.py:3037: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+/usr/local/lib/python3.12/dist-packages/numpy/lib/_function_base_impl.py:3038: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+
+reference rows (test n=10):
+  train_mean_predictor       RMSE 0.227 MAE 0.193 bias +0.102 R2 -0.253 corr nan
+
+method     cloud    RMSE     MAE    bias      R2   corr  CI cov
+concat      0.00   0.287   0.256  +0.228  -1.011   0.74    1.00
+concat      0.50   0.303   0.267  +0.236  -1.238   0.44    1.00
+concat      1.00   0.316   0.274  +0.243  -1.437   0.04    1.00
+moddrop     0.00   0.289   0.258  +0.231  -1.036   0.73    1.00
+moddrop     0.50   0.324   0.274  +0.266  -1.554   0.47    1.00
+moddrop     1.00   0.371   0.319  +0.311  -2.345   0.09    1.00
+smil        0.00   0.431   0.380  +0.380  -3.510   0.09    1.00
+smil        0.50   0.431   0.381  +0.381  -3.530   0.09    1.00
+smil        1.00   0.435   0.385  +0.385  -3.611  -0.06    1.00
+no_optical  0.00   0.323   0.279  +0.253  -1.541   0.12    1.00
+no_optical  0.50   0.323   0.279  +0.253  -1.541   0.12    1.00
+no_optical  1.00   0.323   0.279  +0.253  -1.541   0.12    1.00
+
+drop-one-modality RMSE (m):  none = all present
+method            None       sar   optical ancillary
+concat           0.287     0.295     0.316     0.293
+moddrop          0.289     0.321     0.371     0.307
+smil             0.431     0.434     0.437     0.432
+no_optical       0.323     0.330     0.323     0.327
+
+receipt: experiments/smoke_receipt.json  trace: experiments/smoke_trace.npz  v_max=2.458 (q=0.80) tolerance=0.2 m
+scenario                     PRED    REP  DEFER  FA gated  FA ungated  RMSE issued  detection
+clean                           9      0      1     0.778       0.800        0.438  -
+cloud_50                        5      3      2     0.875       0.800        0.466  cloud=1.00
+cloud_100                       0      9      1     0.778       0.800        0.442  cloud=1.00
+sar_fault_30                    7      0      3     0.714       0.700        0.413  sar_fault=1.00
+silent_optical_30               9      0      1     0.778       0.800        0.437  silent_optical=0.00
+compute: {'wall_seconds': 0.1, 'stage_seconds': {'load_data_s': 0.0, 'train_or_load_models_s': 0.0, 'cloud_sweep_s': 0.0, 'checker_gate_failure_injection_s': 0.0}, 'threads': 4, 'cpu_cores_available': 1, 'peak_rss_mb': 547.1, 'device': 'cpu', 'config': 'config/smoke.yaml', 'mode': 'evaluate'}

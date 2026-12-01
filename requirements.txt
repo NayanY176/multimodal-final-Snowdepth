@@ -1,0 +1,8 @@
+numpy
+pandas
+pyyaml
+torch
+pytest
+# optional, only for the legacy Idaho NetCDF configs (untested after the refactor):
+# xarray
+# netCDF4

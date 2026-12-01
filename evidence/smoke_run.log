@@ -1,0 +1,10 @@
+train=30 val=10 test=10 features=11
+
+receipt: experiments/smoke_receipt.json  trace: experiments/smoke_trace.npz  v_max=2.458 (q=0.80) tolerance=0.2 m
+scenario                     PRED    REP  DEFER  FA gated  FA ungated  RMSE issued  detection
+clean                           9      0      1     0.778       0.800        0.438  -
+cloud_50                        5      3      2     0.875       0.800        0.466  cloud=1.00
+cloud_100                       0      9      1     0.778       0.800        0.442  cloud=1.00
+sar_fault_30                    7      0      3     0.714       0.700        0.413  sar_fault=1.00
+silent_optical_30               9      0      1     0.778       0.800        0.437  silent_optical=0.00
+compute: {'wall_seconds': 1.2, 'stage_seconds': {'load_data_s': 0.0, 'train_or_load_models_s': 1.1, 'cloud_sweep_s': 0.0, 'checker_gate_failure_injection_s': 0.1}, 'threads': 4, 'cpu_cores_available': 1, 'peak_rss_mb': 623.0, 'device': 'cpu', 'config': 'config/smoke.yaml', 'mode': 'run'}

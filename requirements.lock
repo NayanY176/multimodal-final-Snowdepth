@@ -1,0 +1,6 @@
+# Versions the Progress Gate results were produced with (Python 3.12, CPU only)
+numpy==2.5.4
+pandas==3.0.6
+PyYAML==6.0.3
+pytest==9.2.0
+torch==2.15.0

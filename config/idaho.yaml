@@ -1,0 +1,28 @@
+# Full evaluation on the real Zenodo NetCDFs (record 10913396). Download them into data/raw/.
+# Verified on Cameron_2021-03-19.nc and Frasier_2021-03-19.nc (put both in data/raw/).
+# Train on one site, test on the other: change test_name_contains to ["Frasier"] for the reverse fold.
+name: idaho
+seed: 0
+seeds: [0, 1, 2, 3, 4]
+threads: 4
+data:
+  source: netcdf
+  glob: data/raw/*.nc
+  test_name_contains: ["Cameron"]    # hold out whole site-years (no spatial/temporal leakage)
+  max_samples_per_file: 50000
+  drop_wet: false
+  dims: {time: time, band: band, y: y, x: x}
+  lidar_window_hours: 24                       # S1 acquisitions within this window of the lidar flight get the label
+  lidar_dates: {}                              # default: read from each file's lidar-flight-time attribute
+model:
+  hidden: 32
+train:
+  epochs: 30
+  batch_size: 512
+  lr: 0.001
+  weight_decay: 0.0001
+  optical_drop_prob: 0.5
+eval:
+  methods: [concat, moddrop]
+  cloud_levels: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+out_dir: experiments

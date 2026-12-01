@@ -1,0 +1,37 @@
+# 50-sample synthetic pipeline test (5 sites x 10 samples; last site held out).
+name: smoke
+seed: 0
+seeds: [0]
+threads: 4
+data:
+  source: synthetic
+  n_sites: 5
+  samples_per_site: 10
+model:
+  hidden: 16
+train:
+  epochs: 5
+  batch_size: 16
+  lr: 0.003
+  weight_decay: 0.0001
+  optical_drop_prob: 0.5   # used by the 'moddrop' method only
+eval:
+  methods: [concat, moddrop, smil, no_optical]
+  cloud_levels: [0.0, 0.5, 1.0]
+out_dir: experiments
+smil:
+  missing_frac: 0.5
+  n_priors: 3
+  inner_lr: 0.01
+  kl_weight: 0.001
+system:
+  model: smil
+  tolerance: 0.2
+  receipt: experiments/smoke_receipt.json
+  trace: experiments/smoke_trace.npz
+  scenarios:
+    - {name: clean}
+    - {name: cloud_50, cloud: 0.5}
+    - {name: cloud_100, cloud: 1.0}
+    - {name: sar_fault_30, sar_fault: 0.3}
+    - {name: silent_optical_30, silent_optical: 0.3}
