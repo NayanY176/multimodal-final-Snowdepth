@@ -10,46 +10,53 @@ Evidence-bounded system: each (station, date) query goes through a deterministic
 | CPU smoke test | `python -m src run --config config/smoke.yaml --device cpu`; log: `evidence/smoke_run.log` |
 | Working data / replay pipeline | `src/data.py` (Alps table), cached checkpoints `experiments/cpu_*.pt`; replay reproduces the receipt hash |
 | End-to-end CPU baseline | `python -m src evaluate --config config/cpu.yaml --device cpu`; log: `evidence/cpu_evaluate.log` |
+| Five-fold H1/H2 evidence | `python -m src h1h2 --config config/h1h2.yaml --device cpu` → `experiments/h1h2_*.json` |
 | One checker | `src/checker.py` (+ `src/gate.py`, `src/system.py`) |
 | Preliminary receipt | `experiments/receipt.json` (+ `experiments/trace.npz`) |
 | One injected failure | `src/injection.py`; scenarios `cloud_*`, `sar_fault_20`, `silent_optical_30` in the receipt |
-| Measured runtime / memory | `experiments/compute.json` (training + evaluation), `experiments/compute_replay.json` (replay) |
+| Measured runtime / memory | `experiments/compute.json`, `experiments/h1h2_compute.json` |
 | Updated fallback plan | `PROGRESS_GATE_REPORT` (separate document) |
 
-## Reproduction gate
-    pip install -r requirements.txt
-    # download training_data.p (inside model_training.zip) from https://doi.org/10.5281/zenodo.13342108 into data/raw/
-    pytest -q
-    python -m src run      --config config/smoke.yaml --device cpu
-    python -m src evaluate --config config/cpu.yaml   --device cpu
-    python -m utilities.verification.validate --strict experiments/receipt.json
-`evaluate` reuses the cached checkpoints in `experiments/` (delete `experiments/cpu_*.pt` to retrain).
-`pytest -q` needs no dataset (it uses the synthetic smoke config).
+## Reproduction (clean checkout)
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+# download training_data.p (inside model_training.zip) from https://doi.org/10.5281/zenodo.13342108 into data/raw/
+pytest -q
+python -m src run      --config config/smoke.yaml --device cpu
+python -m src evaluate --config config/cpu.yaml   --device cpu
+python -m utilities.verification.validate --strict experiments/receipt.json
+# Full H1/H2 (5 folds × 5 seeds × 5 methods; ~1 h on 4 CPU threads, << 4 h budget):
+python -m src h1h2     --config config/h1h2.yaml  --device cpu
+```
+`evaluate` reuses cached `experiments/cpu_*.pt` (delete to retrain).
+`h1h2` writes fold-tagged checkpoints `experiments/h1h2_*_f{k}_s{s}.pt` and
+`experiments/h1h2_{raw,summary,smil_tune,compute}.json` plus per-fold receipts/traces.
+`pytest -q` needs no dataset (synthetic helpers).
 
 ## What the system does
 1. **Checker** (`src/checker.py`, deterministic, never sees labels): optical degradation d = 1 if any optical input
-   is missing; SAR valid = finite and inside limits fitted on training data; interval width <= v_max;
-   estimate and lower bound clipped at 0. v_max is tuned on a validation fold (fold 4), never on the test fold (fold 5).
-2. **Gate** (`src/gate.py`): PREDICT (optical and SAR pass), REPAIR (optical missing, SAR valid: the optical group is
-   masked and the model's missing-modality path is used), DEFER (SAR invalid, interval too wide, or any state not
-   listed: fail closed).
-3. **Claim**: `SnowDepthClaim` with location, estimate, interval, risk tier and provenance (dataset DOI and SHA-256,
-   row date and orbit, availability, config hash, action).
-4. **Receipt** (`experiments/receipt.json`): thresholds, per-scenario counts, task performance and policy metrics
-   (reported separately), obligation audit over issued claims, unwarranted claims, sample claims, and a trace hash.
-   `utilities/verification/validate.py` is this project's own strict validator (it re-derives the trace hash).
+   is missing **or** if optical is inconsistent with SAR/terrain/season (ridge residual > threshold fitted on
+   clean validation residuals — never on the silent_optical injection); SAR valid = finite and inside training limits;
+   interval width <= v_max; estimate/lower bound clipped at 0. A1: imputed optical embedding dim-std / effective
+   rank below fold-val floors → repair blocked. **All thresholds are refit per fold rotation on that rotation's
+   validation fold only** (rule: `val = ((test - 2) mod 5) + 1`).
+2. **Gate** (`src/gate.py`): PREDICT / REPAIR / DEFER (fail closed). Repair model is SMIL unless val-only tuning
+   finds SMIL worse than zero-fill at 100% optical loss, in which case Repair = moddrop (proposal fallback).
+3. **Models**: concat (zero-fill), moddrop, SMIL (val-tuned), gradient blending (Wang et al. 2020 adaptation),
+   no_optical. OGR, Gaussian NLL, and interval ECE reported per model / cloud level.
+4. **Receipt**: thresholds, checker outputs, counts, task/policy metrics, obligations O1–O7, trace hash.
+   `utilities/verification/validate.py` re-derives the trace hash.
 
 ## Failure injection (seeded, deterministic)
-`cloud` (optical inputs missing), `sar_fault` (SAR values far out of range), `silent_optical` (optical replaced by
-plausible "no snow" values: the checker cannot see this one; it produces the explicit unwarranted claims).
+`cloud`, `sar_fault`, `silent_optical` as before. Consistency check is the informative detector for silent corruption.
 
 ## Known limitations
 - "Optical" is snow-cover products (IMS binary mask and cumulative features), not raw Sentinel-2.
-- Cloud is injected as independent per-query loss of the whole optical group. Detection rates for `cloud` and
-  `sar_fault` are 1.0 by construction (NaN / extreme values); `silent_optical` is the informative test.
-- One held-out test fold, one validation fold, 3 seeds for the model sweep; the gate evaluation uses seed 0.
-- The "A1 embedding-collapse check", the optical consistency check, gradient blending, OGR, ECE/NLL are not built.
-- `src/checker.py` obligation O4 (provenance complete) is enforced by construction in `build_claims` and checked
-  by the validator, not by a runtime test on every query.
+- Cloud is injected as independent per-query loss of the whole optical group.
+- Optical consistency is a linear one-sided ridge residual; silent "no snow" often mimics natural no-snow.
+- GradBlend is a CPU-friendly adaptation (aux heads + overfitting-based blend weights on a train holdout), not a
+  line-by-line reimplementation of Wang et al.
+- OGR is defined as RMSE_test / RMSE_train under matched optical dropout (documented in `src/calibration.py`).
+- Issued-claim RMSE is on the gated subset only — do not compare it directly to full-population cloud-sweep RMSE.
 - The Idaho NetCDF configs (`config/idaho*.yaml`) are legacy and untested after the refactor.
-- SMIL is implemented from the paper's description (division of the prior mix by K is our deviation), untuned.

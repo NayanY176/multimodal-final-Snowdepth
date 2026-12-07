@@ -3,6 +3,8 @@ pandas
 pyyaml
 torch
 pytest
+# optional, for Progress Gate figures (utilities/figures/make_progress_gate_figures.py):
+# matplotlib
 # optional, only for the legacy Idaho NetCDF configs (untested after the refactor):
 # xarray
 # netCDF4

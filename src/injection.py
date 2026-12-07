@@ -1,9 +1,10 @@
 """Seeded failure injection on raw (unstandardised) queries. Deterministic for a given seed.
 
-cloud           : optical inputs become missing (NaN) for a fraction of queries (detectable)
+cloud           : optical inputs become missing (NaN) for a fraction of queries (detectable via d_missing)
 sar_fault       : SAR inputs set far outside limits for a fraction of queries (detectable)
-silent_optical  : optical inputs replaced by plausible 'no snow ever' values (NOT detectable by the checker;
-                  these are the explicit unwarranted-claim cases)
+silent_optical  : optical inputs replaced by plausible 'no snow ever' values (train-min of optical cols).
+                  Missing/SAR checks alone do not see this; the optical-consistency residual check may.
+                  The consistency detector is calibrated on CLEAN residuals, not on this injection.
 """
 import numpy as np
 

@@ -18,6 +18,7 @@
         "dataset_sha256": "synthetic",
         "date": "synthetic",
         "optical_available": true,
+        "optical_consistent": true,
         "orbit": 0,
         "repaired": false,
         "row_index": 0
@@ -28,23 +29,24 @@
     {
       "confidence_interval": [
         0.0,
-        2.4094
+        2.4424
       ],
-      "estimate_meters": 0.6472,
+      "estimate_meters": 0.6552,
       "location": {
         "lat": 0.0,
         "lon": 0.0,
         "station_id": 4
       },
       "provenance": {
-        "action": "PREDICT",
+        "action": "REPAIR",
         "config_sha256": "4dd4e72b24667cbf4356f3e9a25f42293db37a5d3151cf34cf3786cc55959e13",
         "dataset_doi": "synthetic",
         "dataset_sha256": "synthetic",
         "date": "synthetic",
         "optical_available": true,
+        "optical_consistent": false,
         "orbit": 0,
-        "repaired": false,
+        "repaired": true,
         "row_index": 1
       },
       "risk_tier": "medium",
@@ -53,23 +55,24 @@
     {
       "confidence_interval": [
         0.0,
-        2.3781
+        2.41
       ],
-      "estimate_meters": 0.635,
+      "estimate_meters": 0.6433,
       "location": {
         "lat": 0.0,
         "lon": 0.0,
         "station_id": 4
       },
       "provenance": {
-        "action": "PREDICT",
+        "action": "REPAIR",
         "config_sha256": "4dd4e72b24667cbf4356f3e9a25f42293db37a5d3151cf34cf3786cc55959e13",
         "dataset_doi": "synthetic",
         "dataset_sha256": "synthetic",
         "date": "synthetic",
         "optical_available": true,
+        "optical_consistent": false,
         "orbit": 0,
-        "repaired": false,
+        "repaired": true,
         "row_index": 2
       },
       "risk_tier": "medium",
@@ -78,9 +81,9 @@
     {
       "confidence_interval": [
         0.0,
-        2.4181
+        2.4424
       ],
-      "estimate_meters": 0.6453,
+      "estimate_meters": 0.6552,
       "location": {
         "lat": 0.0,
         "lon": 0.0,
@@ -92,10 +95,11 @@
         "dataset_doi": "synthetic",
         "dataset_sha256": "synthetic",
         "date": "synthetic",
-        "optical_available": false,
+        "optical_available": true,
+        "optical_consistent": false,
         "orbit": 0,
         "repaired": true,
-        "row_index": 2
+        "row_index": 1
       },
       "risk_tier": "medium",
       "type": "SnowDepthClaim"
@@ -103,9 +107,9 @@
     {
       "confidence_interval": [
         0.0,
-        2.4056
+        2.41
       ],
-      "estimate_meters": 0.6403,
+      "estimate_meters": 0.6433,
       "location": {
         "lat": 0.0,
         "lon": 0.0,
@@ -117,10 +121,11 @@
         "dataset_doi": "synthetic",
         "dataset_sha256": "synthetic",
         "date": "synthetic",
-        "optical_available": false,
+        "optical_available": true,
+        "optical_consistent": false,
         "orbit": 0,
         "repaired": true,
-        "row_index": 7
+        "row_index": 2
       },
       "risk_tier": "medium",
       "type": "SnowDepthClaim"
@@ -144,14 +149,17 @@
   },
   "known_limitations": [
     "optical group is snow-cover products (IMS binary mask and cumulative features), not raw Sentinel-2",
-    "silent optical corruption is not detected by the current checker (see unwarranted_claims)",
+    "optical consistency uses a linear ridge one-sided residual; silent 'no snow' often mimics natural no-snow, so detection at 1% clean FPR is partial (~0.2), not near 1.0",
+    "many consistency-flagged rows are deferred by v_max after repair (wide SMIL intervals), so Repair count << checker flags",
+    "A1 embed-collapse thresholds come from clean val repair-path embeddings; on this SMIL checkpoint they rarely fire",
+    "SMIL non-optical group embeddings in the receipt are obs-encoder views with other groups zeroed",
     "cloud is injected as independent per-query loss of the whole optical group",
-    "one held-out test fold; thresholds tuned on one validation fold"
+    "one held-out test fold; thresholds tuned on one validation fold; never on fold 5"
   ],
   "model": {
     "hidden": 16,
     "method": "smil",
-    "repair": "optical group masked; optical embedding imputed by the model's missing-modality path",
+    "repair": "optical group masked; optical embedding imputed by the model's missing-modality path; repair blocked if imputed optical embedding collapses (A1)",
     "seed": 0
   },
   "obligations": {
@@ -161,38 +169,91 @@
       "O2": "confidence-interval width <= v_max",
       "O3": "SAR inputs valid (finite and within limits)",
       "O4": "provenance complete",
-      "O5": "estimate and interval lower bound clipped at 0"
+      "O5": "estimate and interval lower bound clipped at 0",
+      "O6": "optical values consistent with SAR/terrain/season predictors, or the claim is marked as repaired",
+      "O7": "repaired optical embedding is non-collapsed (effective rank and dim-std above thresholds)"
     }
+  },
+  "policy_summary": {
+    "deferral_rate_clean": 0.1,
+    "false_flag_optical_inconsistent_on_clean": 0.2
   },
   "scenarios": {
     "clean": {
+      "checker": {
+        "embed_collapse_blocked": 0,
+        "optical_inconsistent": 2,
+        "optical_missing": 0,
+        "sar_invalid": 1
+      },
       "counts": {
         "DEFER": 1,
-        "PREDICT": 9,
-        "REPAIR": 0
+        "PREDICT": 7,
+        "REPAIR": 2
+      },
+      "embedding_metrics": {
+        "ancillary": {
+          "effective_rank": 1.0,
+          "mean_dim_std": 0.09400949295702532,
+          "mean_participation_ratio": 4.44514576868377,
+          "min_dim_std": 0.08948402327860645,
+          "n": 2
+        },
+        "observed": {
+          "effective_rank": 1.0,
+          "mean_dim_std": 0.11081958948514392,
+          "mean_participation_ratio": 4.298139588230156,
+          "min_dim_std": 0.08677271467833537,
+          "n": 2
+        },
+        "optical": {
+          "effective_rank": 0.0,
+          "mean_dim_std": 0.1219780642650038,
+          "mean_participation_ratio": 6.80078410195977,
+          "min_dim_std": 0.1219780642650038,
+          "n": 2
+        },
+        "sar": {
+          "effective_rank": 1.0,
+          "mean_dim_std": 0.08826121062621604,
+          "mean_participation_ratio": 3.7176166016209367,
+          "min_dim_std": 0.03502659037051586,
+          "n": 2
+        }
       },
       "injection": {},
       "policy": {
+        "deferral_rate": 0.1,
+        "embed_collapse_blocked": 0,
         "failure_detection_rate": {},
         "false_admission_rate_gated": 0.7777777777777778,
         "false_admission_rate_ungated": 0.8,
+        "false_flag_optical_inconsistent_on_clean_rows": 0.2,
         "issued_fraction": 0.9,
         "obligation_violations_among_issued": {
           "O1": 0,
           "O2": 0,
           "O3": 0,
           "O4": 0,
-          "O5": 0
+          "O5": 0,
+          "O6": 0,
+          "O7": 0
         },
-        "repair": null,
+        "repair": {
+          "n": 2,
+          "rmse_clean_same_rows": 0.6411298351979854,
+          "rmse_repaired": 0.6492993509901431,
+          "rmse_ungated_same_rows": 0.6411298351979854,
+          "share_within_tolerance": 0.0
+        },
         "unnecessary_deferral_share_of_deferrals": 0.0,
         "unnecessary_deferrals": 0
       },
       "task_performance_issued_claims": {
         "ci95_coverage": 1.0,
-        "mae": 0.38227884305848014,
+        "mae": 0.38409465220239425,
         "n": 9,
-        "rmse": 0.4376132164223398
+        "rmse": 0.4402817668415434
       },
       "unwarranted_claims": {
         "issued_with_injected_failure_not_flagged": 0,
@@ -201,33 +262,74 @@
       }
     },
     "cloud_100": {
+      "checker": {
+        "embed_collapse_blocked": 0,
+        "optical_inconsistent": 0,
+        "optical_missing": 10,
+        "sar_invalid": 1
+      },
       "counts": {
         "DEFER": 1,
         "PREDICT": 0,
         "REPAIR": 9
       },
+      "embedding_metrics": {
+        "ancillary": {
+          "effective_rank": 4.823673812422368,
+          "mean_dim_std": 0.0823295577157166,
+          "mean_participation_ratio": 4.051667431082089,
+          "min_dim_std": 0.04027402820643446,
+          "n": 9
+        },
+        "observed": {
+          "effective_rank": 4.9668088998021735,
+          "mean_dim_std": 0.11024775517340826,
+          "mean_participation_ratio": 4.316076769274115,
+          "min_dim_std": 0.045790436327278985,
+          "n": 9
+        },
+        "optical": {
+          "effective_rank": 0.0,
+          "mean_dim_std": 0.12197806426500381,
+          "mean_participation_ratio": 6.80078410195977,
+          "min_dim_std": 0.1219780642650038,
+          "n": 9
+        },
+        "sar": {
+          "effective_rank": 2.981014855291861,
+          "mean_dim_std": 0.10439429162780471,
+          "mean_participation_ratio": 4.1581989067965495,
+          "min_dim_std": 0.03502659037051586,
+          "n": 9
+        }
+      },
       "injection": {
         "cloud": 1.0
       },
       "policy": {
+        "deferral_rate": 0.1,
+        "embed_collapse_blocked": 0,
         "failure_detection_rate": {
           "cloud": 1.0
         },
         "false_admission_rate_gated": 0.7777777777777778,
         "false_admission_rate_ungated": 0.8,
+        "false_flag_optical_inconsistent_on_clean_rows": null,
         "issued_fraction": 0.9,
         "obligation_violations_among_issued": {
           "O1": 0,
           "O2": 0,
           "O3": 0,
           "O4": 0,
-          "O5": 0
+          "O5": 0,
+          "O6": 0,
+          "O7": 0
         },
         "repair": {
           "n": 9,
           "rmse_clean_same_rows": 0.4376132164223398,
           "rmse_repaired": 0.44187852480515516,
-          "rmse_ungated_same_rows": 0.4457775371075441,
+          "rmse_ungated_same_rows": 0.44577753770861583,
           "share_within_tolerance": 0.2222222222222222
         },
         "unnecessary_deferral_share_of_deferrals": 0.0,
@@ -246,33 +348,74 @@
       }
     },
     "cloud_50": {
+      "checker": {
+        "embed_collapse_blocked": 0,
+        "optical_inconsistent": 1,
+        "optical_missing": 5,
+        "sar_invalid": 1
+      },
       "counts": {
         "DEFER": 2,
-        "PREDICT": 5,
-        "REPAIR": 3
+        "PREDICT": 4,
+        "REPAIR": 4
+      },
+      "embedding_metrics": {
+        "ancillary": {
+          "effective_rank": 2.1288284532440223,
+          "mean_dim_std": 0.10379540402284279,
+          "mean_participation_ratio": 3.909119341013543,
+          "min_dim_std": 0.08948402327860645,
+          "n": 4
+        },
+        "observed": {
+          "effective_rank": 2.5922668596478404,
+          "mean_dim_std": 0.12904513096196238,
+          "mean_participation_ratio": 4.899255224672959,
+          "min_dim_std": 0.08677271467833537,
+          "n": 4
+        },
+        "optical": {
+          "effective_rank": 0.0,
+          "mean_dim_std": 0.1219780642650038,
+          "mean_participation_ratio": 6.80078410195977,
+          "min_dim_std": 0.1219780642650038,
+          "n": 4
+        },
+        "sar": {
+          "effective_rank": 1.4603266951534115,
+          "mean_dim_std": 0.12341602564225396,
+          "mean_participation_ratio": 4.524322784537844,
+          "min_dim_std": 0.03502659037051586,
+          "n": 4
+        }
       },
       "injection": {
         "cloud": 0.5
       },
       "policy": {
+        "deferral_rate": 0.2,
+        "embed_collapse_blocked": 0,
         "failure_detection_rate": {
           "cloud": 1.0
         },
         "false_admission_rate_gated": 0.875,
         "false_admission_rate_ungated": 0.8,
+        "false_flag_optical_inconsistent_on_clean_rows": null,
         "issued_fraction": 0.8,
         "obligation_violations_among_issued": {
           "O1": 0,
           "O2": 0,
           "O3": 0,
           "O4": 0,
-          "O5": 0
+          "O5": 0,
+          "O6": 0,
+          "O7": 0
         },
         "repair": {
-          "n": 3,
-          "rmse_clean_same_rows": 0.4649064050397586,
-          "rmse_repaired": 0.47183441408455457,
-          "rmse_ungated_same_rows": 0.47475049313647144,
+          "n": 4,
+          "rmse_clean_same_rows": 0.5165446786904523,
+          "rmse_repaired": 0.5229295824650372,
+          "rmse_ungated_same_rows": 0.5232169282889944,
           "share_within_tolerance": 0.0
         },
         "unnecessary_deferral_share_of_deferrals": 0.5,
@@ -280,9 +423,9 @@
       },
       "task_performance_issued_claims": {
         "ci95_coverage": 1.0,
-        "mae": 0.4210144840180874,
+        "mae": 0.42169519886374474,
         "n": 8,
-        "rmse": 0.4656491563228996
+        "rmse": 0.46659827745687715
       },
       "unwarranted_claims": {
         "issued_with_injected_failure_not_flagged": 0,
@@ -291,37 +434,84 @@
       }
     },
     "sar_fault_30": {
+      "checker": {
+        "embed_collapse_blocked": 0,
+        "optical_inconsistent": 1,
+        "optical_missing": 0,
+        "sar_invalid": 3
+      },
       "counts": {
         "DEFER": 3,
-        "PREDICT": 7,
-        "REPAIR": 0
+        "PREDICT": 6,
+        "REPAIR": 1
+      },
+      "embedding_metrics": {
+        "ancillary": {
+          "effective_rank": 3.7247220264576533,
+          "mean_dim_std": 0.08948403970583765,
+          "mean_participation_ratio": 3.7247220264576533,
+          "min_dim_std": 0.08948403970583765,
+          "n": 1
+        },
+        "observed": {
+          "effective_rank": 2.0689024456355662,
+          "mean_dim_std": 0.08677272731184835,
+          "mean_participation_ratio": 2.0689024456355662,
+          "min_dim_std": 0.08677272731184835,
+          "n": 1
+        },
+        "optical": {
+          "effective_rank": 6.80078410195977,
+          "mean_dim_std": 0.1219780642650038,
+          "mean_participation_ratio": 6.80078410195977,
+          "min_dim_std": 0.1219780642650038,
+          "n": 1
+        },
+        "sar": {
+          "effective_rank": 2.0777781499721306,
+          "mean_dim_std": 0.03502659331474923,
+          "mean_participation_ratio": 2.0777781499721306,
+          "min_dim_std": 0.03502659331474923,
+          "n": 1
+        }
       },
       "injection": {
         "sar_fault": 0.3
       },
       "policy": {
+        "deferral_rate": 0.3,
+        "embed_collapse_blocked": 0,
         "failure_detection_rate": {
           "sar_fault": 1.0
         },
         "false_admission_rate_gated": 0.7142857142857143,
         "false_admission_rate_ungated": 0.7,
+        "false_flag_optical_inconsistent_on_clean_rows": null,
         "issued_fraction": 0.7,
         "obligation_violations_among_issued": {
           "O1": 0,
           "O2": 0,
           "O3": 0,
           "O4": 0,
-          "O5": 0
+          "O5": 0,
+          "O6": 0,
+          "O7": 0
         },
-        "repair": null,
+        "repair": {
+          "n": 1,
+          "rmse_clean_same_rows": 0.6471937298774719,
+          "rmse_repaired": 0.6561043858528137,
+          "rmse_ungated_same_rows": 0.6471937298774719,
+          "share_within_tolerance": 0.0
+        },
         "unnecessary_deferral_share_of_deferrals": 0.0,
         "unnecessary_deferrals": 0
       },
       "task_performance_issued_claims": {
         "ci95_coverage": 1.0,
-        "mae": 0.3505743273666927,
+        "mae": 0.3518472782203129,
         "n": 7,
-        "rmse": 0.41348236483071704
+        "rmse": 0.41548369459575996
       },
       "unwarranted_claims": {
         "issued_with_injected_failure_not_flagged": 0,
@@ -330,47 +520,134 @@
       }
     },
     "silent_optical_30": {
+      "checker": {
+        "embed_collapse_blocked": 0,
+        "optical_inconsistent": 4,
+        "optical_missing": 0,
+        "sar_invalid": 1
+      },
       "counts": {
         "DEFER": 1,
-        "PREDICT": 9,
-        "REPAIR": 0
+        "PREDICT": 5,
+        "REPAIR": 4
+      },
+      "embedding_metrics": {
+        "ancillary": {
+          "effective_rank": 2.298710340805455,
+          "mean_dim_std": 0.09478858043851135,
+          "mean_participation_ratio": 4.503231361489145,
+          "min_dim_std": 0.0892580791309596,
+          "n": 4
+        },
+        "observed": {
+          "effective_rank": 2.7596369247099646,
+          "mean_dim_std": 0.1276114629552607,
+          "mean_participation_ratio": 4.674047763047323,
+          "min_dim_std": 0.08677271467833537,
+          "n": 4
+        },
+        "optical": {
+          "effective_rank": 0.0,
+          "mean_dim_std": 0.1219780642650038,
+          "mean_participation_ratio": 6.80078410195977,
+          "min_dim_std": 0.1219780642650038,
+          "n": 4
+        },
+        "sar": {
+          "effective_rank": 2.1010529970105143,
+          "mean_dim_std": 0.10597208011790658,
+          "mean_participation_ratio": 3.761320753812685,
+          "min_dim_std": 0.03502659037051586,
+          "n": 4
+        }
       },
       "injection": {
         "silent_optical": 0.3
       },
       "policy": {
+        "deferral_rate": 0.1,
+        "embed_collapse_blocked": 0,
         "failure_detection_rate": {
-          "silent_optical": 0.0
+          "silent_optical": 1.0
         },
         "false_admission_rate_gated": 0.7777777777777778,
         "false_admission_rate_ungated": 0.8,
+        "false_flag_optical_inconsistent_on_clean_rows": null,
         "issued_fraction": 0.9,
         "obligation_violations_among_issued": {
           "O1": 0,
           "O2": 0,
           "O3": 0,
           "O4": 0,
-          "O5": 0
+          "O5": 0,
+          "O6": 0,
+          "O7": 0
         },
-        "repair": null,
+        "repair": {
+          "n": 4,
+          "rmse_clean_same_rows": 0.535116943817453,
+          "rmse_repaired": 0.539770939657533,
+          "rmse_ungated_same_rows": 0.5340527934400131,
+          "share_within_tolerance": 0.25
+        },
         "unnecessary_deferral_share_of_deferrals": 0.0,
         "unnecessary_deferrals": 0
       },
       "task_performance_issued_claims": {
         "ci95_coverage": 1.0,
-        "mae": 0.38157686591148376,
+        "mae": 0.3846091992325253,
         "n": 9,
-        "rmse": 0.4370350669828997
+        "rmse": 0.44014619283957235
       },
       "unwarranted_claims": {
-        "issued_with_injected_failure_not_flagged": 2,
+        "issued_with_injected_failure_not_flagged": 0,
         "issued_wrong_total": 7,
-        "issued_wrong_with_undetected_silent_optical_corruption": 1
+        "issued_wrong_with_undetected_silent_optical_corruption": 0
       }
     }
   },
   "schema": "snowdepth-receipt/1",
   "thresholds": {
+    "embed_collapse_fpr_target": 0.01,
+    "embed_collapse_note": "min dim-std and participation-ratio = fpr-quantile of CLEAN val repair-path optical embeddings",
+    "embed_min_dim_std": 0.1219780642650038,
+    "embed_min_eff_rank": 6.80078410195977,
+    "opt_consist_coef": [
+      [
+        -0.0034725561563497213
+      ],
+      [
+        -0.0022947588537793892
+      ],
+      [
+        -0.00889027965072653
+      ],
+      [
+        0.00117788928591429
+      ]
+    ],
+    "opt_consist_fpr_target": 0.01,
+    "opt_consist_intercept": [
+      1.0592230140881957
+    ],
+    "opt_consist_opt_cols": [
+      4
+    ],
+    "opt_consist_pred_cols": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "opt_consist_pred_groups": [
+      "sar"
+    ],
+    "opt_consist_resid_max": 0.0,
+    "opt_consist_resid_scale": [
+      0.3977375229861282
+    ],
+    "opt_consist_score": "standardized_one_sided_l2",
+    "optical_consistency_note": "ridge fitted on train folds; score = standardized one-sided residual L2 (optical lower than SAR/terrain/season predict); resid_max = (1-fpr) quantile of CLEAN val scores; never trained on silent_optical injection",
     "sar_hi": [
       -8.96603012084961,
       -15.107255935668945,
@@ -392,6 +669,6 @@
     "file": "smoke_trace.npz",
     "n_queries": 10,
     "note": "hash covers action and reason arrays only (platform-independent)",
-    "sha256": "12a89d471ba607f4a22679d53c805005b9e17ba080578d26307da1d244bd77aa"
+    "sha256": "64c4f10bc8fd4ce16f50c33b5be7217894ef7be00b7f77852d4ba452b7402fe9"
   }
 }

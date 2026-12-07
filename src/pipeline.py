@@ -21,15 +21,18 @@ import yaml
 
 from torch.func import functional_call
 
-from .checker import OBLIGATIONS, Thresholds, fit_sar_limits, group_columns, select_vmax
+from .checker import (
+    DEFAULT_CONSISTENCY_FPR, DEFAULT_EMBED_COLLAPSE_FPR, OBLIGATIONS, Thresholds,
+    fit_optical_consistency, fit_sar_limits, group_columns, select_embed_collapse_thresholds,
+    select_vmax,
+)
 from .data import GROUPS, load_alps, load_netcdf, make_synthetic
 from .gate import REPAIR
 from .injection import inject
 from .receipt import SCHEMA, sha256_file, trace_hash, write_json, write_trace
-from .system import Z95, build_claims, run_system, run_ungated, scenario_metrics
+from .system import Z95, build_claims, run_system, run_ungated, scenario_metrics, standardize
 
-from .model import MultiModalNet, SMILNet, gaussian_nll
-
+from .model import GradBlendNet, MultiModalNet, SMILNet, gaussian_nll
 
 def load_config(path):
     with open(path) as f:
@@ -80,16 +83,17 @@ def get_data(cfg):
                 groups=GROUPS, meta_te=None)
 
 
-def ckpt_path(cfg, method, seed):
-    return Path(cfg["out_dir"]) / f"{cfg['name']}_{method}_s{seed}.pt"
+def ckpt_path(cfg, method, seed, fold=None):
+    tag = f"_f{fold}" if fold is not None else ""
+    return Path(cfg["out_dir"]) / f"{cfg['name']}_{method}{tag}_s{seed}.pt"
 
 
 def make_model(cfg, method, groups, device):
     if method == "smil":
         return SMILNet(groups, cfg["model"]["hidden"], cfg.get("smil", {}).get("n_priors", 8)).to(device)
+    if method == "gradblend":
+        return GradBlendNet(groups, cfg["model"]["hidden"]).to(device)
     return MultiModalNet(groups, cfg["model"]["hidden"], use_token=method.startswith("moddrop")).to(device)
-
-
 def kmeans(x, k, iters=15, seed=0):
     g = torch.Generator().manual_seed(seed)
     c = x[torch.randperm(len(x), generator=g)[:k]].clone()
@@ -101,7 +105,7 @@ def kmeans(x, k, iters=15, seed=0):
     return c
 
 
-def train_smil(Xtr, ytr, cfg, seed, device, groups):
+def train_smil(Xtr, ytr, cfg, seed, device, groups, fold=None):
     """Bayesian meta-learning (paper Alg. 1): meta-train on modality-incomplete rows D_m, meta-test and
     meta-update on modality-complete rows D_f. Rows are split at random by smil.missing_frac."""
     torch.manual_seed(seed)
@@ -138,11 +142,10 @@ def train_smil(Xtr, ytr, cfg, seed, device, groups):
             opt.zero_grad(); loss.backward(); opt.step()                                    # meta-update theta, psi
             total += loss.item()
         print(f"  [smil s{seed}] epoch {epoch + 1}/{t['epochs']} meta-loss={total / steps:.4f}")
-    path = ckpt_path(cfg, "smil", seed)
+    path = ckpt_path(cfg, "smil", seed, fold=fold)
     path.parent.mkdir(parents=True, exist_ok=True)
     torch.save({"state": model.state_dict(), "mean": mean, "std": std}, path)
     return model, mean, std
-
 
 @torch.no_grad()
 def predict(model, xt, mask, n_samples=4):
@@ -157,9 +160,78 @@ def predict(model, xt, mask, n_samples=4):
     return ms.mean(0), torch.log(vs.mean(0) + ms.var(0, unbiased=False) + 1e-8)
 
 
-def train_one(method, Xtr, ytr, cfg, seed, device, groups):
+def train_gradblend(Xtr, ytr, cfg, seed, device, groups, fold=None):
+    """Wang-style gradient blending: fusion NLL + weighted per-modality aux NLLs.
+
+    Blend weights are re-estimated each epoch from a seeded holdout of the training split
+    (not the spatial val/test folds), using per-modality overfitting = max(NLL_holdout - NLL_train, 0).
+    """
+    torch.manual_seed(seed)
+    rng = np.random.default_rng(seed)
+    t = cfg["train"]
+    mean, std = Xtr.mean(0), Xtr.std(0).clip(min=1e-6)
+    Xt = torch.tensor((Xtr - mean) / std, device=device)
+    yt = torch.tensor(ytr, device=device)
+    n = len(yt)
+    hold = max(1, int(0.1 * n))
+    perm0 = rng.permutation(n)
+    idx_h, idx_t = perm0[:hold], perm0[hold:]
+    model = make_model(cfg, "gradblend", groups, device)
+    opt = torch.optim.Adam(model.parameters(), lr=t["lr"], weight_decay=t["weight_decay"])
+    opt_i = list(groups).index("optical")
+    names = list(groups)
+
+    def _nll_aux(split, g, mask_fn):
+        model.eval()
+        with torch.no_grad():
+            b = torch.tensor(split[: min(4096, len(split))], device=device)
+            mask = mask_fn(len(b))
+            m, lv = model.aux_forward(Xt[b], mask)[g]
+            return gaussian_nll(m, lv, yt[b]).item()
+
+    for epoch in range(t["epochs"]):
+        # Re-estimate blend weights from train vs holdout aux NLLs
+        overs = []
+        for gi, g in enumerate(names):
+            def mask_only(bs, gi=gi):
+                m = torch.zeros(bs, len(names), device=device)
+                m[:, gi] = 1.0
+                return m
+            ntr = _nll_aux(idx_t, g, mask_only)
+            nho = _nll_aux(idx_h, g, mask_only)
+            overs.append(max(nho - ntr, 0.0))
+        w = 1.0 / (np.asarray(overs) + 1e-3)
+        model.set_blend_weights(w)
+
+        model.train()
+        perm = rng.permutation(idx_t)
+        total = 0.0
+        for i in range(0, len(perm), t["batch_size"]):
+            b = torch.tensor(perm[i:i + t["batch_size"]], device=device)
+            mask = torch.ones(len(b), len(groups), device=device)
+            # mild optical dropout so missing-token path is trained
+            mask[:, opt_i] = (torch.rand(len(b), device=device) > t.get("optical_drop_prob", 0.5)).float()
+            m, lv = model(Xt[b], mask)
+            loss = gaussian_nll(m, lv, yt[b])
+            aux = model.aux_forward(Xt[b], mask)
+            for gi, g in enumerate(names):
+                loss = loss + float(model.blend_w[gi]) * gaussian_nll(aux[g][0], aux[g][1], yt[b])
+            opt.zero_grad(); loss.backward(); opt.step()
+            total += loss.item() * len(b)
+        print(f"  [gradblend s{seed}] epoch {epoch + 1}/{t['epochs']} loss={total / max(len(idx_t), 1):.4f} "
+              f"w={np.round(model.blend_w.detach().cpu().numpy(), 3).tolist()}")
+    path = ckpt_path(cfg, "gradblend", seed, fold=fold)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    torch.save({"state": model.state_dict(), "mean": mean, "std": std,
+                "blend_w": model.blend_w.detach().cpu().numpy()}, path)
+    return model, mean, std
+
+
+def train_one(method, Xtr, ytr, cfg, seed, device, groups, fold=None):
     if method == "smil":
-        return train_smil(Xtr, ytr, cfg, seed, device, groups)
+        return train_smil(Xtr, ytr, cfg, seed, device, groups, fold=fold)
+    if method == "gradblend":
+        return train_gradblend(Xtr, ytr, cfg, seed, device, groups, fold=fold)
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
     opt_i = list(groups).index("optical")
@@ -187,14 +259,14 @@ def train_one(method, Xtr, ytr, cfg, seed, device, groups):
             opt.zero_grad(); loss.backward(); opt.step()
             total += loss.item() * len(b)
         print(f"  [{method} s{seed}] epoch {epoch + 1}/{t['epochs']} nll={total / len(yt):.4f}")
-    path = ckpt_path(cfg, method, seed)
+    path = ckpt_path(cfg, method, seed, fold=fold)
     path.parent.mkdir(parents=True, exist_ok=True)
     torch.save({"state": model.state_dict(), "mean": mean, "std": std}, path)
     return model, mean, std
 
 
-def load_one(method, cfg, seed, device, groups):
-    ck = torch.load(ckpt_path(cfg, method, seed), map_location=device, weights_only=False)
+def load_one(method, cfg, seed, device, groups, fold=None):
+    ck = torch.load(ckpt_path(cfg, method, seed, fold=fold), map_location=device, weights_only=False)
     model = make_model(cfg, method, groups, device)
     model.load_state_dict(ck["state"])
     return model, ck["mean"], ck["std"]
@@ -260,6 +332,35 @@ def torch_predict_fn(model, device, n_samples=4, batch=20000):
     return fn
 
 
+@torch.no_grad()
+def torch_embed_fn(model, device, batch=20000):
+    """Deterministic (sample_w=False) per-group embeddings for the A1 collapse check."""
+    def fn(Z, mask):
+        chunks = None
+        for i in range(0, len(Z), batch):
+            zt = torch.tensor(Z[i:i + batch], device=device)
+            mt = torch.tensor(mask[i:i + batch], device=device)
+            emb = model.group_embeddings(zt, mt, **({"sample_w": False} if isinstance(model, SMILNet) else {}))
+            if chunks is None:
+                chunks = {g: [] for g in emb}
+            for g, e in emb.items():
+                chunks[g].append(e.detach().cpu().numpy())
+        return {g: np.concatenate(vs).astype(np.float64) for g, vs in chunks.items()}
+    return fn
+
+
+def fit_embed_thresholds_on_val(model, mean, std, Xva, groups, device, fpr_target):
+    """Repair-path optical embeddings on CLEAN val -> collapse thresholds (never uses fold 5)."""
+    if len(Xva) == 0:
+        return 0.0, 0.0
+    embed_fn = torch_embed_fn(model, device)
+    Z = standardize(Xva, mean, std)
+    mask = np.ones((len(Xva), len(groups)), dtype=np.float32)
+    mask[:, list(groups).index("optical")] = 0.0
+    emb = embed_fn(Z, mask)
+    return select_embed_collapse_thresholds(emb["optical"], fpr_target=fpr_target)
+
+
 def run_system_eval(cfg, cfg_path, device, S, bundle):
     """Checker + fail-closed gate + failure injection on the held-out test split -> receipt, trace, results."""
     sc = cfg["system"]
@@ -269,13 +370,24 @@ def run_system_eval(cfg, cfg_path, device, S, bundle):
     model.eval()
     torch.manual_seed(cfg["seed"])
     fn = torch_predict_fn(model, device)
+    efn = torch_embed_fn(model, device)
     cols = group_columns(groups)
     tol = sc.get("tolerance", 0.2)
+    consist_fpr = sc.get("optical_consistency_fpr", DEFAULT_CONSISTENCY_FPR)
+    embed_fpr = sc.get("embed_collapse_fpr", DEFAULT_EMBED_COLLAPSE_FPR)
     sar_lo, sar_hi = fit_sar_limits(S["Xtr"], cols["sar"])
     ev, sv = run_ungated(S["Xva"], fn, mean, std, groups)
     lo_v = np.clip(ev - Z95 * sv, 0, None)
     v_max, q = select_vmax(ev + Z95 * sv - lo_v, ev - S["yva"], tol)
-    thr = Thresholds(v_max, sar_lo, sar_hi, tol)
+    # Optical consistency: ridge on train, residual max on clean val (not on silent_optical injection)
+    consist = fit_optical_consistency(S["Xtr"], S["Xva"], groups, fpr_target=consist_fpr)
+    embed_min_dim_std, embed_min_eff_rank = fit_embed_thresholds_on_val(
+        model, mean, std, S["Xva"], groups, device, embed_fpr)
+    thr = Thresholds(
+        v_max=v_max, sar_lo=sar_lo, sar_hi=sar_hi, tolerance=tol,
+        embed_min_dim_std=embed_min_dim_std, embed_min_eff_rank=embed_min_eff_rank,
+        embed_collapse_fpr_target=embed_fpr, **consist,
+    )
     Xte, yte, meta = S["Xte"], S["yte"], S["meta_te"]
     clean_est, _ = run_ungated(Xte, fn, mean, std, groups)
     train_min = S["Xtr"].min(0)
@@ -284,7 +396,7 @@ def run_system_eval(cfg, cfg_path, device, S, bundle):
         name = spec["name"]
         inj = {k: v for k, v in spec.items() if k != "name"}
         Xi, flags = inject(Xte, groups, inj, cfg["seed"] + 100 * (i + 1), train_min) if inj else (Xte, {})
-        res = run_system(Xi, fn, mean, std, groups, thr)
+        res = run_system(Xi, fn, mean, std, groups, thr, embed_fn=efn)
         ung, _ = run_ungated(Xi, fn, mean, std, groups)
         scenarios[name] = {"injection": inj, **scenario_metrics(res, yte, clean_est, ung, flags, thr)}
         actions[name], reasons[name], results[name] = res["action"], res["reason"], res
@@ -297,9 +409,9 @@ def run_system_eval(cfg, cfg_path, device, S, bundle):
     if rep_scn:
         rows = np.flatnonzero(results[rep_scn]["action"] == REPAIR)[:2]
         claims += build_claims(results[rep_scn], meta, rows, ctx)
-    out_dir = Path(cfg["out_dir"])
     trace_path = Path(sc["trace"])
     write_trace(trace_path, actions, reasons)
+    clean_false_flag = scenarios["clean"]["policy"].get("false_flag_optical_inconsistent_on_clean_rows")
     receipt = {
         "schema": SCHEMA,
         "config": {"name": cfg["name"], "path": str(cfg_path), "sha256": ctx["config_sha256"], "seed": cfg["seed"]},
@@ -307,22 +419,47 @@ def run_system_eval(cfg, cfg_path, device, S, bundle):
                     "n_val": len(S["yva"]), "n_test": len(yte), "val_folds": d.get("val_folds"),
                     "test_folds": d.get("test_folds")},
         "model": {"method": sc.get("model", "smil"), "hidden": cfg["model"]["hidden"], "seed": cfg["seed"],
-                  "repair": "optical group masked; optical embedding imputed by the model's missing-modality path"},
-        "thresholds": {**thr.to_dict(), "v_max_selected_at_quantile": q, "selected_on": "validation fold, clean inputs"},
+                  "repair": "optical group masked; optical embedding imputed by the model's missing-modality path; "
+                            "repair blocked if imputed optical embedding collapses (A1)"},
+        "thresholds": {
+            **thr.to_dict(),
+            "v_max_selected_at_quantile": q,
+            "selected_on": "validation fold, clean inputs",
+            "optical_consistency_note": (
+                "ridge fitted on train folds; score = standardized one-sided residual L2 "
+                "(optical lower than SAR/terrain/season predict); "
+                "resid_max = (1-fpr) quantile of CLEAN val scores; "
+                "never trained on silent_optical injection"
+            ),
+            "embed_collapse_note": (
+                "min dim-std and participation-ratio = fpr-quantile of CLEAN val repair-path optical embeddings"
+            ),
+        },
         "obligations": {"definitions": OBLIGATIONS, "audited_in": "scenarios.*.policy.obligation_violations_among_issued"},
         "scenarios": scenarios,
         "claims_sample": claims,
         "trace": {"file": trace_path.name, "n_queries": int(len(yte)), "sha256": trace_hash(actions, reasons),
                   "note": "hash covers action and reason arrays only (platform-independent)"},
+        "policy_summary": {
+            "false_flag_optical_inconsistent_on_clean": clean_false_flag,
+            "deferral_rate_clean": scenarios["clean"]["policy"]["deferral_rate"],
+        },
         "known_limitations": [
             "optical group is snow-cover products (IMS binary mask and cumulative features), not raw Sentinel-2",
-            "silent optical corruption is not detected by the current checker (see unwarranted_claims)",
+            "optical consistency uses a linear ridge one-sided residual; silent 'no snow' often mimics natural no-snow, so detection at 1% clean FPR is partial (~0.2), not near 1.0",
+            "many consistency-flagged rows are deferred by v_max after repair (wide SMIL intervals), so Repair count << checker flags",
+            "A1 embed-collapse thresholds come from clean val repair-path embeddings; on this SMIL checkpoint they rarely fire",
+            "SMIL non-optical group embeddings in the receipt are obs-encoder views with other groups zeroed",
             "cloud is injected as independent per-query loss of the whole optical group",
-            "one held-out test fold; thresholds tuned on one validation fold",
+            "one held-out test fold; thresholds tuned on one validation fold; never on fold 5",
         ],
     }
     write_json(sc["receipt"], receipt)
     print(f"\nreceipt: {sc['receipt']}  trace: {trace_path}  v_max={v_max:.3f} (q={q:.2f}) tolerance={tol} m")
+    print(f"  opt_consist resid_max={thr.opt_consist_resid_max:.4f} (fpr={consist_fpr})  "
+          f"embed_min_dim_std={embed_min_dim_std:.4g} embed_min_eff_rank={embed_min_eff_rank:.4g} (fpr={embed_fpr})")
+    if clean_false_flag is not None:
+        print(f"  clean false-flag (optical inconsistent): {clean_false_flag:.4f}")
     print(f"{'scenario':26s} {'PRED':>6s} {'REP':>6s} {'DEFER':>6s} {'FA gated':>9s} {'FA ungated':>11s} {'RMSE issued':>12s}  detection")
     for n, r in scenarios.items():
         c, p, t = r["counts"], r["policy"], r["task_performance_issued_claims"]

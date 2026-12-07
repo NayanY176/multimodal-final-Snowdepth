@@ -1,0 +1,1364 @@
+=== SMIL tuning on val fold 4 (test fold 5 held out) ===
+  [smil s0] epoch 1/10 meta-loss=-0.4184
+  [smil s0] epoch 2/10 meta-loss=-1.2487
+  [smil s0] epoch 3/10 meta-loss=-1.3887
+  [smil s0] epoch 4/10 meta-loss=-1.4427
+  [smil s0] epoch 5/10 meta-loss=-1.4776
+  [smil s0] epoch 6/10 meta-loss=-1.4783
+  [smil s0] epoch 7/10 meta-loss=-1.5101
+  [smil s0] epoch 8/10 meta-loss=-1.5188
+  [smil s0] epoch 9/10 meta-loss=-1.5487
+  [smil s0] epoch 10/10 meta-loss=-1.5328
+  [smil tune] {'kl_weight': 0.0001, 'n_priors': 4, 'missing_frac': 0.5} val_rmse@0=0.398 @1=0.510 score=0.652
+  [smil s0] epoch 1/10 meta-loss=-0.4280
+  [smil s0] epoch 2/10 meta-loss=-1.3036
+  [smil s0] epoch 3/10 meta-loss=-1.4067
+  [smil s0] epoch 4/10 meta-loss=-1.4620
+  [smil s0] epoch 5/10 meta-loss=-1.4921
+  [smil s0] epoch 6/10 meta-loss=-1.4859
+  [smil s0] epoch 7/10 meta-loss=-1.5204
+  [smil s0] epoch 8/10 meta-loss=-1.5329
+  [smil s0] epoch 9/10 meta-loss=-1.5476
+  [smil s0] epoch 10/10 meta-loss=-1.5402
+  [smil tune] {'kl_weight': 0.0001, 'n_priors': 8, 'missing_frac': 0.5} val_rmse@0=0.397 @1=0.519 score=0.657
+  [smil s0] epoch 1/10 meta-loss=-0.4182
+  [smil s0] epoch 2/10 meta-loss=-1.2250
+  [smil s0] epoch 3/10 meta-loss=-1.3698
+  [smil s0] epoch 4/10 meta-loss=-1.4214
+  [smil s0] epoch 5/10 meta-loss=-1.4520
+  [smil s0] epoch 6/10 meta-loss=-1.4401
+  [smil s0] epoch 7/10 meta-loss=-1.4819
+  [smil s0] epoch 8/10 meta-loss=-1.5058
+  [smil s0] epoch 9/10 meta-loss=-1.5327
+  [smil s0] epoch 10/10 meta-loss=-1.5213
+  [smil tune] {'kl_weight': 0.001, 'n_priors': 4, 'missing_frac': 0.5} val_rmse@0=0.401 @1=0.503 score=0.653
+  [smil s0] epoch 1/10 meta-loss=-0.4273
+  [smil s0] epoch 2/10 meta-loss=-1.2929
+  [smil s0] epoch 3/10 meta-loss=-1.3995
+  [smil s0] epoch 4/10 meta-loss=-1.4554
+  [smil s0] epoch 5/10 meta-loss=-1.4862
+  [smil s0] epoch 6/10 meta-loss=-1.4897
+  [smil s0] epoch 7/10 meta-loss=-1.5095
+  [smil s0] epoch 8/10 meta-loss=-1.5273
+  [smil s0] epoch 9/10 meta-loss=-1.5392
+  [smil s0] epoch 10/10 meta-loss=-1.5348
+  [smil tune] {'kl_weight': 0.001, 'n_priors': 8, 'missing_frac': 0.5} val_rmse@0=0.396 @1=0.513 score=0.653
+  [smil s0] epoch 1/10 meta-loss=-0.4150
+  [smil s0] epoch 2/10 meta-loss=-1.1953
+  [smil s0] epoch 3/10 meta-loss=-1.3537
+  [smil s0] epoch 4/10 meta-loss=-1.4040
+  [smil s0] epoch 5/10 meta-loss=-1.4359
+  [smil s0] epoch 6/10 meta-loss=-1.4142
+  [smil s0] epoch 7/10 meta-loss=-1.4543
+  [smil s0] epoch 8/10 meta-loss=-1.4833
+  [smil s0] epoch 9/10 meta-loss=-1.5114
+  [smil s0] epoch 10/10 meta-loss=-1.4997
+  [smil tune] {'kl_weight': 0.01, 'n_priors': 4, 'missing_frac': 0.5} val_rmse@0=0.406 @1=0.516 score=0.664
+  [smil s0] epoch 1/10 meta-loss=-0.4251
+  [smil s0] epoch 2/10 meta-loss=-1.2773
+  [smil s0] epoch 3/10 meta-loss=-1.3865
+  [smil s0] epoch 4/10 meta-loss=-1.4420
+  [smil s0] epoch 5/10 meta-loss=-1.4703
+  [smil s0] epoch 6/10 meta-loss=-1.4433
+  [smil s0] epoch 7/10 meta-loss=-1.4883
+  [smil s0] epoch 8/10 meta-loss=-1.5067
+  [smil s0] epoch 9/10 meta-loss=-1.5119
+  [smil s0] epoch 10/10 meta-loss=-1.5020
+  [smil tune] {'kl_weight': 0.01, 'n_priors': 8, 'missing_frac': 0.5} val_rmse@0=0.404 @1=0.521 score=0.665
+  [concat s0] epoch 1/10 nll=-1.0480
+  [concat s0] epoch 2/10 nll=-1.4896
+  [concat s0] epoch 3/10 nll=-1.5383
+  [concat s0] epoch 4/10 nll=-1.5620
+  [concat s0] epoch 5/10 nll=-1.5782
+  [concat s0] epoch 6/10 nll=-1.5929
+  [concat s0] epoch 7/10 nll=-1.6021
+  [concat s0] epoch 8/10 nll=-1.6102
+  [concat s0] epoch 9/10 nll=-1.6255
+  [concat s0] epoch 10/10 nll=-1.6296
+  [moddrop s0] epoch 1/10 nll=-0.9282
+  [moddrop s0] epoch 2/10 nll=-1.3917
+  [moddrop s0] epoch 3/10 nll=-1.4442
+  [moddrop s0] epoch 4/10 nll=-1.4731
+  [moddrop s0] epoch 5/10 nll=-1.4879
+  [moddrop s0] epoch 6/10 nll=-1.4972
+  [moddrop s0] epoch 7/10 nll=-1.5105
+  [moddrop s0] epoch 8/10 nll=-1.5195
+  [moddrop s0] epoch 9/10 nll=-1.5233
+  [moddrop s0] epoch 10/10 nll=-1.5368
+  [smil s0] epoch 1/10 meta-loss=-0.4184
+  [smil s0] epoch 2/10 meta-loss=-1.2487
+  [smil s0] epoch 3/10 meta-loss=-1.3887
+  [smil s0] epoch 4/10 meta-loss=-1.4427
+  [smil s0] epoch 5/10 meta-loss=-1.4776
+  [smil s0] epoch 6/10 meta-loss=-1.4783
+  [smil s0] epoch 7/10 meta-loss=-1.5101
+  [smil s0] epoch 8/10 meta-loss=-1.5188
+  [smil s0] epoch 9/10 meta-loss=-1.5487
+  [smil s0] epoch 10/10 meta-loss=-1.5328
+  chosen SMIL hypers: {'kl_weight': 0.0001, 'n_priors': 4, 'missing_frac': 0.5}
+  Repair path: smil (smil_val_rmse_p1 <= concat_val_rmse_p1)
+
+=== rotation test=1 val=5 train=[2, 3, 4] ===
+  [concat s0] epoch 1/10 nll=-1.0298
+  [concat s0] epoch 2/10 nll=-1.4694
+  [concat s0] epoch 3/10 nll=-1.5156
+  [concat s0] epoch 4/10 nll=-1.5378
+  [concat s0] epoch 5/10 nll=-1.5553
+  [concat s0] epoch 6/10 nll=-1.5722
+  [concat s0] epoch 7/10 nll=-1.5795
+  [concat s0] epoch 8/10 nll=-1.5912
+  [concat s0] epoch 9/10 nll=-1.6022
+  [concat s0] epoch 10/10 nll=-1.6130
+  [moddrop s0] epoch 1/10 nll=-0.9173
+  [moddrop s0] epoch 2/10 nll=-1.3745
+  [moddrop s0] epoch 3/10 nll=-1.4285
+  [moddrop s0] epoch 4/10 nll=-1.4519
+  [moddrop s0] epoch 5/10 nll=-1.4685
+  [moddrop s0] epoch 6/10 nll=-1.4769
+  [moddrop s0] epoch 7/10 nll=-1.4940
+  [moddrop s0] epoch 8/10 nll=-1.4998
+  [moddrop s0] epoch 9/10 nll=-1.5092
+  [moddrop s0] epoch 10/10 nll=-1.5205
+  [smil s0] epoch 1/10 meta-loss=-0.4124
+  [smil s0] epoch 2/10 meta-loss=-1.2531
+  [smil s0] epoch 3/10 meta-loss=-1.3639
+  [smil s0] epoch 4/10 meta-loss=-1.4208
+  [smil s0] epoch 5/10 meta-loss=-1.4099
+  [smil s0] epoch 6/10 meta-loss=-1.4383
+  [smil s0] epoch 7/10 meta-loss=-1.4765
+  [smil s0] epoch 8/10 meta-loss=-1.4977
+  [smil s0] epoch 9/10 meta-loss=-1.4902
+  [smil s0] epoch 10/10 meta-loss=-1.5200
+  [gradblend s0] epoch 1/10 loss=-0.9404 w=[0.24199999868869781, 0.19900000095367432, 0.2290000021457672, 0.16300000250339508, 0.16699999570846558]
+  [gradblend s0] epoch 2/10 loss=-1.8232 w=[0.007000000216066837, 0.004999999888241291, 0.32899999618530273, 0.32899999618530273, 0.32899999618530273]
+  [gradblend s0] epoch 3/10 loss=-1.8269 w=[0.009999999776482582, 0.006000000052154064, 0.02800000086426735, 0.4779999852180481, 0.4779999852180481]
+  [gradblend s0] epoch 4/10 loss=-1.8508 w=[0.009999999776482582, 0.007000000216066837, 0.01600000075995922, 0.48399999737739563, 0.48399999737739563]
+  [gradblend s0] epoch 5/10 loss=-1.8754 w=[0.010999999940395355, 0.006000000052154064, 0.013000000268220901, 0.48500001430511475, 0.48500001430511475]
+  [gradblend s0] epoch 6/10 loss=-1.8894 w=[0.009999999776482582, 0.006000000052154064, 0.014999999664723873, 0.48500001430511475, 0.48500001430511475]
+  [gradblend s0] epoch 7/10 loss=-1.8961 w=[0.012000000104308128, 0.006000000052154064, 0.014999999664723873, 0.4830000102519989, 0.4830000102519989]
+  [gradblend s0] epoch 8/10 loss=-1.9091 w=[0.009999999776482582, 0.006000000052154064, 0.013000000268220901, 0.4860000014305115, 0.4860000014305115]
+  [gradblend s0] epoch 9/10 loss=-1.9167 w=[0.010999999940395355, 0.007000000216066837, 0.013000000268220901, 0.48500001430511475, 0.48500001430511475]
+  [gradblend s0] epoch 10/10 loss=-1.9244 w=[0.009999999776482582, 0.006000000052154064, 0.014999999664723873, 0.48500001430511475, 0.48500001430511475]
+  [no_optical s0] epoch 1/10 nll=-0.8386
+  [no_optical s0] epoch 2/10 nll=-1.3138
+  [no_optical s0] epoch 3/10 nll=-1.3691
+  [no_optical s0] epoch 4/10 nll=-1.3976
+  [no_optical s0] epoch 5/10 nll=-1.4162
+  [no_optical s0] epoch 6/10 nll=-1.4282
+  [no_optical s0] epoch 7/10 nll=-1.4374
+  [no_optical s0] epoch 8/10 nll=-1.4474
+  [no_optical s0] epoch 9/10 nll=-1.4572
+  [no_optical s0] epoch 10/10 nll=-1.4619
+  [concat s1] epoch 1/10 nll=-0.9470
+  [concat s1] epoch 2/10 nll=-1.4511
+  [concat s1] epoch 3/10 nll=-1.4992
+  [concat s1] epoch 4/10 nll=-1.5272
+  [concat s1] epoch 5/10 nll=-1.5504
+  [concat s1] epoch 6/10 nll=-1.5674
+  [concat s1] epoch 7/10 nll=-1.5776
+  [concat s1] epoch 8/10 nll=-1.5897
+  [concat s1] epoch 9/10 nll=-1.6021
+  [concat s1] epoch 10/10 nll=-1.6104
+  [moddrop s1] epoch 1/10 nll=-0.8260
+  [moddrop s1] epoch 2/10 nll=-1.3372
+  [moddrop s1] epoch 3/10 nll=-1.4021
+  [moddrop s1] epoch 4/10 nll=-1.4331
+  [moddrop s1] epoch 5/10 nll=-1.4520
+  [moddrop s1] epoch 6/10 nll=-1.4713
+  [moddrop s1] epoch 7/10 nll=-1.4777
+  [moddrop s1] epoch 8/10 nll=-1.4852
+  [moddrop s1] epoch 9/10 nll=-1.4959
+  [moddrop s1] epoch 10/10 nll=-1.5044
+  [smil s1] epoch 1/10 meta-loss=-0.4900
+  [smil s1] epoch 2/10 meta-loss=-1.2723
+  [smil s1] epoch 3/10 meta-loss=-1.3085
+  [smil s1] epoch 4/10 meta-loss=-1.3745
+  [smil s1] epoch 5/10 meta-loss=-1.3891
+  [smil s1] epoch 6/10 meta-loss=-1.4468
+  [smil s1] epoch 7/10 meta-loss=-1.4421
+  [smil s1] epoch 8/10 meta-loss=-1.4996
+  [smil s1] epoch 9/10 meta-loss=-1.5198
+  [smil s1] epoch 10/10 meta-loss=-1.5281
+  [gradblend s1] epoch 1/10 loss=-0.8823 w=[0.19300000369548798, 0.23899999260902405, 0.1679999977350235, 0.1720000058412552, 0.2280000001192093]
+  [gradblend s1] epoch 2/10 loss=-1.6959 w=[0.00800000037997961, 0.48899999260902405, 0.007000000216066837, 0.007000000216066837, 0.48899999260902405]
+  [gradblend s1] epoch 3/10 loss=-1.7736 w=[0.00800000037997961, 0.48899999260902405, 0.007000000216066837, 0.007000000216066837, 0.48899999260902405]
+  [gradblend s1] epoch 4/10 loss=-1.8200 w=[0.006000000052154064, 0.49000000953674316, 0.006000000052154064, 0.007000000216066837, 0.49000000953674316]
+  [gradblend s1] epoch 5/10 loss=-1.8477 w=[0.006000000052154064, 0.4909999966621399, 0.006000000052154064, 0.007000000216066837, 0.4909999966621399]
+  [gradblend s1] epoch 6/10 loss=-1.8739 w=[0.006000000052154064, 0.4909999966621399, 0.006000000052154064, 0.007000000216066837, 0.4909999966621399]
+  [gradblend s1] epoch 7/10 loss=-1.8821 w=[0.006000000052154064, 0.4909999966621399, 0.006000000052154064, 0.007000000216066837, 0.4909999966621399]
+  [gradblend s1] epoch 8/10 loss=-1.8953 w=[0.006000000052154064, 0.49000000953674316, 0.007000000216066837, 0.007000000216066837, 0.49000000953674316]
+  [gradblend s1] epoch 9/10 loss=-1.8925 w=[0.006000000052154064, 0.4909999966621399, 0.006000000052154064, 0.007000000216066837, 0.4909999966621399]
+  [gradblend s1] epoch 10/10 loss=-1.9116 w=[0.006000000052154064, 0.49000000953674316, 0.007000000216066837, 0.007000000216066837, 0.49000000953674316]
+  [no_optical s1] epoch 1/10 nll=-0.7604
+  [no_optical s1] epoch 2/10 nll=-1.2766
+  [no_optical s1] epoch 3/10 nll=-1.3442
+  [no_optical s1] epoch 4/10 nll=-1.3818
+  [no_optical s1] epoch 5/10 nll=-1.3986
+  [no_optical s1] epoch 6/10 nll=-1.4115
+  [no_optical s1] epoch 7/10 nll=-1.4218
+  [no_optical s1] epoch 8/10 nll=-1.4314
+  [no_optical s1] epoch 9/10 nll=-1.4396
+  [no_optical s1] epoch 10/10 nll=-1.4463
+  [concat s2] epoch 1/10 nll=-0.9779
+  [concat s2] epoch 2/10 nll=-1.4622
+  [concat s2] epoch 3/10 nll=-1.5017
+  [concat s2] epoch 4/10 nll=-1.5328
+  [concat s2] epoch 5/10 nll=-1.5490
+  [concat s2] epoch 6/10 nll=-1.5653
+  [concat s2] epoch 7/10 nll=-1.5787
+  [concat s2] epoch 8/10 nll=-1.5923
+  [concat s2] epoch 9/10 nll=-1.6012
+  [concat s2] epoch 10/10 nll=-1.6148
+  [moddrop s2] epoch 1/10 nll=-0.8584
+  [moddrop s2] epoch 2/10 nll=-1.3616
+  [moddrop s2] epoch 3/10 nll=-1.4198
+  [moddrop s2] epoch 4/10 nll=-1.4462
+  [moddrop s2] epoch 5/10 nll=-1.4612
+  [moddrop s2] epoch 6/10 nll=-1.4759
+  [moddrop s2] epoch 7/10 nll=-1.4942
+  [moddrop s2] epoch 8/10 nll=-1.5049
+  [moddrop s2] epoch 9/10 nll=-1.5121
+  [moddrop s2] epoch 10/10 nll=-1.5241
+  [smil s2] epoch 1/10 meta-loss=-0.4487
+  [smil s2] epoch 2/10 meta-loss=-1.2329
+  [smil s2] epoch 3/10 meta-loss=-1.3400
+  [smil s2] epoch 4/10 meta-loss=-1.3286
+  [smil s2] epoch 5/10 meta-loss=-1.3729
+  [smil s2] epoch 6/10 meta-loss=-1.4378
+  [smil s2] epoch 7/10 meta-loss=-1.3702
+  [smil s2] epoch 8/10 meta-loss=-1.4296
+  [smil s2] epoch 9/10 meta-loss=-1.4747
+  [smil s2] epoch 10/10 meta-loss=-1.5220
+  [gradblend s2] epoch 1/10 loss=-0.9091 w=[0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224]
+  [gradblend s2] epoch 2/10 loss=-1.9194 w=[0.0820000022649765, 0.01600000075995922, 0.8569999933242798, 0.028999999165534973, 0.017000000923871994]
+  [gradblend s2] epoch 3/10 loss=-2.0080 w=[0.07199999690055847, 0.017999999225139618, 0.8690000176429749, 0.028999999165534973, 0.013000000268220901]
+  [gradblend s2] epoch 4/10 loss=-2.0592 w=[0.03500000014901161, 0.019999999552965164, 0.902999997138977, 0.03099999949336052, 0.012000000104308128]
+  [gradblend s2] epoch 5/10 loss=-2.0925 w=[0.03999999910593033, 0.014000000432133675, 0.9049999713897705, 0.029999999329447746, 0.010999999940395355]
+  [gradblend s2] epoch 6/10 loss=-2.1037 w=[0.06300000101327896, 0.008999999612569809, 0.8889999985694885, 0.02800000086426735, 0.010999999940395355]
+  [gradblend s2] epoch 7/10 loss=-2.1239 w=[0.05000000074505806, 0.01600000075995922, 0.8939999938011169, 0.028999999165534973, 0.010999999940395355]
+  [gradblend s2] epoch 8/10 loss=-2.1416 w=[0.04600000008940697, 0.014000000432133675, 0.8999999761581421, 0.029999999329447746, 0.009999999776482582]
+  [gradblend s2] epoch 9/10 loss=-2.1605 w=[0.054999999701976776, 0.010999999940395355, 0.8930000066757202, 0.03099999949336052, 0.009999999776482582]
+  [gradblend s2] epoch 10/10 loss=-2.1691 w=[0.06800000369548798, 0.010999999940395355, 0.8790000081062317, 0.032999999821186066, 0.008999999612569809]
+  [no_optical s2] epoch 1/10 nll=-0.7861
+  [no_optical s2] epoch 2/10 nll=-1.3030
+  [no_optical s2] epoch 3/10 nll=-1.3640
+  [no_optical s2] epoch 4/10 nll=-1.3965
+  [no_optical s2] epoch 5/10 nll=-1.4061
+  [no_optical s2] epoch 6/10 nll=-1.4209
+  [no_optical s2] epoch 7/10 nll=-1.4297
+  [no_optical s2] epoch 8/10 nll=-1.4403
+  [no_optical s2] epoch 9/10 nll=-1.4496
+  [no_optical s2] epoch 10/10 nll=-1.4599
+  [concat s3] epoch 1/10 nll=-1.0200
+  [concat s3] epoch 2/10 nll=-1.4605
+  [concat s3] epoch 3/10 nll=-1.5115
+  [concat s3] epoch 4/10 nll=-1.5396
+  [concat s3] epoch 5/10 nll=-1.5581
+  [concat s3] epoch 6/10 nll=-1.5717
+  [concat s3] epoch 7/10 nll=-1.5853
+  [concat s3] epoch 8/10 nll=-1.5958
+  [concat s3] epoch 9/10 nll=-1.6056
+  [concat s3] epoch 10/10 nll=-1.6194
+  [moddrop s3] epoch 1/10 nll=-0.9002
+  [moddrop s3] epoch 2/10 nll=-1.3643
+  [moddrop s3] epoch 3/10 nll=-1.4263
+  [moddrop s3] epoch 4/10 nll=-1.4590
+  [moddrop s3] epoch 5/10 nll=-1.4714
+  [moddrop s3] epoch 6/10 nll=-1.4879
+  [moddrop s3] epoch 7/10 nll=-1.5050
+  [moddrop s3] epoch 8/10 nll=-1.5103
+  [moddrop s3] epoch 9/10 nll=-1.5177
+  [moddrop s3] epoch 10/10 nll=-1.5283
+  [smil s3] epoch 1/10 meta-loss=-0.3748
+  [smil s3] epoch 2/10 meta-loss=-1.2088
+  [smil s3] epoch 3/10 meta-loss=-1.3116
+  [smil s3] epoch 4/10 meta-loss=-1.4026
+  [smil s3] epoch 5/10 meta-loss=-1.3658
+  [smil s3] epoch 6/10 meta-loss=-1.4225
+  [smil s3] epoch 7/10 meta-loss=-1.4850
+  [smil s3] epoch 8/10 meta-loss=-1.4649
+  [smil s3] epoch 9/10 meta-loss=-1.4967
+  [smil s3] epoch 10/10 meta-loss=-1.5210
+  [gradblend s3] epoch 1/10 loss=-0.9173 w=[0.20399999618530273, 0.23199999332427979, 0.20499999821186066, 0.17100000381469727, 0.1889999955892563]
+  [gradblend s3] epoch 2/10 loss=-1.7208 w=[0.23800000548362732, 0.23800000548362732, 0.23800000548362732, 0.04699999839067459, 0.23800000548362732]
+  [gradblend s3] epoch 3/10 loss=-1.8076 w=[0.24500000476837158, 0.24500000476837158, 0.24500000476837158, 0.01899999938905239, 0.24500000476837158]
+  [gradblend s3] epoch 4/10 loss=-1.8438 w=[0.2460000067949295, 0.2460000067949295, 0.2460000067949295, 0.017000000923871994, 0.2460000067949295]
+  [gradblend s3] epoch 5/10 loss=-1.8805 w=[0.24400000274181366, 0.24400000274181366, 0.24400000274181366, 0.023000000044703484, 0.24400000274181366]
+  [gradblend s3] epoch 6/10 loss=-1.8916 w=[0.24400000274181366, 0.24400000274181366, 0.24400000274181366, 0.023000000044703484, 0.24400000274181366]
+  [gradblend s3] epoch 7/10 loss=-1.9010 w=[0.24400000274181366, 0.24400000274181366, 0.24400000274181366, 0.023000000044703484, 0.24400000274181366]
+  [gradblend s3] epoch 8/10 loss=-1.9190 w=[0.24500000476837158, 0.24500000476837158, 0.24500000476837158, 0.019999999552965164, 0.24500000476837158]
+  [gradblend s3] epoch 9/10 loss=-1.9144 w=[0.33500000834465027, 0.02800000086426735, 0.27399998903274536, 0.027000000700354576, 0.33500000834465027]
+  [gradblend s3] epoch 10/10 loss=-1.9374 w=[0.3140000104904175, 0.032999999821186066, 0.3140000104904175, 0.02500000037252903, 0.3140000104904175]
+  [no_optical s3] epoch 1/10 nll=-0.8184
+  [no_optical s3] epoch 2/10 nll=-1.2922
+  [no_optical s3] epoch 3/10 nll=-1.3591
+  [no_optical s3] epoch 4/10 nll=-1.3924
+  [no_optical s3] epoch 5/10 nll=-1.4132
+  [no_optical s3] epoch 6/10 nll=-1.4236
+  [no_optical s3] epoch 7/10 nll=-1.4393
+  [no_optical s3] epoch 8/10 nll=-1.4477
+  [no_optical s3] epoch 9/10 nll=-1.4580
+  [no_optical s3] epoch 10/10 nll=-1.4677
+  [concat s4] epoch 1/10 nll=-1.0193
+  [concat s4] epoch 2/10 nll=-1.4566
+  [concat s4] epoch 3/10 nll=-1.4974
+  [concat s4] epoch 4/10 nll=-1.5266
+  [concat s4] epoch 5/10 nll=-1.5446
+  [concat s4] epoch 6/10 nll=-1.5618
+  [concat s4] epoch 7/10 nll=-1.5715
+  [concat s4] epoch 8/10 nll=-1.5796
+  [concat s4] epoch 9/10 nll=-1.5956
+  [concat s4] epoch 10/10 nll=-1.6044
+  [moddrop s4] epoch 1/10 nll=-0.8862
+  [moddrop s4] epoch 2/10 nll=-1.3558
+  [moddrop s4] epoch 3/10 nll=-1.4158
+  [moddrop s4] epoch 4/10 nll=-1.4428
+  [moddrop s4] epoch 5/10 nll=-1.4596
+  [moddrop s4] epoch 6/10 nll=-1.4781
+  [moddrop s4] epoch 7/10 nll=-1.4857
+  [moddrop s4] epoch 8/10 nll=-1.4981
+  [moddrop s4] epoch 9/10 nll=-1.5056
+  [moddrop s4] epoch 10/10 nll=-1.5116
+  [smil s4] epoch 1/10 meta-loss=-0.3261
+  [smil s4] epoch 2/10 meta-loss=-1.3356
+  [smil s4] epoch 3/10 meta-loss=-1.4203
+  [smil s4] epoch 4/10 meta-loss=-1.4862
+  [smil s4] epoch 5/10 meta-loss=-1.4768
+  [smil s4] epoch 6/10 meta-loss=-1.4843
+  [smil s4] epoch 7/10 meta-loss=-1.5050
+  [smil s4] epoch 8/10 meta-loss=-1.5367
+  [smil s4] epoch 9/10 meta-loss=-1.5214
+  [smil s4] epoch 10/10 meta-loss=-1.5335
+  [gradblend s4] epoch 1/10 loss=-0.9141 w=[0.22100000083446503, 0.1599999964237213, 0.23499999940395355, 0.1940000057220459, 0.1899999976158142]
+  [gradblend s4] epoch 2/10 loss=-1.5747 w=[0.8840000033378601, 0.009999999776482582, 0.03200000151991844, 0.04699999839067459, 0.027000000700354576]
+  [gradblend s4] epoch 3/10 loss=-1.7106 w=[0.6690000295639038, 0.0430000014603138, 0.08299999684095383, 0.12700000405311584, 0.07800000160932541]
+  [gradblend s4] epoch 4/10 loss=-1.7720 w=[0.5709999799728394, 0.06499999761581421, 0.10400000214576721, 0.16200000047683716, 0.0989999994635582]
+  [gradblend s4] epoch 5/10 loss=-1.8615 w=[0.2800000011920929, 0.11800000071525574, 0.164000004529953, 0.27000001072883606, 0.16699999570846558]
+  [gradblend s4] epoch 6/10 loss=-1.8791 w=[0.2639999985694885, 0.11699999868869781, 0.15600000321865082, 0.2750000059604645, 0.18799999356269836]
+  [gradblend s4] epoch 7/10 loss=-1.8837 w=[0.29899999499320984, 0.1080000028014183, 0.15000000596046448, 0.2540000081062317, 0.1889999955892563]
+  [gradblend s4] epoch 8/10 loss=-1.9147 w=[0.21699999272823334, 0.14100000262260437, 0.14399999380111694, 0.3230000138282776, 0.17399999499320984]
+  [gradblend s4] epoch 9/10 loss=-1.9294 w=[0.23999999463558197, 0.11699999868869781, 0.20399999618530273, 0.24799999594688416, 0.1899999976158142]
+  [gradblend s4] epoch 10/10 loss=-1.9535 w=[0.2150000035762787, 0.09000000357627869, 0.23399999737739563, 0.2590000033378601, 0.20200000703334808]
+  [no_optical s4] epoch 1/10 nll=-0.8086
+  [no_optical s4] epoch 2/10 nll=-1.2985
+  [no_optical s4] epoch 3/10 nll=-1.3690
+  [no_optical s4] epoch 4/10 nll=-1.3968
+  [no_optical s4] epoch 5/10 nll=-1.4098
+  [no_optical s4] epoch 6/10 nll=-1.4237
+  [no_optical s4] epoch 7/10 nll=-1.4283
+  [no_optical s4] epoch 8/10 nll=-1.4323
+  [no_optical s4] epoch 9/10 nll=-1.4420
+  [no_optical s4] epoch 10/10 nll=-1.4494
+
+=== rotation test=2 val=1 train=[3, 4, 5] ===
+  [concat s0] epoch 1/10 nll=-1.0072
+  [concat s0] epoch 2/10 nll=-1.4406
+  [concat s0] epoch 3/10 nll=-1.4845
+  [concat s0] epoch 4/10 nll=-1.5111
+  [concat s0] epoch 5/10 nll=-1.5310
+  [concat s0] epoch 6/10 nll=-1.5421
+  [concat s0] epoch 7/10 nll=-1.5553
+  [concat s0] epoch 8/10 nll=-1.5662
+  [concat s0] epoch 9/10 nll=-1.5781
+  [concat s0] epoch 10/10 nll=-1.5868
+  [moddrop s0] epoch 1/10 nll=-0.9028
+  [moddrop s0] epoch 2/10 nll=-1.3542
+  [moddrop s0] epoch 3/10 nll=-1.4047
+  [moddrop s0] epoch 4/10 nll=-1.4330
+  [moddrop s0] epoch 5/10 nll=-1.4494
+  [moddrop s0] epoch 6/10 nll=-1.4593
+  [moddrop s0] epoch 7/10 nll=-1.4732
+  [moddrop s0] epoch 8/10 nll=-1.4795
+  [moddrop s0] epoch 9/10 nll=-1.4899
+  [moddrop s0] epoch 10/10 nll=-1.4969
+  [smil s0] epoch 1/10 meta-loss=-0.3707
+  [smil s0] epoch 2/10 meta-loss=-1.1823
+  [smil s0] epoch 3/10 meta-loss=-1.2839
+  [smil s0] epoch 4/10 meta-loss=-1.3112
+  [smil s0] epoch 5/10 meta-loss=-1.3535
+  [smil s0] epoch 6/10 meta-loss=-1.4124
+  [smil s0] epoch 7/10 meta-loss=-1.4288
+  [smil s0] epoch 8/10 meta-loss=-1.4179
+  [smil s0] epoch 9/10 meta-loss=-1.4759
+  [smil s0] epoch 10/10 meta-loss=-1.4653
+  [gradblend s0] epoch 1/10 loss=-0.9230 w=[0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224]
+  [gradblend s0] epoch 2/10 loss=-1.6931 w=[0.23000000417232513, 0.23000000417232513, 0.07900000363588333, 0.23000000417232513, 0.23000000417232513]
+  [gradblend s0] epoch 3/10 loss=-1.7430 w=[0.24199999868869781, 0.24199999868869781, 0.03200000151991844, 0.24199999868869781, 0.24199999868869781]
+  [gradblend s0] epoch 4/10 loss=-1.7784 w=[0.24400000274181366, 0.24400000274181366, 0.023000000044703484, 0.24400000274181366, 0.24400000274181366]
+  [gradblend s0] epoch 5/10 loss=-1.7874 w=[0.24500000476837158, 0.24500000476837158, 0.017999999225139618, 0.24500000476837158, 0.24500000476837158]
+  [gradblend s0] epoch 6/10 loss=-1.8082 w=[0.2460000067949295, 0.2460000067949295, 0.014999999664723873, 0.2460000067949295, 0.2460000067949295]
+  [gradblend s0] epoch 7/10 loss=-1.8122 w=[0.2460000067949295, 0.2460000067949295, 0.014000000432133675, 0.2460000067949295, 0.2460000067949295]
+  [gradblend s0] epoch 8/10 loss=-1.8229 w=[0.24699999392032623, 0.24699999392032623, 0.013000000268220901, 0.24699999392032623, 0.24699999392032623]
+  [gradblend s0] epoch 9/10 loss=-1.8330 w=[0.2460000067949295, 0.2460000067949295, 0.01600000075995922, 0.2460000067949295, 0.2460000067949295]
+  [gradblend s0] epoch 10/10 loss=-1.8399 w=[0.24699999392032623, 0.24699999392032623, 0.010999999940395355, 0.24699999392032623, 0.24699999392032623]
+  [no_optical s0] epoch 1/10 nll=-0.8322
+  [no_optical s0] epoch 2/10 nll=-1.2986
+  [no_optical s0] epoch 3/10 nll=-1.3536
+  [no_optical s0] epoch 4/10 nll=-1.3774
+  [no_optical s0] epoch 5/10 nll=-1.3942
+  [no_optical s0] epoch 6/10 nll=-1.4050
+  [no_optical s0] epoch 7/10 nll=-1.4172
+  [no_optical s0] epoch 8/10 nll=-1.4244
+  [no_optical s0] epoch 9/10 nll=-1.4332
+  [no_optical s0] epoch 10/10 nll=-1.4391
+  [concat s1] epoch 1/10 nll=-0.9256
+  [concat s1] epoch 2/10 nll=-1.4287
+  [concat s1] epoch 3/10 nll=-1.4769
+  [concat s1] epoch 4/10 nll=-1.5003
+  [concat s1] epoch 5/10 nll=-1.5248
+  [concat s1] epoch 6/10 nll=-1.5390
+  [concat s1] epoch 7/10 nll=-1.5464
+  [concat s1] epoch 8/10 nll=-1.5622
+  [concat s1] epoch 9/10 nll=-1.5735
+  [concat s1] epoch 10/10 nll=-1.5815
+  [moddrop s1] epoch 1/10 nll=-0.8175
+  [moddrop s1] epoch 2/10 nll=-1.3289
+  [moddrop s1] epoch 3/10 nll=-1.3929
+  [moddrop s1] epoch 4/10 nll=-1.4196
+  [moddrop s1] epoch 5/10 nll=-1.4422
+  [moddrop s1] epoch 6/10 nll=-1.4561
+  [moddrop s1] epoch 7/10 nll=-1.4625
+  [moddrop s1] epoch 8/10 nll=-1.4721
+  [moddrop s1] epoch 9/10 nll=-1.4818
+  [moddrop s1] epoch 10/10 nll=-1.4926
+  [smil s1] epoch 1/10 meta-loss=-0.4373
+  [smil s1] epoch 2/10 meta-loss=-1.2402
+  [smil s1] epoch 3/10 meta-loss=-1.3418
+  [smil s1] epoch 4/10 meta-loss=-1.3984
+  [smil s1] epoch 5/10 meta-loss=-1.4305
+  [smil s1] epoch 6/10 meta-loss=-1.4521
+  [smil s1] epoch 7/10 meta-loss=-1.4701
+  [smil s1] epoch 8/10 meta-loss=-1.4713
+  [smil s1] epoch 9/10 meta-loss=-1.5022
+  [smil s1] epoch 10/10 meta-loss=-1.5021
+  [gradblend s1] epoch 1/10 loss=-0.8732 w=[0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224]
+  [gradblend s1] epoch 2/10 loss=-1.6480 w=[0.32499998807907104, 0.0020000000949949026, 0.023000000044703484, 0.32499998807907104, 0.32499998807907104]
+  [gradblend s1] epoch 3/10 loss=-1.7089 w=[0.37400001287460327, 0.003000000026077032, 0.013000000268220901, 0.2370000034570694, 0.37400001287460327]
+  [gradblend s1] epoch 4/10 loss=-1.7619 w=[0.3269999921321869, 0.003000000026077032, 0.014999999664723873, 0.3269999921321869, 0.3269999921321869]
+  [gradblend s1] epoch 5/10 loss=-1.7839 w=[0.328000009059906, 0.003000000026077032, 0.012000000104308128, 0.328000009059906, 0.328000009059906]
+  [gradblend s1] epoch 6/10 loss=-1.8004 w=[0.328000009059906, 0.003000000026077032, 0.014000000432133675, 0.328000009059906, 0.328000009059906]
+  [gradblend s1] epoch 7/10 loss=-1.8073 w=[0.32899999618530273, 0.003000000026077032, 0.010999999940395355, 0.32899999618530273, 0.32899999618530273]
+  [gradblend s1] epoch 8/10 loss=-1.8194 w=[0.32899999618530273, 0.0020000000949949026, 0.010999999940395355, 0.32899999618530273, 0.32899999618530273]
+  [gradblend s1] epoch 9/10 loss=-1.8275 w=[0.328000009059906, 0.003000000026077032, 0.013000000268220901, 0.328000009059906, 0.328000009059906]
+  [gradblend s1] epoch 10/10 loss=-1.8375 w=[0.328000009059906, 0.004000000189989805, 0.014000000432133675, 0.328000009059906, 0.328000009059906]
+  [no_optical s1] epoch 1/10 nll=-0.7415
+  [no_optical s1] epoch 2/10 nll=-1.2669
+  [no_optical s1] epoch 3/10 nll=-1.3333
+  [no_optical s1] epoch 4/10 nll=-1.3681
+  [no_optical s1] epoch 5/10 nll=-1.3856
+  [no_optical s1] epoch 6/10 nll=-1.3989
+  [no_optical s1] epoch 7/10 nll=-1.4042
+  [no_optical s1] epoch 8/10 nll=-1.4152
+  [no_optical s1] epoch 9/10 nll=-1.4230
+  [no_optical s1] epoch 10/10 nll=-1.4317
+  [concat s2] epoch 1/10 nll=-0.9625
+  [concat s2] epoch 2/10 nll=-1.4319
+  [concat s2] epoch 3/10 nll=-1.4758
+  [concat s2] epoch 4/10 nll=-1.5042
+  [concat s2] epoch 5/10 nll=-1.5246
+  [concat s2] epoch 6/10 nll=-1.5396
+  [concat s2] epoch 7/10 nll=-1.5519
+  [concat s2] epoch 8/10 nll=-1.5614
+  [concat s2] epoch 9/10 nll=-1.5752
+  [concat s2] epoch 10/10 nll=-1.5799
+  [moddrop s2] epoch 1/10 nll=-0.8603
+  [moddrop s2] epoch 2/10 nll=-1.3471
+  [moddrop s2] epoch 3/10 nll=-1.4016
+  [moddrop s2] epoch 4/10 nll=-1.4287
+  [moddrop s2] epoch 5/10 nll=-1.4482
+  [moddrop s2] epoch 6/10 nll=-1.4589
+  [moddrop s2] epoch 7/10 nll=-1.4714
+  [moddrop s2] epoch 8/10 nll=-1.4781
+  [moddrop s2] epoch 9/10 nll=-1.4901
+  [moddrop s2] epoch 10/10 nll=-1.4955
+  [smil s2] epoch 1/10 meta-loss=-0.4405
+  [smil s2] epoch 2/10 meta-loss=-1.0840
+  [smil s2] epoch 3/10 meta-loss=-1.2173
+  [smil s2] epoch 4/10 meta-loss=-1.2586
+  [smil s2] epoch 5/10 meta-loss=-1.2642
+  [smil s2] epoch 6/10 meta-loss=-1.3742
+  [smil s2] epoch 7/10 meta-loss=-1.3896
+  [smil s2] epoch 8/10 meta-loss=-1.4298
+  [smil s2] epoch 9/10 meta-loss=-1.4531
+  [smil s2] epoch 10/10 meta-loss=-1.4928
+  [gradblend s2] epoch 1/10 loss=-0.8903 w=[0.21299999952316284, 0.210999995470047, 0.22300000488758087, 0.1889999955892563, 0.164000004529953]
+  [gradblend s2] epoch 2/10 loss=-1.6281 w=[0.47600001096725464, 0.47600001096725464, 0.024000000208616257, 0.020999999716877937, 0.003000000026077032]
+  [gradblend s2] epoch 3/10 loss=-1.6994 w=[0.4749999940395355, 0.4749999940395355, 0.024000000208616257, 0.02199999988079071, 0.003000000026077032]
+  [gradblend s2] epoch 4/10 loss=-1.7489 w=[0.47600001096725464, 0.47600001096725464, 0.023000000044703484, 0.023000000044703484, 0.003000000026077032]
+  [gradblend s2] epoch 5/10 loss=-1.7650 w=[0.47699999809265137, 0.47699999809265137, 0.017999999225139618, 0.024000000208616257, 0.003000000026077032]
+  [gradblend s2] epoch 6/10 loss=-1.7744 w=[0.4790000021457672, 0.4790000021457672, 0.017000000923871994, 0.023000000044703484, 0.003000000026077032]
+  [gradblend s2] epoch 7/10 loss=-1.7937 w=[0.47699999809265137, 0.47699999809265137, 0.01899999938905239, 0.024000000208616257, 0.003000000026077032]
+  [gradblend s2] epoch 8/10 loss=-1.8059 w=[0.4779999852180481, 0.4779999852180481, 0.017999999225139618, 0.02199999988079071, 0.003000000026077032]
+  [gradblend s2] epoch 9/10 loss=-1.8199 w=[0.4779999852180481, 0.4779999852180481, 0.017999999225139618, 0.023000000044703484, 0.003000000026077032]
+  [gradblend s2] epoch 10/10 loss=-1.8784 w=[0.10899999737739563, 0.8119999766349792, 0.03200000151991844, 0.041999999433755875, 0.006000000052154064]
+  [no_optical s2] epoch 1/10 nll=-0.7821
+  [no_optical s2] epoch 2/10 nll=-1.2940
+  [no_optical s2] epoch 3/10 nll=-1.3542
+  [no_optical s2] epoch 4/10 nll=-1.3818
+  [no_optical s2] epoch 5/10 nll=-1.3960
+  [no_optical s2] epoch 6/10 nll=-1.4113
+  [no_optical s2] epoch 7/10 nll=-1.4248
+  [no_optical s2] epoch 8/10 nll=-1.4302
+  [no_optical s2] epoch 9/10 nll=-1.4390
+  [no_optical s2] epoch 10/10 nll=-1.4418
+  [concat s3] epoch 1/10 nll=-1.0098
+  [concat s3] epoch 2/10 nll=-1.4364
+  [concat s3] epoch 3/10 nll=-1.4875
+  [concat s3] epoch 4/10 nll=-1.5116
+  [concat s3] epoch 5/10 nll=-1.5376
+  [concat s3] epoch 6/10 nll=-1.5510
+  [concat s3] epoch 7/10 nll=-1.5634
+  [concat s3] epoch 8/10 nll=-1.5741
+  [concat s3] epoch 9/10 nll=-1.5854
+  [concat s3] epoch 10/10 nll=-1.5906
+  [moddrop s3] epoch 1/10 nll=-0.8965
+  [moddrop s3] epoch 2/10 nll=-1.3494
+  [moddrop s3] epoch 3/10 nll=-1.4064
+  [moddrop s3] epoch 4/10 nll=-1.4346
+  [moddrop s3] epoch 5/10 nll=-1.4500
+  [moddrop s3] epoch 6/10 nll=-1.4644
+  [moddrop s3] epoch 7/10 nll=-1.4781
+  [moddrop s3] epoch 8/10 nll=-1.4895
+  [moddrop s3] epoch 9/10 nll=-1.4987
+  [moddrop s3] epoch 10/10 nll=-1.5045
+  [smil s3] epoch 1/10 meta-loss=-0.3643
+  [smil s3] epoch 2/10 meta-loss=-1.1602
+  [smil s3] epoch 3/10 meta-loss=-1.2571
+  [smil s3] epoch 4/10 meta-loss=-1.3773
+  [smil s3] epoch 5/10 meta-loss=-1.3588
+  [smil s3] epoch 6/10 meta-loss=-1.4197
+  [smil s3] epoch 7/10 meta-loss=-1.4566
+  [smil s3] epoch 8/10 meta-loss=-1.4706
+  [smil s3] epoch 9/10 meta-loss=-1.4652
+  [smil s3] epoch 10/10 meta-loss=-1.4815
+  [gradblend s3] epoch 1/10 loss=-0.9125 w=[0.2070000022649765, 0.23000000417232513, 0.22100000083446503, 0.17399999499320984, 0.1679999977350235]
+  [gradblend s3] epoch 2/10 loss=-1.7210 w=[0.006000000052154064, 0.32899999618530273, 0.007000000216066837, 0.32899999618530273, 0.32899999618530273]
+  [gradblend s3] epoch 3/10 loss=-1.7974 w=[0.004999999888241291, 0.32899999618530273, 0.008999999612569809, 0.32899999618530273, 0.32899999618530273]
+  [gradblend s3] epoch 4/10 loss=-1.8253 w=[0.004999999888241291, 0.32899999618530273, 0.008999999612569809, 0.32899999618530273, 0.32899999618530273]
+  [gradblend s3] epoch 5/10 loss=-1.8431 w=[0.004999999888241291, 0.32899999618530273, 0.007000000216066837, 0.32899999618530273, 0.32899999618530273]
+  [gradblend s3] epoch 6/10 loss=-1.8510 w=[0.004999999888241291, 0.32899999618530273, 0.007000000216066837, 0.32899999618530273, 0.32899999618530273]
+  [gradblend s3] epoch 7/10 loss=-1.8610 w=[0.004999999888241291, 0.32899999618530273, 0.00800000037997961, 0.32899999618530273, 0.32899999618530273]
+  [gradblend s3] epoch 8/10 loss=-1.8778 w=[0.004000000189989805, 0.32899999618530273, 0.00800000037997961, 0.32899999618530273, 0.32899999618530273]
+  [gradblend s3] epoch 9/10 loss=-1.8868 w=[0.006000000052154064, 0.328000009059906, 0.008999999612569809, 0.328000009059906, 0.328000009059906]
+  [gradblend s3] epoch 10/10 loss=-1.9001 w=[0.006000000052154064, 0.32899999618530273, 0.007000000216066837, 0.32899999618530273, 0.32899999618530273]
+  [no_optical s3] epoch 1/10 nll=-0.8268
+  [no_optical s3] epoch 2/10 nll=-1.2882
+  [no_optical s3] epoch 3/10 nll=-1.3500
+  [no_optical s3] epoch 4/10 nll=-1.3760
+  [no_optical s3] epoch 5/10 nll=-1.3969
+  [no_optical s3] epoch 6/10 nll=-1.4057
+  [no_optical s3] epoch 7/10 nll=-1.4193
+  [no_optical s3] epoch 8/10 nll=-1.4294
+  [no_optical s3] epoch 9/10 nll=-1.4363
+  [no_optical s3] epoch 10/10 nll=-1.4424
+  [concat s4] epoch 1/10 nll=-1.0077
+  [concat s4] epoch 2/10 nll=-1.4316
+  [concat s4] epoch 3/10 nll=-1.4741
+  [concat s4] epoch 4/10 nll=-1.5071
+  [concat s4] epoch 5/10 nll=-1.5207
+  [concat s4] epoch 6/10 nll=-1.5402
+  [concat s4] epoch 7/10 nll=-1.5508
+  [concat s4] epoch 8/10 nll=-1.5604
+  [concat s4] epoch 9/10 nll=-1.5731
+  [concat s4] epoch 10/10 nll=-1.5844
+  [moddrop s4] epoch 1/10 nll=-0.8811
+  [moddrop s4] epoch 2/10 nll=-1.3298
+  [moddrop s4] epoch 3/10 nll=-1.3913
+  [moddrop s4] epoch 4/10 nll=-1.4187
+  [moddrop s4] epoch 5/10 nll=-1.4373
+  [moddrop s4] epoch 6/10 nll=-1.4523
+  [moddrop s4] epoch 7/10 nll=-1.4608
+  [moddrop s4] epoch 8/10 nll=-1.4744
+  [moddrop s4] epoch 9/10 nll=-1.4852
+  [moddrop s4] epoch 10/10 nll=-1.4890
+  [smil s4] epoch 1/10 meta-loss=-0.3037
+  [smil s4] epoch 2/10 meta-loss=-1.2799
+  [smil s4] epoch 3/10 meta-loss=-1.3760
+  [smil s4] epoch 4/10 meta-loss=-1.4193
+  [smil s4] epoch 5/10 meta-loss=-1.4560
+  [smil s4] epoch 6/10 meta-loss=-1.4801
+  [smil s4] epoch 7/10 meta-loss=-1.4991
+  [smil s4] epoch 8/10 meta-loss=-1.5061
+  [smil s4] epoch 9/10 meta-loss=-1.5060
+  [smil s4] epoch 10/10 meta-loss=-1.5257
+  [gradblend s4] epoch 1/10 loss=-0.8882 w=[0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224]
+  [gradblend s4] epoch 2/10 loss=-1.6711 w=[0.3179999887943268, 0.3179999887943268, 0.01899999938905239, 0.3179999887943268, 0.026000000536441803]
+  [gradblend s4] epoch 3/10 loss=-1.7872 w=[0.06700000166893005, 0.6309999823570251, 0.09600000083446503, 0.1720000058412552, 0.03500000014901161]
+  [gradblend s4] epoch 4/10 loss=-1.7962 w=[0.2199999988079071, 0.5379999876022339, 0.03799999877810478, 0.1679999977350235, 0.035999998450279236]
+  [gradblend s4] epoch 5/10 loss=-1.8242 w=[0.07800000160932541, 0.6959999799728394, 0.06499999761581421, 0.09200000017881393, 0.07000000029802322]
+  [gradblend s4] epoch 6/10 loss=-1.8432 w=[0.08699999749660492, 0.6990000009536743, 0.06700000166893005, 0.08900000154972076, 0.05900000035762787]
+  [gradblend s4] epoch 7/10 loss=-1.8482 w=[0.10100000351667404, 0.7279999852180481, 0.039000000804662704, 0.07100000232458115, 0.06199999898672104]
+  [gradblend s4] epoch 8/10 loss=-1.8673 w=[0.07199999690055847, 0.7009999752044678, 0.06700000166893005, 0.09799999743700027, 0.06300000101327896]
+  [gradblend s4] epoch 9/10 loss=-1.8678 w=[0.10999999940395355, 0.6110000014305115, 0.057999998331069946, 0.07999999821186066, 0.1420000046491623]
+  [gradblend s4] epoch 10/10 loss=-1.8914 w=[0.06700000166893005, 0.6830000281333923, 0.07599999755620956, 0.09200000017881393, 0.0820000022649765]
+  [no_optical s4] epoch 1/10 nll=-0.8094
+  [no_optical s4] epoch 2/10 nll=-1.2821
+  [no_optical s4] epoch 3/10 nll=-1.3432
+  [no_optical s4] epoch 4/10 nll=-1.3732
+  [no_optical s4] epoch 5/10 nll=-1.3901
+  [no_optical s4] epoch 6/10 nll=-1.4047
+  [no_optical s4] epoch 7/10 nll=-1.4132
+  [no_optical s4] epoch 8/10 nll=-1.4238
+  [no_optical s4] epoch 9/10 nll=-1.4311
+  [no_optical s4] epoch 10/10 nll=-1.4423
+
+=== rotation test=3 val=2 train=[1, 4, 5] ===
+  [concat s0] epoch 1/10 nll=-1.0385
+  [concat s0] epoch 2/10 nll=-1.4664
+  [concat s0] epoch 3/10 nll=-1.5125
+  [concat s0] epoch 4/10 nll=-1.5381
+  [concat s0] epoch 5/10 nll=-1.5560
+  [concat s0] epoch 6/10 nll=-1.5641
+  [concat s0] epoch 7/10 nll=-1.5786
+  [concat s0] epoch 8/10 nll=-1.5899
+  [concat s0] epoch 9/10 nll=-1.5988
+  [concat s0] epoch 10/10 nll=-1.6076
+  [moddrop s0] epoch 1/10 nll=-0.9340
+  [moddrop s0] epoch 2/10 nll=-1.3837
+  [moddrop s0] epoch 3/10 nll=-1.4345
+  [moddrop s0] epoch 4/10 nll=-1.4555
+  [moddrop s0] epoch 5/10 nll=-1.4692
+  [moddrop s0] epoch 6/10 nll=-1.4799
+  [moddrop s0] epoch 7/10 nll=-1.4928
+  [moddrop s0] epoch 8/10 nll=-1.5006
+  [moddrop s0] epoch 9/10 nll=-1.5094
+  [moddrop s0] epoch 10/10 nll=-1.5152
+  [smil s0] epoch 1/10 meta-loss=-0.3980
+  [smil s0] epoch 2/10 meta-loss=-1.2693
+  [smil s0] epoch 3/10 meta-loss=-1.3112
+  [smil s0] epoch 4/10 meta-loss=-1.4109
+  [smil s0] epoch 5/10 meta-loss=-1.4328
+  [smil s0] epoch 6/10 meta-loss=-1.4371
+  [smil s0] epoch 7/10 meta-loss=-1.4729
+  [smil s0] epoch 8/10 meta-loss=-1.5027
+  [smil s0] epoch 9/10 meta-loss=-1.5258
+  [smil s0] epoch 10/10 meta-loss=-1.5369
+  [gradblend s0] epoch 1/10 loss=-0.9635 w=[0.24500000476837158, 0.18700000643730164, 0.22300000488758087, 0.16300000250339508, 0.18299999833106995]
+  [gradblend s0] epoch 2/10 loss=-1.8963 w=[0.014999999664723873, 0.006000000052154064, 0.4869999885559082, 0.4869999885559082, 0.004999999888241291]
+  [gradblend s0] epoch 3/10 loss=-1.9583 w=[0.017000000923871994, 0.004999999888241291, 0.4869999885559082, 0.4869999885559082, 0.004000000189989805]
+  [gradblend s0] epoch 4/10 loss=-1.9909 w=[0.017999999225139618, 0.004000000189989805, 0.4860000014305115, 0.4860000014305115, 0.004000000189989805]
+  [gradblend s0] epoch 5/10 loss=-2.0032 w=[0.01899999938905239, 0.004000000189989805, 0.4860000014305115, 0.4860000014305115, 0.004999999888241291]
+  [gradblend s0] epoch 6/10 loss=-2.0154 w=[0.020999999716877937, 0.004999999888241291, 0.48500001430511475, 0.48500001430511475, 0.004999999888241291]
+  [gradblend s0] epoch 7/10 loss=-2.0310 w=[0.019999999552965164, 0.004000000189989805, 0.4860000014305115, 0.4860000014305115, 0.004000000189989805]
+  [gradblend s0] epoch 8/10 loss=-2.0389 w=[0.023000000044703484, 0.004000000189989805, 0.48399999737739563, 0.48399999737739563, 0.004000000189989805]
+  [gradblend s0] epoch 9/10 loss=-2.0474 w=[0.027000000700354576, 0.004000000189989805, 0.4819999933242798, 0.4819999933242798, 0.004000000189989805]
+  [gradblend s0] epoch 10/10 loss=-2.0598 w=[0.02199999988079071, 0.004000000189989805, 0.48399999737739563, 0.48399999737739563, 0.004000000189989805]
+  [no_optical s0] epoch 1/10 nll=-0.8673
+  [no_optical s0] epoch 2/10 nll=-1.3320
+  [no_optical s0] epoch 3/10 nll=-1.3848
+  [no_optical s0] epoch 4/10 nll=-1.4059
+  [no_optical s0] epoch 5/10 nll=-1.4220
+  [no_optical s0] epoch 6/10 nll=-1.4321
+  [no_optical s0] epoch 7/10 nll=-1.4427
+  [no_optical s0] epoch 8/10 nll=-1.4473
+  [no_optical s0] epoch 9/10 nll=-1.4557
+  [no_optical s0] epoch 10/10 nll=-1.4612
+  [concat s1] epoch 1/10 nll=-0.9459
+  [concat s1] epoch 2/10 nll=-1.4502
+  [concat s1] epoch 3/10 nll=-1.4974
+  [concat s1] epoch 4/10 nll=-1.5248
+  [concat s1] epoch 5/10 nll=-1.5441
+  [concat s1] epoch 6/10 nll=-1.5589
+  [concat s1] epoch 7/10 nll=-1.5684
+  [concat s1] epoch 8/10 nll=-1.5771
+  [concat s1] epoch 9/10 nll=-1.5895
+  [concat s1] epoch 10/10 nll=-1.5962
+  [moddrop s1] epoch 1/10 nll=-0.8363
+  [moddrop s1] epoch 2/10 nll=-1.3531
+  [moddrop s1] epoch 3/10 nll=-1.4172
+  [moddrop s1] epoch 4/10 nll=-1.4474
+  [moddrop s1] epoch 5/10 nll=-1.4678
+  [moddrop s1] epoch 6/10 nll=-1.4783
+  [moddrop s1] epoch 7/10 nll=-1.4924
+  [moddrop s1] epoch 8/10 nll=-1.4998
+  [moddrop s1] epoch 9/10 nll=-1.5068
+  [moddrop s1] epoch 10/10 nll=-1.5145
+  [smil s1] epoch 1/10 meta-loss=-0.4697
+  [smil s1] epoch 2/10 meta-loss=-1.2197
+  [smil s1] epoch 3/10 meta-loss=-1.3200
+  [smil s1] epoch 4/10 meta-loss=-1.3855
+  [smil s1] epoch 5/10 meta-loss=-1.4399
+  [smil s1] epoch 6/10 meta-loss=-1.4420
+  [smil s1] epoch 7/10 meta-loss=-1.4925
+  [smil s1] epoch 8/10 meta-loss=-1.5172
+  [smil s1] epoch 9/10 meta-loss=-1.5190
+  [smil s1] epoch 10/10 meta-loss=-1.5276
+  [gradblend s1] epoch 1/10 loss=-0.8937 w=[0.19599999487400055, 0.20399999618530273, 0.1589999943971634, 0.1860000044107437, 0.2549999952316284]
+  [gradblend s1] epoch 2/10 loss=-1.7258 w=[0.03799999877810478, 0.004999999888241291, 0.024000000208616257, 0.014000000432133675, 0.9190000295639038]
+  [gradblend s1] epoch 3/10 loss=-1.8095 w=[0.026000000536441803, 0.007000000216066837, 0.026000000536441803, 0.01600000075995922, 0.925000011920929]
+  [gradblend s1] epoch 4/10 loss=-1.8403 w=[0.020999999716877937, 0.006000000052154064, 0.02800000086426735, 0.017000000923871994, 0.9290000200271606]
+  [gradblend s1] epoch 5/10 loss=-1.8547 w=[0.02199999988079071, 0.006000000052154064, 0.032999999821186066, 0.014000000432133675, 0.925000011920929]
+  [gradblend s1] epoch 6/10 loss=-1.8788 w=[0.02199999988079071, 0.007000000216066837, 0.03500000014901161, 0.01600000075995922, 0.9200000166893005]
+  [gradblend s1] epoch 7/10 loss=-1.8920 w=[0.01600000075995922, 0.007000000216066837, 0.03099999949336052, 0.014999999664723873, 0.9309999942779541]
+  [gradblend s1] epoch 8/10 loss=-1.9023 w=[0.017000000923871994, 0.006000000052154064, 0.03500000014901161, 0.014999999664723873, 0.9259999990463257]
+  [gradblend s1] epoch 9/10 loss=-1.9076 w=[0.017999999225139618, 0.006000000052154064, 0.041999999433755875, 0.014999999664723873, 0.9179999828338623]
+  [gradblend s1] epoch 10/10 loss=-1.9202 w=[0.017000000923871994, 0.007000000216066837, 0.04800000041723251, 0.017000000923871994, 0.9110000133514404]
+  [no_optical s1] epoch 1/10 nll=-0.7584
+  [no_optical s1] epoch 2/10 nll=-1.2822
+  [no_optical s1] epoch 3/10 nll=-1.3594
+  [no_optical s1] epoch 4/10 nll=-1.3942
+  [no_optical s1] epoch 5/10 nll=-1.4093
+  [no_optical s1] epoch 6/10 nll=-1.4276
+  [no_optical s1] epoch 7/10 nll=-1.4363
+  [no_optical s1] epoch 8/10 nll=-1.4425
+  [no_optical s1] epoch 9/10 nll=-1.4521
+  [no_optical s1] epoch 10/10 nll=-1.4592
+  [concat s2] epoch 1/10 nll=-0.9828
+  [concat s2] epoch 2/10 nll=-1.4565
+  [concat s2] epoch 3/10 nll=-1.4981
+  [concat s2] epoch 4/10 nll=-1.5244
+  [concat s2] epoch 5/10 nll=-1.5422
+  [concat s2] epoch 6/10 nll=-1.5573
+  [concat s2] epoch 7/10 nll=-1.5705
+  [concat s2] epoch 8/10 nll=-1.5798
+  [concat s2] epoch 9/10 nll=-1.5892
+  [concat s2] epoch 10/10 nll=-1.5960
+  [moddrop s2] epoch 1/10 nll=-0.8777
+  [moddrop s2] epoch 2/10 nll=-1.3738
+  [moddrop s2] epoch 3/10 nll=-1.4345
+  [moddrop s2] epoch 4/10 nll=-1.4526
+  [moddrop s2] epoch 5/10 nll=-1.4698
+  [moddrop s2] epoch 6/10 nll=-1.4827
+  [moddrop s2] epoch 7/10 nll=-1.4945
+  [moddrop s2] epoch 8/10 nll=-1.5057
+  [moddrop s2] epoch 9/10 nll=-1.5110
+  [moddrop s2] epoch 10/10 nll=-1.5226
+  [smil s2] epoch 1/10 meta-loss=-0.4578
+  [smil s2] epoch 2/10 meta-loss=-1.1587
+  [smil s2] epoch 3/10 meta-loss=-1.2574
+  [smil s2] epoch 4/10 meta-loss=-1.3081
+  [smil s2] epoch 5/10 meta-loss=-1.4221
+  [smil s2] epoch 6/10 meta-loss=-1.4206
+  [smil s2] epoch 7/10 meta-loss=-1.4722
+  [smil s2] epoch 8/10 meta-loss=-1.5101
+  [smil s2] epoch 9/10 meta-loss=-1.5064
+  [smil s2] epoch 10/10 meta-loss=-1.4983
+  [gradblend s2] epoch 1/10 loss=-0.8742 w=[0.4189999997615814, 0.20399999618530273, 0.13500000536441803, 0.13300000131130219, 0.10899999737739563]
+  [gradblend s2] epoch 2/10 loss=-1.7443 w=[0.24899999797344208, 0.24899999797344208, 0.24899999797344208, 0.004999999888241291, 0.24899999797344208]
+  [gradblend s2] epoch 3/10 loss=-1.8235 w=[0.24799999594688416, 0.24799999594688416, 0.24799999594688416, 0.006000000052154064, 0.24799999594688416]
+  [gradblend s2] epoch 4/10 loss=-1.8629 w=[0.24799999594688416, 0.24799999594688416, 0.24799999594688416, 0.006000000052154064, 0.24799999594688416]
+  [gradblend s2] epoch 5/10 loss=-1.8778 w=[0.24899999797344208, 0.24899999797344208, 0.24899999797344208, 0.006000000052154064, 0.24899999797344208]
+  [gradblend s2] epoch 6/10 loss=-1.8916 w=[0.24899999797344208, 0.24899999797344208, 0.24899999797344208, 0.004999999888241291, 0.24899999797344208]
+  [gradblend s2] epoch 7/10 loss=-1.9152 w=[0.3050000071525574, 0.3050000071525574, 0.3050000071525574, 0.007000000216066837, 0.07699999958276749]
+  [gradblend s2] epoch 8/10 loss=-1.9183 w=[0.24899999797344208, 0.24899999797344208, 0.24899999797344208, 0.004999999888241291, 0.24899999797344208]
+  [gradblend s2] epoch 9/10 loss=-1.9251 w=[0.27799999713897705, 0.27799999713897705, 0.27799999713897705, 0.006000000052154064, 0.16099999845027924]
+  [gradblend s2] epoch 10/10 loss=-1.9398 w=[0.2980000078678131, 0.2980000078678131, 0.2980000078678131, 0.006000000052154064, 0.10100000351667404]
+  [no_optical s2] epoch 1/10 nll=-0.8020
+  [no_optical s2] epoch 2/10 nll=-1.3224
+  [no_optical s2] epoch 3/10 nll=-1.3844
+  [no_optical s2] epoch 4/10 nll=-1.4061
+  [no_optical s2] epoch 5/10 nll=-1.4178
+  [no_optical s2] epoch 6/10 nll=-1.4313
+  [no_optical s2] epoch 7/10 nll=-1.4388
+  [no_optical s2] epoch 8/10 nll=-1.4494
+  [no_optical s2] epoch 9/10 nll=-1.4575
+  [no_optical s2] epoch 10/10 nll=-1.4668
+  [concat s3] epoch 1/10 nll=-1.0258
+  [concat s3] epoch 2/10 nll=-1.4537
+  [concat s3] epoch 3/10 nll=-1.5061
+  [concat s3] epoch 4/10 nll=-1.5360
+  [concat s3] epoch 5/10 nll=-1.5489
+  [concat s3] epoch 6/10 nll=-1.5664
+  [concat s3] epoch 7/10 nll=-1.5758
+  [concat s3] epoch 8/10 nll=-1.5887
+  [concat s3] epoch 9/10 nll=-1.6000
+  [concat s3] epoch 10/10 nll=-1.6069
+  [moddrop s3] epoch 1/10 nll=-0.9123
+  [moddrop s3] epoch 2/10 nll=-1.3745
+  [moddrop s3] epoch 3/10 nll=-1.4357
+  [moddrop s3] epoch 4/10 nll=-1.4601
+  [moddrop s3] epoch 5/10 nll=-1.4747
+  [moddrop s3] epoch 6/10 nll=-1.4838
+  [moddrop s3] epoch 7/10 nll=-1.4963
+  [moddrop s3] epoch 8/10 nll=-1.5070
+  [moddrop s3] epoch 9/10 nll=-1.5089
+  [moddrop s3] epoch 10/10 nll=-1.5205
+  [smil s3] epoch 1/10 meta-loss=-0.3703
+  [smil s3] epoch 2/10 meta-loss=-1.0969
+  [smil s3] epoch 3/10 meta-loss=-1.1943
+  [smil s3] epoch 4/10 meta-loss=-1.3497
+  [smil s3] epoch 5/10 meta-loss=-1.3018
+  [smil s3] epoch 6/10 meta-loss=-1.4102
+  [smil s3] epoch 7/10 meta-loss=-1.3942
+  [smil s3] epoch 8/10 meta-loss=-1.4610
+  [smil s3] epoch 9/10 meta-loss=-1.4679
+  [smil s3] epoch 10/10 meta-loss=-1.4916
+  [gradblend s3] epoch 1/10 loss=-0.9466 w=[0.2070000022649765, 0.2240000069141388, 0.21799999475479126, 0.16699999570846558, 0.18400000035762787]
+  [gradblend s3] epoch 2/10 loss=-1.6483 w=[0.492000013589859, 0.0020000000949949026, 0.00800000037997961, 0.004999999888241291, 0.492000013589859]
+  [gradblend s3] epoch 3/10 loss=-1.7238 w=[0.49300000071525574, 0.0020000000949949026, 0.007000000216066837, 0.004999999888241291, 0.49300000071525574]
+  [gradblend s3] epoch 4/10 loss=-1.7552 w=[0.49300000071525574, 0.0020000000949949026, 0.007000000216066837, 0.004999999888241291, 0.49300000071525574]
+  [gradblend s3] epoch 5/10 loss=-1.7755 w=[0.49300000071525574, 0.003000000026077032, 0.007000000216066837, 0.004999999888241291, 0.49300000071525574]
+  [gradblend s3] epoch 6/10 loss=-1.7885 w=[0.492000013589859, 0.003000000026077032, 0.00800000037997961, 0.004999999888241291, 0.492000013589859]
+  [gradblend s3] epoch 7/10 loss=-1.7982 w=[0.49300000071525574, 0.0020000000949949026, 0.007000000216066837, 0.004000000189989805, 0.49300000071525574]
+  [gradblend s3] epoch 8/10 loss=-1.8115 w=[0.49300000071525574, 0.0020000000949949026, 0.00800000037997961, 0.004999999888241291, 0.49300000071525574]
+  [gradblend s3] epoch 9/10 loss=-1.8188 w=[0.49300000071525574, 0.0020000000949949026, 0.00800000037997961, 0.004999999888241291, 0.49300000071525574]
+  [gradblend s3] epoch 10/10 loss=-1.8292 w=[0.49300000071525574, 0.0020000000949949026, 0.00800000037997961, 0.004999999888241291, 0.49300000071525574]
+  [no_optical s3] epoch 1/10 nll=-0.8445
+  [no_optical s3] epoch 2/10 nll=-1.3097
+  [no_optical s3] epoch 3/10 nll=-1.3758
+  [no_optical s3] epoch 4/10 nll=-1.4010
+  [no_optical s3] epoch 5/10 nll=-1.4149
+  [no_optical s3] epoch 6/10 nll=-1.4293
+  [no_optical s3] epoch 7/10 nll=-1.4360
+  [no_optical s3] epoch 8/10 nll=-1.4454
+  [no_optical s3] epoch 9/10 nll=-1.4518
+  [no_optical s3] epoch 10/10 nll=-1.4608
+  [concat s4] epoch 1/10 nll=-1.0207
+  [concat s4] epoch 2/10 nll=-1.4536
+  [concat s4] epoch 3/10 nll=-1.5010
+  [concat s4] epoch 4/10 nll=-1.5248
+  [concat s4] epoch 5/10 nll=-1.5443
+  [concat s4] epoch 6/10 nll=-1.5551
+  [concat s4] epoch 7/10 nll=-1.5694
+  [concat s4] epoch 8/10 nll=-1.5769
+  [concat s4] epoch 9/10 nll=-1.5845
+  [concat s4] epoch 10/10 nll=-1.5970
+  [moddrop s4] epoch 1/10 nll=-0.9036
+  [moddrop s4] epoch 2/10 nll=-1.3742
+  [moddrop s4] epoch 3/10 nll=-1.4316
+  [moddrop s4] epoch 4/10 nll=-1.4529
+  [moddrop s4] epoch 5/10 nll=-1.4697
+  [moddrop s4] epoch 6/10 nll=-1.4756
+  [moddrop s4] epoch 7/10 nll=-1.4884
+  [moddrop s4] epoch 8/10 nll=-1.4995
+  [moddrop s4] epoch 9/10 nll=-1.5018
+  [moddrop s4] epoch 10/10 nll=-1.5099
+  [smil s4] epoch 1/10 meta-loss=-0.3155
+  [smil s4] epoch 2/10 meta-loss=-1.2711
+  [smil s4] epoch 3/10 meta-loss=-1.4003
+  [smil s4] epoch 4/10 meta-loss=-1.4473
+  [smil s4] epoch 5/10 meta-loss=-1.4757
+  [smil s4] epoch 6/10 meta-loss=-1.4820
+  [smil s4] epoch 7/10 meta-loss=-1.5079
+  [smil s4] epoch 8/10 meta-loss=-1.5396
+  [smil s4] epoch 9/10 meta-loss=-1.5362
+  [smil s4] epoch 10/10 meta-loss=-1.5483
+  [gradblend s4] epoch 1/10 loss=-0.8916 w=[0.2809999883174896, 0.09000000357627869, 0.33500000834465027, 0.14300000667572021, 0.1509999930858612]
+  [gradblend s4] epoch 2/10 loss=-1.6737 w=[0.5929999947547913, 0.0860000029206276, 0.28700000047683716, 0.013000000268220901, 0.020999999716877937]
+  [gradblend s4] epoch 3/10 loss=-1.6772 w=[0.7419999837875366, 0.18400000035762787, 0.035999998450279236, 0.014999999664723873, 0.02199999988079071]
+  [gradblend s4] epoch 4/10 loss=-1.7172 w=[0.75, 0.1679999977350235, 0.04800000041723251, 0.014999999664723873, 0.017999999225139618]
+  [gradblend s4] epoch 5/10 loss=-1.7782 w=[0.47699999809265137, 0.47699999809265137, 0.024000000208616257, 0.009999999776482582, 0.013000000268220901]
+  [gradblend s4] epoch 6/10 loss=-1.7962 w=[0.4749999940395355, 0.4749999940395355, 0.02800000086426735, 0.010999999940395355, 0.009999999776482582]
+  [gradblend s4] epoch 7/10 loss=-1.8157 w=[0.46799999475479126, 0.46799999475479126, 0.039000000804662704, 0.010999999940395355, 0.013000000268220901]
+  [gradblend s4] epoch 8/10 loss=-1.8274 w=[0.46399998664855957, 0.46399998664855957, 0.05000000074505806, 0.010999999940395355, 0.009999999776482582]
+  [gradblend s4] epoch 9/10 loss=-1.8322 w=[0.4749999940395355, 0.4749999940395355, 0.027000000700354576, 0.009999999776482582, 0.014000000432133675]
+  [gradblend s4] epoch 10/10 loss=-1.8508 w=[0.47699999809265137, 0.47699999809265137, 0.02500000037252903, 0.009999999776482582, 0.012000000104308128]
+  [no_optical s4] epoch 1/10 nll=-0.8268
+  [no_optical s4] epoch 2/10 nll=-1.3242
+  [no_optical s4] epoch 3/10 nll=-1.3812
+  [no_optical s4] epoch 4/10 nll=-1.4029
+  [no_optical s4] epoch 5/10 nll=-1.4165
+  [no_optical s4] epoch 6/10 nll=-1.4237
+  [no_optical s4] epoch 7/10 nll=-1.4348
+  [no_optical s4] epoch 8/10 nll=-1.4405
+  [no_optical s4] epoch 9/10 nll=-1.4515
+  [no_optical s4] epoch 10/10 nll=-1.4592
+
+=== rotation test=4 val=3 train=[1, 2, 5] ===
+  [concat s0] epoch 1/10 nll=-1.0441
+  [concat s0] epoch 2/10 nll=-1.4749
+  [concat s0] epoch 3/10 nll=-1.5177
+  [concat s0] epoch 4/10 nll=-1.5403
+  [concat s0] epoch 5/10 nll=-1.5608
+  [concat s0] epoch 6/10 nll=-1.5724
+  [concat s0] epoch 7/10 nll=-1.5868
+  [concat s0] epoch 8/10 nll=-1.5952
+  [concat s0] epoch 9/10 nll=-1.6005
+  [concat s0] epoch 10/10 nll=-1.6111
+  [moddrop s0] epoch 1/10 nll=-0.9319
+  [moddrop s0] epoch 2/10 nll=-1.3911
+  [moddrop s0] epoch 3/10 nll=-1.4448
+  [moddrop s0] epoch 4/10 nll=-1.4685
+  [moddrop s0] epoch 5/10 nll=-1.4781
+  [moddrop s0] epoch 6/10 nll=-1.4895
+  [moddrop s0] epoch 7/10 nll=-1.4977
+  [moddrop s0] epoch 8/10 nll=-1.5036
+  [moddrop s0] epoch 9/10 nll=-1.5086
+  [moddrop s0] epoch 10/10 nll=-1.5190
+  [smil s0] epoch 1/10 meta-loss=-0.4396
+  [smil s0] epoch 2/10 meta-loss=-1.2844
+  [smil s0] epoch 3/10 meta-loss=-1.3702
+  [smil s0] epoch 4/10 meta-loss=-1.4286
+  [smil s0] epoch 5/10 meta-loss=-1.4076
+  [smil s0] epoch 6/10 meta-loss=-1.4531
+  [smil s0] epoch 7/10 meta-loss=-1.4772
+  [smil s0] epoch 8/10 meta-loss=-1.4940
+  [smil s0] epoch 9/10 meta-loss=-1.5229
+  [smil s0] epoch 10/10 meta-loss=-1.5231
+  [gradblend s0] epoch 1/10 loss=-0.9955 w=[0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224]
+  [gradblend s0] epoch 2/10 loss=-1.7451 w=[0.46700000762939453, 0.004999999888241291, 0.052000001072883606, 0.46700000762939453, 0.00800000037997961]
+  [gradblend s0] epoch 3/10 loss=-1.9139 w=[0.11299999803304672, 0.00800000037997961, 0.125, 0.7400000095367432, 0.014000000432133675]
+  [gradblend s0] epoch 4/10 loss=-1.9674 w=[0.05700000002980232, 0.007000000216066837, 0.2630000114440918, 0.6610000133514404, 0.013000000268220901]
+  [gradblend s0] epoch 5/10 loss=-1.9880 w=[0.06300000101327896, 0.006000000052154064, 0.30000001192092896, 0.6190000176429749, 0.012000000104308128]
+  [gradblend s0] epoch 6/10 loss=-1.9624 w=[0.0949999988079071, 0.008999999612569809, 0.05700000002980232, 0.8240000009536743, 0.014999999664723873]
+  [gradblend s0] epoch 7/10 loss=-1.9772 w=[0.07699999958276749, 0.007000000216066837, 0.0949999988079071, 0.8059999942779541, 0.01600000075995922]
+  [gradblend s0] epoch 8/10 loss=-1.9920 w=[0.06300000101327896, 0.00800000037997961, 0.11999999731779099, 0.7950000166893005, 0.014000000432133675]
+  [gradblend s0] epoch 9/10 loss=-2.0013 w=[0.054999999701976776, 0.00800000037997961, 0.11800000071525574, 0.8029999732971191, 0.014999999664723873]
+  [gradblend s0] epoch 10/10 loss=-2.0016 w=[0.07400000095367432, 0.00800000037997961, 0.10999999940395355, 0.7919999957084656, 0.01600000075995922]
+  [no_optical s0] epoch 1/10 nll=-0.8672
+  [no_optical s0] epoch 2/10 nll=-1.3449
+  [no_optical s0] epoch 3/10 nll=-1.3977
+  [no_optical s0] epoch 4/10 nll=-1.4135
+  [no_optical s0] epoch 5/10 nll=-1.4270
+  [no_optical s0] epoch 6/10 nll=-1.4362
+  [no_optical s0] epoch 7/10 nll=-1.4416
+  [no_optical s0] epoch 8/10 nll=-1.4502
+  [no_optical s0] epoch 9/10 nll=-1.4565
+  [no_optical s0] epoch 10/10 nll=-1.4647
+  [concat s1] epoch 1/10 nll=-0.9644
+  [concat s1] epoch 2/10 nll=-1.4727
+  [concat s1] epoch 3/10 nll=-1.5101
+  [concat s1] epoch 4/10 nll=-1.5450
+  [concat s1] epoch 5/10 nll=-1.5563
+  [concat s1] epoch 6/10 nll=-1.5744
+  [concat s1] epoch 7/10 nll=-1.5834
+  [concat s1] epoch 8/10 nll=-1.5929
+  [concat s1] epoch 9/10 nll=-1.6012
+  [concat s1] epoch 10/10 nll=-1.6071
+  [moddrop s1] epoch 1/10 nll=-0.8592
+  [moddrop s1] epoch 2/10 nll=-1.3759
+  [moddrop s1] epoch 3/10 nll=-1.4429
+  [moddrop s1] epoch 4/10 nll=-1.4705
+  [moddrop s1] epoch 5/10 nll=-1.4862
+  [moddrop s1] epoch 6/10 nll=-1.4991
+  [moddrop s1] epoch 7/10 nll=-1.5061
+  [moddrop s1] epoch 8/10 nll=-1.5116
+  [moddrop s1] epoch 9/10 nll=-1.5210
+  [moddrop s1] epoch 10/10 nll=-1.5251
+  [smil s1] epoch 1/10 meta-loss=-0.5071
+  [smil s1] epoch 2/10 meta-loss=-1.2619
+  [smil s1] epoch 3/10 meta-loss=-1.3715
+  [smil s1] epoch 4/10 meta-loss=-1.3879
+  [smil s1] epoch 5/10 meta-loss=-1.4681
+  [smil s1] epoch 6/10 meta-loss=-1.4912
+  [smil s1] epoch 7/10 meta-loss=-1.5238
+  [smil s1] epoch 8/10 meta-loss=-1.5436
+  [smil s1] epoch 9/10 meta-loss=-1.5393
+  [smil s1] epoch 10/10 meta-loss=-1.5510
+  [gradblend s1] epoch 1/10 loss=-0.9387 w=[0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224]
+  [gradblend s1] epoch 2/10 loss=-1.7320 w=[0.3149999976158142, 0.3149999976158142, 0.04800000041723251, 0.00800000037997961, 0.3149999976158142]
+  [gradblend s1] epoch 3/10 loss=-1.8138 w=[0.31200000643730164, 0.31200000643730164, 0.052000001072883606, 0.009999999776482582, 0.31200000643730164]
+  [gradblend s1] epoch 4/10 loss=-1.8456 w=[0.32100000977516174, 0.32100000977516174, 0.029999999329447746, 0.00800000037997961, 0.32100000977516174]
+  [gradblend s1] epoch 5/10 loss=-1.8745 w=[0.31700000166893005, 0.31700000166893005, 0.03999999910593033, 0.008999999612569809, 0.31700000166893005]
+  [gradblend s1] epoch 6/10 loss=-1.8693 w=[0.32100000977516174, 0.32100000977516174, 0.029999999329447746, 0.00800000037997961, 0.32100000977516174]
+  [gradblend s1] epoch 7/10 loss=-1.8930 w=[0.32100000977516174, 0.32100000977516174, 0.028999999165534973, 0.00800000037997961, 0.32100000977516174]
+  [gradblend s1] epoch 8/10 loss=-1.9037 w=[0.31700000166893005, 0.31700000166893005, 0.03999999910593033, 0.00800000037997961, 0.31700000166893005]
+  [gradblend s1] epoch 9/10 loss=-1.9017 w=[0.3230000138282776, 0.3230000138282776, 0.023000000044703484, 0.00800000037997961, 0.3230000138282776]
+  [gradblend s1] epoch 10/10 loss=-1.9067 w=[0.3199999928474426, 0.3199999928474426, 0.029999999329447746, 0.008999999612569809, 0.3199999928474426]
+  [no_optical s1] epoch 1/10 nll=-0.7855
+  [no_optical s1] epoch 2/10 nll=-1.3022
+  [no_optical s1] epoch 3/10 nll=-1.3785
+  [no_optical s1] epoch 4/10 nll=-1.4152
+  [no_optical s1] epoch 5/10 nll=-1.4288
+  [no_optical s1] epoch 6/10 nll=-1.4413
+  [no_optical s1] epoch 7/10 nll=-1.4513
+  [no_optical s1] epoch 8/10 nll=-1.4555
+  [no_optical s1] epoch 9/10 nll=-1.4650
+  [no_optical s1] epoch 10/10 nll=-1.4680
+  [concat s2] epoch 1/10 nll=-1.0067
+  [concat s2] epoch 2/10 nll=-1.4841
+  [concat s2] epoch 3/10 nll=-1.5254
+  [concat s2] epoch 4/10 nll=-1.5510
+  [concat s2] epoch 5/10 nll=-1.5672
+  [concat s2] epoch 6/10 nll=-1.5759
+  [concat s2] epoch 7/10 nll=-1.5878
+  [concat s2] epoch 8/10 nll=-1.5994
+  [concat s2] epoch 9/10 nll=-1.6067
+  [concat s2] epoch 10/10 nll=-1.6178
+  [moddrop s2] epoch 1/10 nll=-0.8945
+  [moddrop s2] epoch 2/10 nll=-1.3885
+  [moddrop s2] epoch 3/10 nll=-1.4512
+  [moddrop s2] epoch 4/10 nll=-1.4682
+  [moddrop s2] epoch 5/10 nll=-1.4870
+  [moddrop s2] epoch 6/10 nll=-1.4979
+  [moddrop s2] epoch 7/10 nll=-1.5042
+  [moddrop s2] epoch 8/10 nll=-1.5121
+  [moddrop s2] epoch 9/10 nll=-1.5206
+  [moddrop s2] epoch 10/10 nll=-1.5262
+  [smil s2] epoch 1/10 meta-loss=-0.4708
+  [smil s2] epoch 2/10 meta-loss=-1.2216
+  [smil s2] epoch 3/10 meta-loss=-1.3404
+  [smil s2] epoch 4/10 meta-loss=-1.3470
+  [smil s2] epoch 5/10 meta-loss=-1.3669
+  [smil s2] epoch 6/10 meta-loss=-1.4207
+  [smil s2] epoch 7/10 meta-loss=-1.4932
+  [smil s2] epoch 8/10 meta-loss=-1.4953
+  [smil s2] epoch 9/10 meta-loss=-1.5305
+  [smil s2] epoch 10/10 meta-loss=-1.5493
+  [gradblend s2] epoch 1/10 loss=-0.9269 w=[0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224]
+  [gradblend s2] epoch 2/10 loss=-1.7745 w=[0.47200000286102295, 0.004999999888241291, 0.47200000286102295, 0.03799999877810478, 0.014000000432133675]
+  [gradblend s2] epoch 3/10 loss=-1.8606 w=[0.47200000286102295, 0.010999999940395355, 0.47200000286102295, 0.03099999949336052, 0.014000000432133675]
+  [gradblend s2] epoch 4/10 loss=-1.8003 w=[0.6970000267028809, 0.024000000208616257, 0.21699999272823334, 0.041999999433755875, 0.019999999552965164]
+  [gradblend s2] epoch 5/10 loss=-1.8166 w=[0.7129999995231628, 0.029999999329447746, 0.19300000369548798, 0.04399999976158142, 0.019999999552965164]
+  [gradblend s2] epoch 6/10 loss=-1.8465 w=[0.6470000147819519, 0.09300000220537186, 0.20900000631809235, 0.03099999949336052, 0.01899999938905239]
+  [gradblend s2] epoch 7/10 loss=-1.8858 w=[0.4320000112056732, 0.4320000112056732, 0.10400000214576721, 0.019999999552965164, 0.013000000268220901]
+  [gradblend s2] epoch 8/10 loss=-1.9048 w=[0.40700000524520874, 0.40700000524520874, 0.15299999713897705, 0.01899999938905239, 0.013000000268220901]
+  [gradblend s2] epoch 9/10 loss=-1.8893 w=[0.45500001311302185, 0.45500001311302185, 0.052000001072883606, 0.024000000208616257, 0.014000000432133675]
+  [gradblend s2] epoch 10/10 loss=-1.9152 w=[0.42899999022483826, 0.42899999022483826, 0.1080000028014183, 0.019999999552965164, 0.014000000432133675]
+  [no_optical s2] epoch 1/10 nll=-0.8085
+  [no_optical s2] epoch 2/10 nll=-1.3386
+  [no_optical s2] epoch 3/10 nll=-1.4038
+  [no_optical s2] epoch 4/10 nll=-1.4238
+  [no_optical s2] epoch 5/10 nll=-1.4361
+  [no_optical s2] epoch 6/10 nll=-1.4455
+  [no_optical s2] epoch 7/10 nll=-1.4526
+  [no_optical s2] epoch 8/10 nll=-1.4605
+  [no_optical s2] epoch 9/10 nll=-1.4681
+  [no_optical s2] epoch 10/10 nll=-1.4736
+  [concat s3] epoch 1/10 nll=-1.0313
+  [concat s3] epoch 2/10 nll=-1.4682
+  [concat s3] epoch 3/10 nll=-1.5161
+  [concat s3] epoch 4/10 nll=-1.5447
+  [concat s3] epoch 5/10 nll=-1.5638
+  [concat s3] epoch 6/10 nll=-1.5770
+  [concat s3] epoch 7/10 nll=-1.5897
+  [concat s3] epoch 8/10 nll=-1.5981
+  [concat s3] epoch 9/10 nll=-1.6071
+  [concat s3] epoch 10/10 nll=-1.6125
+  [moddrop s3] epoch 1/10 nll=-0.9185
+  [moddrop s3] epoch 2/10 nll=-1.3824
+  [moddrop s3] epoch 3/10 nll=-1.4441
+  [moddrop s3] epoch 4/10 nll=-1.4670
+  [moddrop s3] epoch 5/10 nll=-1.4813
+  [moddrop s3] epoch 6/10 nll=-1.4888
+  [moddrop s3] epoch 7/10 nll=-1.4989
+  [moddrop s3] epoch 8/10 nll=-1.5076
+  [moddrop s3] epoch 9/10 nll=-1.5171
+  [moddrop s3] epoch 10/10 nll=-1.5245
+  [smil s3] epoch 1/10 meta-loss=-0.3652
+  [smil s3] epoch 2/10 meta-loss=-1.1150
+  [smil s3] epoch 3/10 meta-loss=-1.2231
+  [smil s3] epoch 4/10 meta-loss=-1.2994
+  [smil s3] epoch 5/10 meta-loss=-1.3660
+  [smil s3] epoch 6/10 meta-loss=-1.3816
+  [smil s3] epoch 7/10 meta-loss=-1.4354
+  [smil s3] epoch 8/10 meta-loss=-1.4566
+  [smil s3] epoch 9/10 meta-loss=-1.4940
+  [smil s3] epoch 10/10 meta-loss=-1.5238
+  [gradblend s3] epoch 1/10 loss=-0.9716 w=[0.2160000056028366, 0.22200000286102295, 0.22499999403953552, 0.16300000250339508, 0.17499999701976776]
+  [gradblend s3] epoch 2/10 loss=-1.6221 w=[0.890999972820282, 0.00800000037997961, 0.019999999552965164, 0.05900000035762787, 0.02199999988079071]
+  [gradblend s3] epoch 3/10 loss=-1.7065 w=[0.8930000066757202, 0.012000000104308128, 0.01600000075995922, 0.0560000017285347, 0.024000000208616257]
+  [gradblend s3] epoch 4/10 loss=-1.7440 w=[0.8820000290870667, 0.006000000052154064, 0.01600000075995922, 0.07199999690055847, 0.023000000044703484]
+  [gradblend s3] epoch 5/10 loss=-1.7595 w=[0.8880000114440918, 0.007000000216066837, 0.014000000432133675, 0.06599999964237213, 0.02500000037252903]
+  [gradblend s3] epoch 6/10 loss=-1.7670 w=[0.890999972820282, 0.006000000052154064, 0.013000000268220901, 0.06599999964237213, 0.02500000037252903]
+  [gradblend s3] epoch 7/10 loss=-1.7840 w=[0.878000020980835, 0.006000000052154064, 0.013000000268220901, 0.07800000160932541, 0.02500000037252903]
+  [gradblend s3] epoch 8/10 loss=-1.8026 w=[0.8420000076293945, 0.006000000052154064, 0.012000000104308128, 0.11299999803304672, 0.026000000536441803]
+  [gradblend s3] epoch 9/10 loss=-1.8078 w=[0.8389999866485596, 0.006000000052154064, 0.013000000268220901, 0.11599999666213989, 0.02500000037252903]
+  [gradblend s3] epoch 10/10 loss=-1.8188 w=[0.828000009059906, 0.004999999888241291, 0.014000000432133675, 0.12700000405311584, 0.02500000037252903]
+  [no_optical s3] epoch 1/10 nll=-0.8463
+  [no_optical s3] epoch 2/10 nll=-1.3219
+  [no_optical s3] epoch 3/10 nll=-1.3855
+  [no_optical s3] epoch 4/10 nll=-1.4083
+  [no_optical s3] epoch 5/10 nll=-1.4246
+  [no_optical s3] epoch 6/10 nll=-1.4356
+  [no_optical s3] epoch 7/10 nll=-1.4440
+  [no_optical s3] epoch 8/10 nll=-1.4574
+  [no_optical s3] epoch 9/10 nll=-1.4632
+  [no_optical s3] epoch 10/10 nll=-1.4727
+  [concat s4] epoch 1/10 nll=-1.0327
+  [concat s4] epoch 2/10 nll=-1.4700
+  [concat s4] epoch 3/10 nll=-1.5235
+  [concat s4] epoch 4/10 nll=-1.5499
+  [concat s4] epoch 5/10 nll=-1.5663
+  [concat s4] epoch 6/10 nll=-1.5810
+  [concat s4] epoch 7/10 nll=-1.5924
+  [concat s4] epoch 8/10 nll=-1.6012
+  [concat s4] epoch 9/10 nll=-1.6077
+  [concat s4] epoch 10/10 nll=-1.6174
+  [moddrop s4] epoch 1/10 nll=-0.9071
+  [moddrop s4] epoch 2/10 nll=-1.3708
+  [moddrop s4] epoch 3/10 nll=-1.4327
+  [moddrop s4] epoch 4/10 nll=-1.4657
+  [moddrop s4] epoch 5/10 nll=-1.4830
+  [moddrop s4] epoch 6/10 nll=-1.4969
+  [moddrop s4] epoch 7/10 nll=-1.5027
+  [moddrop s4] epoch 8/10 nll=-1.5180
+  [moddrop s4] epoch 9/10 nll=-1.5196
+  [moddrop s4] epoch 10/10 nll=-1.5260
+  [smil s4] epoch 1/10 meta-loss=-0.3403
+  [smil s4] epoch 2/10 meta-loss=-1.2671
+  [smil s4] epoch 3/10 meta-loss=-1.3854
+  [smil s4] epoch 4/10 meta-loss=-1.4524
+  [smil s4] epoch 5/10 meta-loss=-1.4628
+  [smil s4] epoch 6/10 meta-loss=-1.4969
+  [smil s4] epoch 7/10 meta-loss=-1.5198
+  [smil s4] epoch 8/10 meta-loss=-1.5243
+  [smil s4] epoch 9/10 meta-loss=-1.5463
+  [smil s4] epoch 10/10 meta-loss=-1.5502
+  [gradblend s4] epoch 1/10 loss=-0.9375 w=[0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224]
+  [gradblend s4] epoch 2/10 loss=-1.7701 w=[0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224]
+  [gradblend s4] epoch 3/10 loss=-1.8827 w=[0.11500000208616257, 0.22100000083446503, 0.22100000083446503, 0.22100000083446503, 0.22100000083446503]
+  [gradblend s4] epoch 4/10 loss=-1.9360 w=[0.05400000140070915, 0.23600000143051147, 0.23600000143051147, 0.23600000143051147, 0.23600000143051147]
+  [gradblend s4] epoch 5/10 loss=-1.9490 w=[0.09200000017881393, 0.22699999809265137, 0.22699999809265137, 0.22699999809265137, 0.22699999809265137]
+  [gradblend s4] epoch 6/10 loss=-1.9857 w=[0.02199999988079071, 0.24400000274181366, 0.24400000274181366, 0.24400000274181366, 0.24400000274181366]
+  [gradblend s4] epoch 7/10 loss=-1.9938 w=[0.026000000536441803, 0.24300000071525574, 0.24300000071525574, 0.24300000071525574, 0.24300000071525574]
+  [gradblend s4] epoch 8/10 loss=-2.0052 w=[0.02800000086426735, 0.24300000071525574, 0.24300000071525574, 0.24300000071525574, 0.24300000071525574]
+  [gradblend s4] epoch 9/10 loss=-2.0158 w=[0.014999999664723873, 0.2460000067949295, 0.2460000067949295, 0.2460000067949295, 0.2460000067949295]
+  [gradblend s4] epoch 10/10 loss=-2.0135 w=[0.05000000074505806, 0.23800000548362732, 0.23800000548362732, 0.23800000548362732, 0.23800000548362732]
+  [no_optical s4] epoch 1/10 nll=-0.8196
+  [no_optical s4] epoch 2/10 nll=-1.3107
+  [no_optical s4] epoch 3/10 nll=-1.3816
+  [no_optical s4] epoch 4/10 nll=-1.4108
+  [no_optical s4] epoch 5/10 nll=-1.4262
+  [no_optical s4] epoch 6/10 nll=-1.4350
+  [no_optical s4] epoch 7/10 nll=-1.4472
+  [no_optical s4] epoch 8/10 nll=-1.4520
+  [no_optical s4] epoch 9/10 nll=-1.4577
+  [no_optical s4] epoch 10/10 nll=-1.4670
+
+=== rotation test=5 val=4 train=[1, 2, 3] ===
+  [concat s0] epoch 1/10 nll=-1.0503
+  [concat s0] epoch 2/10 nll=-1.4888
+  [concat s0] epoch 3/10 nll=-1.5373
+  [concat s0] epoch 4/10 nll=-1.5591
+  [concat s0] epoch 5/10 nll=-1.5805
+  [concat s0] epoch 6/10 nll=-1.5904
+  [concat s0] epoch 7/10 nll=-1.6021
+  [concat s0] epoch 8/10 nll=-1.6135
+  [concat s0] epoch 9/10 nll=-1.6202
+  [concat s0] epoch 10/10 nll=-1.6306
+  [moddrop s0] epoch 1/10 nll=-0.9344
+  [moddrop s0] epoch 2/10 nll=-1.3951
+  [moddrop s0] epoch 3/10 nll=-1.4444
+  [moddrop s0] epoch 4/10 nll=-1.4713
+  [moddrop s0] epoch 5/10 nll=-1.4832
+  [moddrop s0] epoch 6/10 nll=-1.4992
+  [moddrop s0] epoch 7/10 nll=-1.5073
+  [moddrop s0] epoch 8/10 nll=-1.5211
+  [moddrop s0] epoch 9/10 nll=-1.5278
+  [moddrop s0] epoch 10/10 nll=-1.5389
+  [smil s0] epoch 1/10 meta-loss=-0.4105
+  [smil s0] epoch 2/10 meta-loss=-1.2439
+  [smil s0] epoch 3/10 meta-loss=-1.3595
+  [smil s0] epoch 4/10 meta-loss=-1.4290
+  [smil s0] epoch 5/10 meta-loss=-1.4654
+  [smil s0] epoch 6/10 meta-loss=-1.4525
+  [smil s0] epoch 7/10 meta-loss=-1.4954
+  [smil s0] epoch 8/10 meta-loss=-1.5087
+  [smil s0] epoch 9/10 meta-loss=-1.5315
+  [smil s0] epoch 10/10 meta-loss=-1.5310
+  [gradblend s0] epoch 1/10 loss=-0.9696 w=[0.24199999868869781, 0.18000000715255737, 0.21699999272823334, 0.164000004529953, 0.19699999690055847]
+  [gradblend s0] epoch 2/10 loss=-1.6788 w=[0.47699999809265137, 0.47699999809265137, 0.009999999776482582, 0.017000000923871994, 0.017999999225139618]
+  [gradblend s0] epoch 3/10 loss=-1.7689 w=[0.4779999852180481, 0.4779999852180481, 0.008999999612569809, 0.01899999938905239, 0.017000000923871994]
+  [gradblend s0] epoch 4/10 loss=-1.8079 w=[0.47999998927116394, 0.47999998927116394, 0.008999999612569809, 0.013000000268220901, 0.017999999225139618]
+  [gradblend s0] epoch 5/10 loss=-1.8265 w=[0.4790000021457672, 0.4790000021457672, 0.010999999940395355, 0.013000000268220901, 0.017999999225139618]
+  [gradblend s0] epoch 6/10 loss=-1.8434 w=[0.4790000021457672, 0.4790000021457672, 0.008999999612569809, 0.014000000432133675, 0.017999999225139618]
+  [gradblend s0] epoch 7/10 loss=-1.8579 w=[0.47999998927116394, 0.47999998927116394, 0.009999999776482582, 0.012000000104308128, 0.01600000075995922]
+  [gradblend s0] epoch 8/10 loss=-1.8559 w=[0.4779999852180481, 0.4779999852180481, 0.010999999940395355, 0.014999999664723873, 0.017000000923871994]
+  [gradblend s0] epoch 9/10 loss=-1.8735 w=[0.4779999852180481, 0.4779999852180481, 0.010999999940395355, 0.017000000923871994, 0.01600000075995922]
+  [gradblend s0] epoch 10/10 loss=-1.8856 w=[0.4779999852180481, 0.4779999852180481, 0.013000000268220901, 0.014999999664723873, 0.017000000923871994]
+  [no_optical s0] epoch 1/10 nll=-0.8641
+  [no_optical s0] epoch 2/10 nll=-1.3389
+  [no_optical s0] epoch 3/10 nll=-1.3905
+  [no_optical s0] epoch 4/10 nll=-1.4145
+  [no_optical s0] epoch 5/10 nll=-1.4290
+  [no_optical s0] epoch 6/10 nll=-1.4401
+  [no_optical s0] epoch 7/10 nll=-1.4501
+  [no_optical s0] epoch 8/10 nll=-1.4564
+  [no_optical s0] epoch 9/10 nll=-1.4655
+  [no_optical s0] epoch 10/10 nll=-1.4769
+  [concat s1] epoch 1/10 nll=-0.9596
+  [concat s1] epoch 2/10 nll=-1.4687
+  [concat s1] epoch 3/10 nll=-1.5162
+  [concat s1] epoch 4/10 nll=-1.5466
+  [concat s1] epoch 5/10 nll=-1.5669
+  [concat s1] epoch 6/10 nll=-1.5861
+  [concat s1] epoch 7/10 nll=-1.5954
+  [concat s1] epoch 8/10 nll=-1.6063
+  [concat s1] epoch 9/10 nll=-1.6170
+  [concat s1] epoch 10/10 nll=-1.6267
+  [moddrop s1] epoch 1/10 nll=-0.8492
+  [moddrop s1] epoch 2/10 nll=-1.3609
+  [moddrop s1] epoch 3/10 nll=-1.4252
+  [moddrop s1] epoch 4/10 nll=-1.4565
+  [moddrop s1] epoch 5/10 nll=-1.4708
+  [moddrop s1] epoch 6/10 nll=-1.4860
+  [moddrop s1] epoch 7/10 nll=-1.4956
+  [moddrop s1] epoch 8/10 nll=-1.5021
+  [moddrop s1] epoch 9/10 nll=-1.5149
+  [moddrop s1] epoch 10/10 nll=-1.5250
+  [smil s1] epoch 1/10 meta-loss=-0.4800
+  [smil s1] epoch 2/10 meta-loss=-1.2570
+  [smil s1] epoch 3/10 meta-loss=-1.3899
+  [smil s1] epoch 4/10 meta-loss=-1.4400
+  [smil s1] epoch 5/10 meta-loss=-1.4378
+  [smil s1] epoch 6/10 meta-loss=-1.4941
+  [smil s1] epoch 7/10 meta-loss=-1.5052
+  [smil s1] epoch 8/10 meta-loss=-1.5175
+  [smil s1] epoch 9/10 meta-loss=-1.5421
+  [smil s1] epoch 10/10 meta-loss=-1.5446
+  [gradblend s1] epoch 1/10 loss=-0.9160 w=[0.18299999833106995, 0.21299999952316284, 0.18400000035762787, 0.23899999260902405, 0.18199999630451202]
+  [gradblend s1] epoch 2/10 loss=-1.8846 w=[0.014999999664723873, 0.35199999809265137, 0.6110000014305115, 0.012000000104308128, 0.009999999776482582]
+  [gradblend s1] epoch 3/10 loss=-1.9296 w=[0.009999999776482582, 0.48500001430511475, 0.48500001430511475, 0.010999999940395355, 0.008999999612569809]
+  [gradblend s1] epoch 4/10 loss=-1.9787 w=[0.008999999612569809, 0.4860000014305115, 0.4860000014305115, 0.010999999940395355, 0.00800000037997961]
+  [gradblend s1] epoch 5/10 loss=-1.9930 w=[0.00800000037997961, 0.4860000014305115, 0.4860000014305115, 0.010999999940395355, 0.00800000037997961]
+  [gradblend s1] epoch 6/10 loss=-2.0409 w=[0.00800000037997961, 0.4869999885559082, 0.4869999885559082, 0.009999999776482582, 0.00800000037997961]
+  [gradblend s1] epoch 7/10 loss=-2.0398 w=[0.008999999612569809, 0.48500001430511475, 0.48500001430511475, 0.012000000104308128, 0.008999999612569809]
+  [gradblend s1] epoch 8/10 loss=-2.0504 w=[0.009999999776482582, 0.48500001430511475, 0.48500001430511475, 0.010999999940395355, 0.009999999776482582]
+  [gradblend s1] epoch 9/10 loss=-2.0714 w=[0.008999999612569809, 0.4860000014305115, 0.4860000014305115, 0.009999999776482582, 0.00800000037997961]
+  [gradblend s1] epoch 10/10 loss=-2.0844 w=[0.008999999612569809, 0.4860000014305115, 0.4860000014305115, 0.010999999940395355, 0.008999999612569809]
+  [no_optical s1] epoch 1/10 nll=-0.7791
+  [no_optical s1] epoch 2/10 nll=-1.2982
+  [no_optical s1] epoch 3/10 nll=-1.3686
+  [no_optical s1] epoch 4/10 nll=-1.4026
+  [no_optical s1] epoch 5/10 nll=-1.4157
+  [no_optical s1] epoch 6/10 nll=-1.4313
+  [no_optical s1] epoch 7/10 nll=-1.4397
+  [no_optical s1] epoch 8/10 nll=-1.4465
+  [no_optical s1] epoch 9/10 nll=-1.4562
+  [no_optical s1] epoch 10/10 nll=-1.4627
+  [concat s2] epoch 1/10 nll=-0.9876
+  [concat s2] epoch 2/10 nll=-1.4759
+  [concat s2] epoch 3/10 nll=-1.5183
+  [concat s2] epoch 4/10 nll=-1.5447
+  [concat s2] epoch 5/10 nll=-1.5589
+  [concat s2] epoch 6/10 nll=-1.5765
+  [concat s2] epoch 7/10 nll=-1.5860
+  [concat s2] epoch 8/10 nll=-1.5968
+  [concat s2] epoch 9/10 nll=-1.6091
+  [concat s2] epoch 10/10 nll=-1.6196
+  [moddrop s2] epoch 1/10 nll=-0.8751
+  [moddrop s2] epoch 2/10 nll=-1.3801
+  [moddrop s2] epoch 3/10 nll=-1.4333
+  [moddrop s2] epoch 4/10 nll=-1.4623
+  [moddrop s2] epoch 5/10 nll=-1.4799
+  [moddrop s2] epoch 6/10 nll=-1.4949
+  [moddrop s2] epoch 7/10 nll=-1.5042
+  [moddrop s2] epoch 8/10 nll=-1.5114
+  [moddrop s2] epoch 9/10 nll=-1.5239
+  [moddrop s2] epoch 10/10 nll=-1.5324
+  [smil s2] epoch 1/10 meta-loss=-0.4598
+  [smil s2] epoch 2/10 meta-loss=-1.1100
+  [smil s2] epoch 3/10 meta-loss=-1.2739
+  [smil s2] epoch 4/10 meta-loss=-1.2620
+  [smil s2] epoch 5/10 meta-loss=-1.2387
+  [smil s2] epoch 6/10 meta-loss=-1.3393
+  [smil s2] epoch 7/10 meta-loss=-1.3768
+  [smil s2] epoch 8/10 meta-loss=-1.4602
+  [smil s2] epoch 9/10 meta-loss=-1.4946
+  [smil s2] epoch 10/10 meta-loss=-1.5160
+  [gradblend s2] epoch 1/10 loss=-0.9181 w=[0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224]
+  [gradblend s2] epoch 2/10 loss=-1.7889 w=[0.24899999797344208, 0.24899999797344208, 0.24899999797344208, 0.24899999797344208, 0.004999999888241291]
+  [gradblend s2] epoch 3/10 loss=-1.8720 w=[0.33000001311302185, 0.004999999888241291, 0.33000001311302185, 0.33000001311302185, 0.006000000052154064]
+  [gradblend s2] epoch 4/10 loss=-1.9201 w=[0.27399998903274536, 0.004000000189989805, 0.3580000102519989, 0.3580000102519989, 0.007000000216066837]
+  [gradblend s2] epoch 5/10 loss=-1.9234 w=[0.33000001311302185, 0.004000000189989805, 0.33000001311302185, 0.33000001311302185, 0.006000000052154064]
+  [gradblend s2] epoch 6/10 loss=-1.9366 w=[0.33000001311302185, 0.004000000189989805, 0.33000001311302185, 0.33000001311302185, 0.006000000052154064]
+  [gradblend s2] epoch 7/10 loss=-1.9894 w=[0.20200000703334808, 0.004999999888241291, 0.3930000066757202, 0.3930000066757202, 0.00800000037997961]
+  [gradblend s2] epoch 8/10 loss=-2.0030 w=[0.20800000429153442, 0.004000000189989805, 0.38999998569488525, 0.38999998569488525, 0.007000000216066837]
+  [gradblend s2] epoch 9/10 loss=-1.9837 w=[0.2840000092983246, 0.004999999888241291, 0.35199999809265137, 0.35199999809265137, 0.007000000216066837]
+  [gradblend s2] epoch 10/10 loss=-1.9797 w=[0.33000001311302185, 0.004000000189989805, 0.33000001311302185, 0.33000001311302185, 0.006000000052154064]
+  [no_optical s2] epoch 1/10 nll=-0.7932
+  [no_optical s2] epoch 2/10 nll=-1.3212
+  [no_optical s2] epoch 3/10 nll=-1.3794
+  [no_optical s2] epoch 4/10 nll=-1.3997
+  [no_optical s2] epoch 5/10 nll=-1.4148
+  [no_optical s2] epoch 6/10 nll=-1.4247
+  [no_optical s2] epoch 7/10 nll=-1.4323
+  [no_optical s2] epoch 8/10 nll=-1.4434
+  [no_optical s2] epoch 9/10 nll=-1.4497
+  [no_optical s2] epoch 10/10 nll=-1.4546
+  [concat s3] epoch 1/10 nll=-1.0441
+  [concat s3] epoch 2/10 nll=-1.4793
+  [concat s3] epoch 3/10 nll=-1.5247
+  [concat s3] epoch 4/10 nll=-1.5519
+  [concat s3] epoch 5/10 nll=-1.5693
+  [concat s3] epoch 6/10 nll=-1.5875
+  [concat s3] epoch 7/10 nll=-1.5933
+  [concat s3] epoch 8/10 nll=-1.6113
+  [concat s3] epoch 9/10 nll=-1.6208
+  [concat s3] epoch 10/10 nll=-1.6303
+  [moddrop s3] epoch 1/10 nll=-0.9132
+  [moddrop s3] epoch 2/10 nll=-1.3716
+  [moddrop s3] epoch 3/10 nll=-1.4382
+  [moddrop s3] epoch 4/10 nll=-1.4676
+  [moddrop s3] epoch 5/10 nll=-1.4806
+  [moddrop s3] epoch 6/10 nll=-1.4943
+  [moddrop s3] epoch 7/10 nll=-1.5010
+  [moddrop s3] epoch 8/10 nll=-1.5129
+  [moddrop s3] epoch 9/10 nll=-1.5241
+  [moddrop s3] epoch 10/10 nll=-1.5319
+  [smil s3] epoch 1/10 meta-loss=-0.3751
+  [smil s3] epoch 2/10 meta-loss=-1.1975
+  [smil s3] epoch 3/10 meta-loss=-1.3562
+  [smil s3] epoch 4/10 meta-loss=-1.3304
+  [smil s3] epoch 5/10 meta-loss=-1.3713
+  [smil s3] epoch 6/10 meta-loss=-1.4282
+  [smil s3] epoch 7/10 meta-loss=-1.4313
+  [smil s3] epoch 8/10 meta-loss=-1.4904
+  [smil s3] epoch 9/10 meta-loss=-1.5201
+  [smil s3] epoch 10/10 meta-loss=-1.5299
+  [gradblend s3] epoch 1/10 loss=-0.9672 w=[0.16099999845027924, 0.24199999868869781, 0.2590000033378601, 0.17399999499320984, 0.16500000655651093]
+  [gradblend s3] epoch 2/10 loss=-1.7847 w=[0.2409999966621399, 0.2409999966621399, 0.2409999966621399, 0.2409999966621399, 0.035999998450279236]
+  [gradblend s3] epoch 3/10 loss=-1.8517 w=[0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224]
+  [gradblend s3] epoch 4/10 loss=-1.8882 w=[0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224]
+  [gradblend s3] epoch 5/10 loss=-1.9070 w=[0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224]
+  [gradblend s3] epoch 6/10 loss=-1.9261 w=[0.2199999988079071, 0.2199999988079071, 0.2199999988079071, 0.2199999988079071, 0.11900000274181366]
+  [gradblend s3] epoch 7/10 loss=-1.9374 w=[0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224]
+  [gradblend s3] epoch 8/10 loss=-1.9554 w=[0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224]
+  [gradblend s3] epoch 9/10 loss=-1.9626 w=[0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224]
+  [gradblend s3] epoch 10/10 loss=-1.9813 w=[0.22499999403953552, 0.22499999403953552, 0.22499999403953552, 0.22499999403953552, 0.10199999809265137]
+  [no_optical s3] epoch 1/10 nll=-0.8431
+  [no_optical s3] epoch 2/10 nll=-1.3037
+  [no_optical s3] epoch 3/10 nll=-1.3695
+  [no_optical s3] epoch 4/10 nll=-1.3993
+  [no_optical s3] epoch 5/10 nll=-1.4143
+  [no_optical s3] epoch 6/10 nll=-1.4276
+  [no_optical s3] epoch 7/10 nll=-1.4366
+  [no_optical s3] epoch 8/10 nll=-1.4446
+  [no_optical s3] epoch 9/10 nll=-1.4508
+  [no_optical s3] epoch 10/10 nll=-1.4622
+  [concat s4] epoch 1/10 nll=-1.0305
+  [concat s4] epoch 2/10 nll=-1.4792
+  [concat s4] epoch 3/10 nll=-1.5306
+  [concat s4] epoch 4/10 nll=-1.5540
+  [concat s4] epoch 5/10 nll=-1.5720
+  [concat s4] epoch 6/10 nll=-1.5865
+  [concat s4] epoch 7/10 nll=-1.5996
+  [concat s4] epoch 8/10 nll=-1.6079
+  [concat s4] epoch 9/10 nll=-1.6220
+  [concat s4] epoch 10/10 nll=-1.6254
+  [moddrop s4] epoch 1/10 nll=-0.8962
+  [moddrop s4] epoch 2/10 nll=-1.3688
+  [moddrop s4] epoch 3/10 nll=-1.4313
+  [moddrop s4] epoch 4/10 nll=-1.4617
+  [moddrop s4] epoch 5/10 nll=-1.4781
+  [moddrop s4] epoch 6/10 nll=-1.4937
+  [moddrop s4] epoch 7/10 nll=-1.5025
+  [moddrop s4] epoch 8/10 nll=-1.5060
+  [moddrop s4] epoch 9/10 nll=-1.5245
+  [moddrop s4] epoch 10/10 nll=-1.5294
+  [smil s4] epoch 1/10 meta-loss=-0.3512
+  [smil s4] epoch 2/10 meta-loss=-1.3229
+  [smil s4] epoch 3/10 meta-loss=-1.4314
+  [smil s4] epoch 4/10 meta-loss=-1.4575
+  [smil s4] epoch 5/10 meta-loss=-1.4833
+  [smil s4] epoch 6/10 meta-loss=-1.5167
+  [smil s4] epoch 7/10 meta-loss=-1.5214
+  [smil s4] epoch 8/10 meta-loss=-1.5291
+  [smil s4] epoch 9/10 meta-loss=-1.5535
+  [smil s4] epoch 10/10 meta-loss=-1.5514
+  [gradblend s4] epoch 1/10 loss=-0.9093 w=[0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224]
+  [gradblend s4] epoch 2/10 loss=-1.7420 w=[0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224]
+  [gradblend s4] epoch 3/10 loss=-1.8305 w=[0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224]
+  [gradblend s4] epoch 4/10 loss=-1.8662 w=[0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224]
+  [gradblend s4] epoch 5/10 loss=-1.8949 w=[0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224]
+  [gradblend s4] epoch 6/10 loss=-1.9118 w=[0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224]
+  [gradblend s4] epoch 7/10 loss=-1.9242 w=[0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224]
+  [gradblend s4] epoch 8/10 loss=-1.9386 w=[0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224]
+  [gradblend s4] epoch 9/10 loss=-1.9480 w=[0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224]
+  [gradblend s4] epoch 10/10 loss=-1.9519 w=[0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224, 0.20000000298023224]
+  [no_optical s4] epoch 1/10 nll=-0.8132
+  [no_optical s4] epoch 2/10 nll=-1.3115
+  [no_optical s4] epoch 3/10 nll=-1.3781
+  [no_optical s4] epoch 4/10 nll=-1.3952
+  [no_optical s4] epoch 5/10 nll=-1.4175
+  [no_optical s4] epoch 6/10 nll=-1.4271
+  [no_optical s4] epoch 7/10 nll=-1.4403
+  [no_optical s4] epoch 8/10 nll=-1.4432
+  [no_optical s4] epoch 9/10 nll=-1.4529
+  [no_optical s4] epoch 10/10 nll=-1.4588
+
+=== H1/H2 complete ===
+compute: {'wall_seconds': 1276.8, 'stage_seconds': {'tune_s': 57.1}, 'threads': 4, 'cpu_cores_available': 8, 'peak_rss_mb': 634.9, 'device': 'cpu', 'config': 'config/h1h2.yaml', 'n_rotations': 5, 'n_seeds': 5, 'n_methods': 5, 'budget': {'wall_hours_limit': 4, 'cores': 4, 'ram_gb': 16}, 'projection_note': '5x5x5 measured to fit; no silent reduction applied'}
+H1: contradicted - at 50% optical loss, SMIL−no_optical mean RMSE diff=0.9129 (CI [-0.2687,2.0946]); no_optical matches or beats SMIL
+H2: supported - clean: FA_g=0.0360 FA_u=0.2962 defer=0.4171; silent_optical_30: FA_g=0.1104 FA_u=0.3150 defer=0.3554

@@ -14,6 +14,7 @@ from src.receipt import SCHEMA, read_trace, trace_hash
 TOP = ["schema", "config", "dataset", "model", "thresholds", "scenarios", "claims_sample", "trace", "obligations"]
 PROV = ["dataset_doi", "dataset_sha256", "row_index", "date", "orbit", "optical_available", "repaired",
         "config_sha256", "action"]
+# optical_consistent is optional for backward-compatible receipts; present in new claims.
 
 
 def validate(path, strict=True):

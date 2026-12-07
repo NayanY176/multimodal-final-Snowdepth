@@ -1,0 +1,20 @@
+{
+  "budget": {
+    "cores": 4,
+    "ram_gb": 16,
+    "wall_hours_limit": 4
+  },
+  "config": "config/h1h2.yaml",
+  "cpu_cores_available": 8,
+  "device": "cpu",
+  "n_methods": 5,
+  "n_rotations": 5,
+  "n_seeds": 5,
+  "peak_rss_mb": 634.9,
+  "projection_note": "5x5x5 measured to fit; no silent reduction applied",
+  "stage_seconds": {
+    "tune_s": 57.1
+  },
+  "threads": 4,
+  "wall_seconds": 1276.8
+}

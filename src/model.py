@@ -30,18 +30,25 @@ class MultiModalNet(nn.Module):
         self.head = nn.Sequential(nn.Linear(hidden * len(groups), 64), nn.ReLU(),
                                   nn.Dropout(dropout), nn.Linear(64, 2))
 
-    def forward(self, x, mask=None):
-        """x: [B, F] standardised features; mask: [B, G] with 1 = modality present."""
+    def group_embeddings(self, x, mask=None):
+        """Per-group embeddings [B, H]; masked groups use the learned token when use_token=True."""
         if mask is None:
             mask = torch.ones(x.shape[0], len(self.names), device=x.device)
-        zs = []
+        out = {}
         for i, g in enumerate(self.names):
             m = mask[:, i:i + 1]
             xg = x[:, self.slices[g]]
             if self.use_token:
-                zs.append(m * self.enc[g](xg) + (1 - m) * self.token[g])
+                out[g] = m * self.enc[g](xg) + (1 - m) * self.token[g]
             else:
-                zs.append(self.enc[g](xg * m))
+                out[g] = self.enc[g](xg * m)
+        return out
+
+    def forward(self, x, mask=None):
+        """x: [B, F] standardised features; mask: [B, G] with 1 = modality present."""
+        if mask is None:
+            mask = torch.ones(x.shape[0], len(self.names), device=x.device)
+        zs = [self.group_embeddings(x, mask)[g] for g in self.names]
         out = self.head(torch.cat(zs, dim=-1))
         mean = F.softplus(out[:, 0])                 # snow depth >= 0 by construction
         logvar = out[:, 1].clamp(-6.0, 4.0)
@@ -50,6 +57,40 @@ class MultiModalNet(nn.Module):
 
 def gaussian_nll(mean, logvar, y):
     return 0.5 * (logvar + (y - mean) ** 2 * torch.exp(-logvar)).mean()
+
+
+class GradBlendNet(MultiModalNet):
+    """Gradient-blending multimodal regressor (Wang et al., 2020 — CPU-friendly adaptation).
+
+    Shared per-group encoders + fusion head (as MultiModalNet with learned missing tokens),
+    plus a per-modality auxiliary head. Training blends the main NLL with weighted auxiliary
+    NLLs; blend weights are re-estimated from per-modality overfitting on a held-out slice
+    of the *training* split (never the test fold):
+        overfit_g = max(NLL_val_g - NLL_train_g, 0)
+        w_g ∝ 1 / (overfit_g + eps), normalised to sum to 1.
+    At test time only the fusion head is used (same interface as MultiModalNet).
+    """
+
+    def __init__(self, groups, hidden=32, dropout=0.1):
+        super().__init__(groups, hidden=hidden, use_token=True, dropout=dropout)
+        self.aux = nn.ModuleDict({
+            g: nn.Sequential(nn.Linear(hidden, 32), nn.ReLU(), nn.Linear(32, 2)) for g in self.names
+        })
+        # Uniform blend weights until the first re-estimation
+        self.register_buffer("blend_w", torch.ones(len(self.names)) / len(self.names))
+
+    def aux_forward(self, x, mask=None):
+        emb = self.group_embeddings(x, mask)
+        out = {}
+        for g in self.names:
+            o = self.aux[g](emb[g])
+            out[g] = (F.softplus(o[:, 0]), o[:, 1].clamp(-6.0, 4.0))
+        return out
+
+    def set_blend_weights(self, weights):
+        w = torch.as_tensor(weights, dtype=self.blend_w.dtype, device=self.blend_w.device)
+        w = w.clamp(min=1e-6)
+        self.blend_w.copy_(w / w.sum())
 
 
 class SMILNet(nn.Module):
@@ -95,8 +136,8 @@ class SMILNet(nn.Module):
     def optical_embedding(self, x):
         return self.enc_opt(x[:, self.opt_slice])
 
-    def forward(self, x, mask=None, missing=None, sample_w=True, sample_r=True):
-        """mask [B, G] (1 = present). missing=True/False forces all rows missing/present (meta-learning)."""
+    def _h_obs_and_opt(self, x, mask=None, missing=None, sample_w=False):
+        """Observed-group and (possibly imputed) optical embeddings; also returns sigma_w for KL."""
         xo = x[:, self.obs_idx]
         if mask is not None:
             xo = xo * mask[:, self.obs_group]
@@ -110,6 +151,34 @@ class SMILNet(nn.Module):
             h_opt = present * h_true + (1 - present) * h_hat
         else:
             h_opt = h_hat if missing else h_true
+        return h_obs, h_opt, sigma_w
+
+    def group_embeddings(self, x, mask=None, sample_w=False):
+        """Embeddings for A1. Optical may be SMIL-imputed when masked.
+
+        SMIL fuses non-optical groups into one observed encoder, so we log `optical` and
+        `observed`, plus a per-group view obtained by encoding that group alone (other
+        observed inputs zeroed) — enough for batch effective-rank / dim-std per evidence group.
+        """
+        h_obs, h_opt, _ = self._h_obs_and_opt(x, mask=mask, sample_w=sample_w)
+        out = {"optical": h_opt, "observed": h_obs}
+        for g in self.names:
+            if g == "optical":
+                continue
+            gi = self.names.index(g)
+            pos = (self.obs_group == gi).nonzero(as_tuple=False).view(-1)
+            xo = torch.zeros(x.shape[0], len(self.obs_idx), device=x.device, dtype=x.dtype)
+            local = x[:, self.slices[g]]
+            if len(pos) == local.shape[1]:
+                xo[:, pos] = local
+            if mask is not None:
+                xo = xo * mask[:, gi:gi + 1]
+            out[g] = self.enc_obs(xo)
+        return out
+
+    def forward(self, x, mask=None, missing=None, sample_w=True, sample_r=True):
+        """mask [B, G] (1 = present). missing=True/False forces all rows missing/present (meta-learning)."""
+        h_obs, h_opt, sigma_w = self._h_obs_and_opt(x, mask=mask, missing=missing, sample_w=sample_w)
         z = torch.cat([h_obs, h_opt], dim=-1)
         mu_r, sraw = self.reg(z).chunk(2, dim=-1)
         sigma_r = F.softplus(sraw) + 1e-3

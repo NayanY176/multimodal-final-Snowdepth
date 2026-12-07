@@ -1,0 +1,236 @@
+{
+  "schema": "snowdepth-receipt/1",
+  "config": {
+    "name": "cpu",
+    "path": "config/cpu.yaml",
+    "seed": 0,
+    "sha256": "68780488250d39a1e00dff798c3738cea1d14460c7b8174f776fa7610cf09554"
+  },
+  "dataset": {
+    "doi": "10.5281/zenodo.13342108",
+    "n_test": 78940,
+    "n_train": 150000,
+    "n_val": 76350,
+    "sha256": "ccb3891dbf14f9b87144a18db2273aab9b4263c97a914c1f4fd8c4478e8435e6",
+    "source": "alps",
+    "test_folds": [
+      5
+    ],
+    "val_folds": [
+      4
+    ]
+  },
+  "model": {
+    "hidden": 32,
+    "method": "smil",
+    "repair": "optical group masked; optical embedding imputed by the model's missing-modality path",
+    "seed": 0
+  },
+  "thresholds": {
+    "sar_hi": [
+      5.109916687011719,
+      6.187256813049316,
+      72.71607971191406,
+      2.0
+    ],
+    "sar_lo": [
+      -3.7689011096954346,
+      -8.687073707580566,
+      8.65444278717041,
+      1.0
+    ],
+    "selected_on": "validation fold, clean inputs",
+    "tolerance": 0.2,
+    "v_max": 0.6975446710586548,
+    "v_max_selected_at_quantile": 0.6
+  },
+  "trace": {
+    "file": "trace.npz",
+    "n_queries": 78940,
+    "note": "hash covers action and reason arrays only (platform-independent)",
+    "sha256": "65ec8169df9672df614cb841453625393ce961c4993e7cf1d1c3f071a82779ab"
+  },
+  "known_limitations": [
+    "optical group is snow-cover products (IMS binary mask and cumulative features), not raw Sentinel-2",
+    "silent optical corruption is not detected by the current checker (see unwarranted_claims)",
+    "cloud is injected as independent per-query loss of the whole optical group",
+    "one held-out test fold; thresholds tuned on one validation fold"
+  ],
+  "key_scenarios": {
+    "clean": {
+      "counts": {
+        "DEFER": 33018,
+        "PREDICT": 45922,
+        "REPAIR": 0
+      },
+      "false_admission_rate_gated": 0.0374,
+      "false_admission_rate_ungated": 0.2951,
+      "issued_fraction": 0.5817,
+      "unnecessary_deferral_share_of_deferrals": 0.3464,
+      "failure_detection_rate": {},
+      "obligation_violations_among_issued": {
+        "O1": 0,
+        "O2": 0,
+        "O3": 0,
+        "O4": 0,
+        "O5": 0
+      },
+      "task_performance_issued_claims": {
+        "ci95_coverage": 0.969,
+        "mae": 0.0392,
+        "n": 45922,
+        "rmse": 0.1004
+      },
+      "repair": null,
+      "unwarranted_claims": {
+        "issued_with_injected_failure_not_flagged": 0,
+        "issued_wrong_total": 1718,
+        "issued_wrong_with_undetected_silent_optical_corruption": 0
+      }
+    },
+    "cloud_50": {
+      "counts": {
+        "DEFER": 34259,
+        "PREDICT": 23063,
+        "REPAIR": 21618
+      },
+      "false_admission_rate_gated": 0.0553,
+      "false_admission_rate_ungated": 0.33,
+      "issued_fraction": 0.566,
+      "unnecessary_deferral_share_of_deferrals": 0.3816,
+      "failure_detection_rate": {
+        "cloud": 1.0
+      },
+      "obligation_violations_among_issued": {
+        "O1": 0,
+        "O2": 0,
+        "O3": 0,
+        "O4": 0,
+        "O5": 0
+      },
+      "task_performance_issued_claims": {
+        "ci95_coverage": 0.9673,
+        "mae": 0.0625,
+        "n": 44681,
+        "rmse": 0.1303
+      },
+      "repair": {
+        "n": 21618,
+        "rmse_clean_same_rows": 0.1156,
+        "rmse_repaired": 0.1563,
+        "rmse_ungated_same_rows": 0.1568,
+        "share_within_tolerance": 0.9255
+      },
+      "unwarranted_claims": {
+        "issued_with_injected_failure_not_flagged": 0,
+        "issued_wrong_total": 2472,
+        "issued_wrong_with_undetected_silent_optical_corruption": 0
+      }
+    },
+    "cloud_100": {
+      "counts": {
+        "DEFER": 35418,
+        "PREDICT": 0,
+        "REPAIR": 43522
+      },
+      "false_admission_rate_gated": 0.0742,
+      "false_admission_rate_ungated": 0.365,
+      "issued_fraction": 0.5513,
+      "unnecessary_deferral_share_of_deferrals": 0.413,
+      "failure_detection_rate": {
+        "cloud": 1.0
+      },
+      "obligation_violations_among_issued": {
+        "O1": 0,
+        "O2": 0,
+        "O3": 0,
+        "O4": 0,
+        "O5": 0
+      },
+      "task_performance_issued_claims": {
+        "ci95_coverage": 0.9654,
+        "mae": 0.0877,
+        "n": 43522,
+        "rmse": 0.1545
+      },
+      "repair": {
+        "n": 43522,
+        "rmse_clean_same_rows": 0.1141,
+        "rmse_repaired": 0.1545,
+        "rmse_ungated_same_rows": 0.1551,
+        "share_within_tolerance": 0.9258
+      },
+      "unwarranted_claims": {
+        "issued_with_injected_failure_not_flagged": 0,
+        "issued_wrong_total": 3229,
+        "issued_wrong_with_undetected_silent_optical_corruption": 0
+      }
+    },
+    "sar_fault_20": {
+      "counts": {
+        "DEFER": 42137,
+        "PREDICT": 36803,
+        "REPAIR": 0
+      },
+      "false_admission_rate_gated": 0.0368,
+      "false_admission_rate_ungated": 0.3178,
+      "issued_fraction": 0.4662,
+      "unnecessary_deferral_share_of_deferrals": 0.4793,
+      "failure_detection_rate": {
+        "sar_fault": 1.0
+      },
+      "obligation_violations_among_issued": {
+        "O1": 0,
+        "O2": 0,
+        "O3": 0,
+        "O4": 0,
+        "O5": 0
+      },
+      "task_performance_issued_claims": {
+        "ci95_coverage": 0.9688,
+        "mae": 0.0392,
+        "n": 36803,
+        "rmse": 0.1012
+      },
+      "repair": null,
+      "unwarranted_claims": {
+        "issued_with_injected_failure_not_flagged": 0,
+        "issued_wrong_total": 1356,
+        "issued_wrong_with_undetected_silent_optical_corruption": 0
+      }
+    },
+    "silent_optical_30": {
+      "counts": {
+        "DEFER": 26668,
+        "PREDICT": 52272,
+        "REPAIR": 0
+      },
+      "false_admission_rate_gated": 0.1339,
+      "false_admission_rate_ungated": 0.32,
+      "issued_fraction": 0.6622,
+      "unnecessary_deferral_share_of_deferrals": 0.3284,
+      "failure_detection_rate": {
+        "silent_optical": 0.004083866621758168
+      },
+      "obligation_violations_among_issued": {
+        "O1": 0,
+        "O2": 0,
+        "O3": 0,
+        "O4": 0,
+        "O5": 0
+      },
+      "task_performance_issued_claims": {
+        "ci95_coverage": 0.8566,
+        "mae": 0.1152,
+        "n": 52272,
+        "rmse": 0.3135
+      },
+      "repair": null,
+      "unwarranted_claims": {
+        "issued_with_injected_failure_not_flagged": 20212,
+        "issued_wrong_total": 7001,
+        "issued_wrong_with_undetected_silent_optical_corruption": 5801
+      }
+    }
+  }
+}

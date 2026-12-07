@@ -1,14 +1,14 @@
 {
-  "wall_seconds": 238.6,
+  "wall_seconds": 33.4,
   "stage_seconds": {
-    "load_data_s": 1.5,
-    "train_or_load_models_s": 145.4,
-    "cloud_sweep_s": 69.0,
-    "checker_gate_failure_injection_s": 22.6
+    "load_data_s": 0.4,
+    "train_or_load_models_s": 0.0,
+    "cloud_sweep_s": 24.1,
+    "checker_gate_failure_injection_s": 8.8
   },
   "threads": 4,
-  "cpu_cores_available": 1,
-  "peak_rss_mb": 1008.9,
+  "cpu_cores_available": 8,
+  "peak_rss_mb": 579408.0,
   "device": "cpu",
   "config": "config/cpu.yaml",
   "mode": "evaluate"

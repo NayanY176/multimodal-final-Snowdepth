@@ -1,5 +1,5 @@
 {
-  "wall_seconds": 0.1,
+  "wall_seconds": 0.0,
   "stage_seconds": {
     "load_data_s": 0.0,
     "train_or_load_models_s": 0.0,
@@ -7,8 +7,8 @@
     "checker_gate_failure_injection_s": 0.0
   },
   "threads": 4,
-  "cpu_cores_available": 1,
-  "peak_rss_mb": 547.1,
+  "cpu_cores_available": 8,
+  "peak_rss_mb": 204864.0,
   "device": "cpu",
   "config": "config/smoke.yaml",
   "mode": "evaluate"
