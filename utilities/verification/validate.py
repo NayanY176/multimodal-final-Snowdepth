@@ -1,7 +1,8 @@
 """Strict receipt validator.  Usage: python -m utilities.verification.validate --strict experiments/receipt.json
 
-Checks schema, internal consistency (counts, rates, obligation audit), that every sample claim is a well-formed
-typed claim with complete provenance, and recomputes the trace hash from the stored trace file.
+Checks schema, that action counts sum to the query count, that rates lie in [0, 1], that issued claims
+have zero obligation violations, that every sample claim is a well-formed typed claim with complete
+provenance, and recomputes the trace hash from the stored trace file. It does not recompute rates from the trace.
 NOTE: this is the project's own validator; it should be replaced by / compared with the course's validator.
 """
 import argparse

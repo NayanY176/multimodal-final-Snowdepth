@@ -26,7 +26,7 @@ from .checker import (
     fit_optical_consistency, fit_sar_limits, group_columns, select_embed_collapse_thresholds,
     select_vmax,
 )
-from .data import GROUPS, load_alps, load_netcdf, make_synthetic
+from .data import GROUPS, load_alps, load_cpu_eval_cache, load_netcdf, make_synthetic
 from .gate import REPAIR
 from .injection import inject
 from .receipt import SCHEMA, sha256_file, trace_hash, write_json, write_trace
@@ -52,6 +52,14 @@ def get_data(cfg):
         return dict(Xtr=X[tr], ytr=y[tr], Xva=X[va], yva=y[va], Xte=X[te], yte=y[te],
                     rte=np.full(te.sum(), np.nan, np.float32), groups=GROUPS, meta_te=meta)
     if d["source"] == "alps":
+        cache = d.get("eval_cache")
+        if not Path(d["path"]).exists() and cache and Path(cache).exists():
+            print(f"  alps: raw table missing; using cached evaluation slice {cache}")
+            return load_cpu_eval_cache(cache)
+        if not Path(d["path"]).exists():
+            raise FileNotFoundError(
+                f"Alps table not found at {d['path']}. Download it during setup, or keep {cache} in the repository."
+            )
         X, y, ref, fold, _, groups, meta = load_alps(d["path"])
         test = np.isin(fold, d["test_folds"])
         val = np.isin(fold, d.get("val_folds", []))
@@ -412,7 +420,13 @@ def run_system_eval(cfg, cfg_path, device, S, bundle):
         actions[name], reasons[name], results[name] = res["action"], res["reason"], res
     d = cfg["data"]
     doi = "10.5281/zenodo.13342108" if d["source"] == "alps" else "synthetic"
-    ctx = {"doi": doi, "dataset_sha256": sha256_file(d["path"]) if d["source"] == "alps" else "synthetic",
+    if d["source"] == "alps" and Path(d["path"]).exists():
+        dataset_sha256 = sha256_file(d["path"])
+    elif d["source"] == "alps":
+        dataset_sha256 = S.get("dataset_sha256") or "cached-eval-slice"
+    else:
+        dataset_sha256 = "synthetic"
+    ctx = {"doi": doi, "dataset_sha256": dataset_sha256,
            "config_sha256": sha256_file(cfg_path)}
     claims = build_claims(results["clean"], meta, range(min(3, len(yte))), ctx)
     rep_scn = next((n for n in results if (results[n]["action"] == REPAIR).any()), None)

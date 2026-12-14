@@ -1,4 +1,6 @@
-# Full CPU evaluation on the Alps in-situ dataset (Dunmire et al., Zenodo 13342108): put training_data.p in data/raw/.
+# Full CPU evaluation on the Alps in-situ dataset (Dunmire et al., Zenodo 13342108).
+# Setup may download training_data.p into data/raw/. If that file is absent, evaluate
+# uses the committed slice data/cpu_eval_cache.npz, which holds the same train/val/test rows.
 # 930 sites, 2015-2021; `fold` column = 5 spatial folds by site. Test on whole held-out folds.
 name: cpu
 seed: 0
@@ -7,6 +9,7 @@ threads: 4
 data:
   source: alps
   path: data/raw/training_data.p
+  eval_cache: data/cpu_eval_cache.npz
   test_folds: [5]
   val_folds: [4]          # thresholds (v_max) are tuned here, never on the test fold
   max_train_samples: 150000

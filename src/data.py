@@ -156,3 +156,25 @@ def load_alps(path):
             "orbit": pd.to_numeric(df.orbit, errors="coerce").fillna(-1).astype(int).to_numpy()[ok]}
     return (X[ok], df.sd_insitu.to_numpy(np.float32)[ok], df.sd_hans.to_numpy(np.float32)[ok],
             df.fold.to_numpy(int)[ok], df.site.to_numpy(int)[ok], groups, meta)
+
+
+def load_cpu_eval_cache(path):
+    """Load the committed CPU evaluation slice. Arrays match get_data() for config/cpu.yaml."""
+    z = np.load(path, allow_pickle=False)
+    groups = {}
+    for g, cols in zip(z["group_names"].tolist(), z["group_columns"].tolist()):
+        groups[str(g)] = str(cols).split(",")
+    meta = {
+        "site": z["meta_site"],
+        "lat": z["meta_lat"],
+        "lon": z["meta_lon"],
+        "date": z["meta_date"],
+        "orbit": z["meta_orbit"],
+    }
+    return {
+        "Xtr": z["Xtr"], "ytr": z["ytr"],
+        "Xva": z["Xva"], "yva": z["yva"],
+        "Xte": z["Xte"], "yte": z["yte"], "rte": z["rte"],
+        "groups": groups, "meta_te": meta,
+        "dataset_sha256": str(z["dataset_sha256"]),
+    }

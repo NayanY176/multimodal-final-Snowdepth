@@ -1,7 +1,7 @@
 # Multimodal snow depth under missing optical evidence
 
 Evidence-bounded system: each (station, date) query goes through a deterministic checker and a fail-closed gate
-(Predict / Repair / Defer) before a typed `SnowDepthClaim` is issued. CPU only, no network after the data download.
+(Predict / Repair / Defer) before a typed `SnowDepthClaim` is issued. CPU only. The dataset download is part of setup. After setup, CPU evaluation can run offline from the committed cache.
 
 ## Final deliverables (RFP section 9)
 The six-page report and the poster are submitted separately. This repository is the reproducible system.
@@ -35,15 +35,17 @@ Dataset check: `shasum -a 256 data/raw/training_data.p` →
 | Updated fallback plan | `PROGRESS_GATE_REPORT` (separate document) |
 
 ## Reproduction (clean checkout)
+Setup is the environment install plus, for a rerun from the raw table, the dataset download. The download is not part of the offline evaluation step. `data/cpu_eval_cache.npz` is already in the repository and holds the train, validation, and test rows that `evaluate` reads, so `python -m src evaluate --config config/cpu.yaml --device cpu` runs with no network and without `training_data.p`.
+
 ```bash
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.lock         # exact environment (or: pip install -r requirements.txt)
 
-# Download Alps dataset (model_training.zip) from https://doi.org/10.5281/zenodo.13342108
-# and extract training_data.p into data/raw/:
+# Setup download, only if you want to rebuild from the raw Alps table.
+# model_training.zip comes from https://doi.org/10.5281/zenodo.13342108
 mkdir -p data/raw
-# unzip -j model_training.zip training_data.p -d data/raw/
-# (verifies data/raw/training_data.p exists; all subsequent commands run offline)
+unzip -j model_training.zip training_data.p -d data/raw/
+shasum -a 256 data/raw/training_data.p
 
 pytest -q
 python -m src run      --config config/smoke.yaml --device cpu
@@ -51,14 +53,15 @@ python -m src evaluate --config config/cpu.yaml   --device cpu
 python -m utilities.verification.validate --strict experiments/receipt.json
 for f in experiments/h2_moddrop_f{1,2,3,4,5}_s0_receipt.json; do python -m utilities.verification.validate --strict "$f"; done
 
-# Full H1/H2 (5 folds × 5 seeds × 5 methods; ~1 h on 4 CPU threads, << 4 h budget):
+# Full H1/H2 needs the raw table. Measured 1277 s (21 min) on 4 CPU threads; see experiments/h1h2_compute.json.
 python -m src h1h2         --config config/h1h2.yaml --device cpu
-# Follow-up analysis (reuses cached 5×5 checkpoints; 0 models retrained):
+# Follow-up analysis also needs the raw table. It reuses cached 5×5 checkpoints and retrains 0 models.
+# Measured 485 s in experiments/followup_compute.json; oracle adds 108 s.
 python -m src followup     --config config/h1h2.yaml --device cpu
 python -m src smil-patched --config config/h1h2.yaml --device cpu
 python -m src oracle       --config config/h1h2.yaml --device cpu
 ```
-`evaluate` reuses cached `experiments/cpu_*.pt` (delete to retrain).
+`evaluate` reuses cached `experiments/cpu_*.pt` (delete to retrain). If `data/raw/training_data.p` is present, `evaluate` reads that file. If it is absent, `evaluate` reads `data/cpu_eval_cache.npz`.
 `h1h2` writes fold-tagged checkpoints `experiments/h1h2_*_f{k}_s{s}.pt` and
 `experiments/h1h2_{raw,summary,smil_tune,compute}.json` plus per-fold receipts/traces.
 `followup`, `smil-patched`, and `oracle` reuse cached `h1h2_*` checkpoints without retraining and write
