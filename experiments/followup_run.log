@@ -1,0 +1,13 @@
+=== TASK 1: SMIL Diagnosis ===
+
+=== TASK 2: H2 Re-run with moddrop, gradblend, and smil (cached checkpoints) ===
+  [H2 moddrop] 25 fold x seed runs done in 117.2s
+  [H2 gradblend] 25 fold x seed runs done in 115.9s
+  [H2 smil] 25 fold x seed runs done in 206.9s
+
+=== TASK 3: Exact Calibration Table & Paired RMSE Diffs ===
+
+=== TASK 4: Sensitivity Sweeps (defer_weight & tolerance) ===
+  [Sensitivity] 5x5 x 3x7 done in 38.5s
+
+=== Follow-up complete === {'wall_seconds': 484.8, 'peak_rss_mb': 758.6, 'threads': 4, 'device': 'cpu', 'retrained_models': 0}

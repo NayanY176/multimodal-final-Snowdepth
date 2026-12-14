@@ -1,0 +1,7 @@
+{
+  "device": "cpu",
+  "peak_rss_mb": 758.6,
+  "retrained_models": 0,
+  "threads": 4,
+  "wall_seconds": 484.8
+}

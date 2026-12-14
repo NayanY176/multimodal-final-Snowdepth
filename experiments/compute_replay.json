@@ -1,0 +1,15 @@
+{
+  "wall_seconds": 111.0,
+  "stage_seconds": {
+    "load_data_s": 1.8,
+    "train_or_load_models_s": 0.1,
+    "cloud_sweep_s": 77.8,
+    "checker_gate_failure_injection_s": 31.4
+  },
+  "threads": 4,
+  "cpu_cores_available": 1,
+  "peak_rss_mb": 924.5,
+  "device": "cpu",
+  "config": "config/cpu.yaml",
+  "mode": "evaluate"
+}

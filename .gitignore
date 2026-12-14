@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.mplconfig/
+.DS_Store
+data/raw/*.p
+data/raw/*.nc
+data/raw/training_data.p
+experiments/smoke_*.pt
+
+# Report and poster are submitted separately; they are not part of the repository.
+report/
+experiments/figures/SnowDepth_NayanYadav_ECE432_Poster.pdf
+experiments/figures/SnowDepth_NayanYadav_ECE432_Poster.png

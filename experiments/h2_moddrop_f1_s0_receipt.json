@@ -1,0 +1,1509 @@
+{
+  "claims_sample": [
+    {
+      "confidence_interval": [
+        0.0,
+        0.0982
+      ],
+      "estimate_meters": 0.0006,
+      "location": {
+        "lat": 45.832500460003324,
+        "lon": 7.821388721000395,
+        "station_id": 18
+      },
+      "provenance": {
+        "action": "PREDICT",
+        "config_sha256": "43b7a3d9b44f10594644add081ca9e51068d4a1322a963b8d27b21a2e356e81f",
+        "dataset_doi": "10.5281/zenodo.13342108",
+        "dataset_sha256": "ccb3891dbf14f9b87144a18db2273aab9b4263c97a914c1f4fd8c4478e8435e6",
+        "date": "2015-10-01",
+        "optical_available": true,
+        "optical_consistent": true,
+        "orbit": 15,
+        "repaired": false,
+        "row_index": 0
+      },
+      "risk_tier": "medium",
+      "type": "SnowDepthClaim"
+    },
+    {
+      "confidence_interval": [
+        0.0,
+        0.0988
+      ],
+      "estimate_meters": 0.0012,
+      "location": {
+        "lat": 45.832500460003324,
+        "lon": 7.821388721000395,
+        "station_id": 18
+      },
+      "provenance": {
+        "action": "PREDICT",
+        "config_sha256": "43b7a3d9b44f10594644add081ca9e51068d4a1322a963b8d27b21a2e356e81f",
+        "dataset_doi": "10.5281/zenodo.13342108",
+        "dataset_sha256": "ccb3891dbf14f9b87144a18db2273aab9b4263c97a914c1f4fd8c4478e8435e6",
+        "date": "2015-10-13",
+        "optical_available": true,
+        "optical_consistent": true,
+        "orbit": 15,
+        "repaired": false,
+        "row_index": 1
+      },
+      "risk_tier": "medium",
+      "type": "SnowDepthClaim"
+    },
+    {
+      "confidence_interval": [
+        0.0,
+        0.0999
+      ],
+      "estimate_meters": 0.0023,
+      "location": {
+        "lat": 45.832500460003324,
+        "lon": 7.821388721000395,
+        "station_id": 18
+      },
+      "provenance": {
+        "action": "PREDICT",
+        "config_sha256": "43b7a3d9b44f10594644add081ca9e51068d4a1322a963b8d27b21a2e356e81f",
+        "dataset_doi": "10.5281/zenodo.13342108",
+        "dataset_sha256": "ccb3891dbf14f9b87144a18db2273aab9b4263c97a914c1f4fd8c4478e8435e6",
+        "date": "2015-10-25",
+        "optical_available": true,
+        "optical_consistent": true,
+        "orbit": 15,
+        "repaired": false,
+        "row_index": 2
+      },
+      "risk_tier": "medium",
+      "type": "SnowDepthClaim"
+    },
+    {
+      "confidence_interval": [
+        0.0,
+        0.0992
+      ],
+      "estimate_meters": 0.0016,
+      "location": {
+        "lat": 45.832500460003324,
+        "lon": 7.821388721000395,
+        "station_id": 18
+      },
+      "provenance": {
+        "action": "REPAIR",
+        "config_sha256": "43b7a3d9b44f10594644add081ca9e51068d4a1322a963b8d27b21a2e356e81f",
+        "dataset_doi": "10.5281/zenodo.13342108",
+        "dataset_sha256": "ccb3891dbf14f9b87144a18db2273aab9b4263c97a914c1f4fd8c4478e8435e6",
+        "date": "2015-10-01",
+        "optical_available": false,
+        "optical_consistent": true,
+        "orbit": 15,
+        "repaired": true,
+        "row_index": 0
+      },
+      "risk_tier": "medium",
+      "type": "SnowDepthClaim"
+    },
+    {
+      "confidence_interval": [
+        0.0,
+        0.0995
+      ],
+      "estimate_meters": 0.0019,
+      "location": {
+        "lat": 45.832500460003324,
+        "lon": 7.821388721000395,
+        "station_id": 18
+      },
+      "provenance": {
+        "action": "REPAIR",
+        "config_sha256": "43b7a3d9b44f10594644add081ca9e51068d4a1322a963b8d27b21a2e356e81f",
+        "dataset_doi": "10.5281/zenodo.13342108",
+        "dataset_sha256": "ccb3891dbf14f9b87144a18db2273aab9b4263c97a914c1f4fd8c4478e8435e6",
+        "date": "2015-10-13",
+        "optical_available": false,
+        "optical_consistent": true,
+        "orbit": 15,
+        "repaired": true,
+        "row_index": 1
+      },
+      "risk_tier": "medium",
+      "type": "SnowDepthClaim"
+    }
+  ],
+  "config": {
+    "name": "h1h2",
+    "path": "config/h1h2.yaml",
+    "seed": 0,
+    "sha256": "43b7a3d9b44f10594644add081ca9e51068d4a1322a963b8d27b21a2e356e81f"
+  },
+  "dataset": {
+    "doi": "10.5281/zenodo.13342108",
+    "n_test": 71659,
+    "n_train": 150000,
+    "n_val": 78940,
+    "sha256": "ccb3891dbf14f9b87144a18db2273aab9b4263c97a914c1f4fd8c4478e8435e6",
+    "source": "alps",
+    "test_fold": 1,
+    "train_folds": [
+      2,
+      3,
+      4
+    ],
+    "val_fold": 5
+  },
+  "fold_rotation_rule": "val = ((test - 2) mod 5) + 1",
+  "model": {
+    "hidden": 32,
+    "method": "moddrop",
+    "repair": "optical group masked; optical embedding imputed by cached moddrop missing-modality path",
+    "seed": 0
+  },
+  "obligations": {
+    "audited_in": "scenarios.*.policy.obligation_violations_among_issued",
+    "definitions": {
+      "O1": "optical group available, or the claim is marked as repaired",
+      "O2": "confidence-interval width <= v_max",
+      "O3": "SAR inputs valid (finite and within limits)",
+      "O4": "provenance complete",
+      "O5": "estimate and interval lower bound clipped at 0",
+      "O6": "optical values consistent with SAR/terrain/season predictors, or the claim is marked as repaired",
+      "O7": "repaired optical embedding is non-collapsed (effective rank and dim-std above thresholds)"
+    }
+  },
+  "scenarios": {
+    "clean": {
+      "checker": {
+        "embed_collapse_blocked": 0,
+        "optical_inconsistent": 940,
+        "optical_missing": 0,
+        "sar_invalid": 248
+      },
+      "counts": {
+        "DEFER": 26338,
+        "PREDICT": 44708,
+        "REPAIR": 613
+      },
+      "embedding_metrics": {
+        "land": {
+          "effective_rank": 5.069705511706653,
+          "mean_dim_std": 0.24550453901593686,
+          "mean_participation_ratio": 7.796981137989636,
+          "min_dim_std": 0.14491532285580574,
+          "n": 613
+        },
+        "optical": {
+          "effective_rank": 0.0,
+          "mean_dim_std": 0.04738548742374304,
+          "mean_participation_ratio": 15.457588932804864,
+          "min_dim_std": 0.047385487423743045,
+          "n": 613
+        },
+        "sar": {
+          "effective_rank": 10.775746136926305,
+          "mean_dim_std": 0.20596402915630901,
+          "mean_participation_ratio": 11.394210260021344,
+          "min_dim_std": 0.13860746025751136,
+          "n": 613
+        },
+        "season": {
+          "effective_rank": 2.1721301248375537,
+          "mean_dim_std": 0.6139316432871976,
+          "mean_participation_ratio": 6.993684735551416,
+          "min_dim_std": 0.4204030401175856,
+          "n": 613
+        },
+        "terrain": {
+          "effective_rank": 10.800460727579283,
+          "mean_dim_std": 0.2293728099554714,
+          "mean_participation_ratio": 9.616035236098172,
+          "min_dim_std": 0.1755176067269593,
+          "n": 613
+        }
+      },
+      "injection": {},
+      "policy": {
+        "deferral_rate": 0.36754629565023234,
+        "embed_collapse_blocked": 0,
+        "failure_detection_rate": {},
+        "false_admission_rate_gated": 0.04737318240992035,
+        "false_admission_rate_ungated": 0.2679635495890258,
+        "false_flag_optical_inconsistent_on_clean_rows": 0.01311768235671723,
+        "issued_fraction": 0.6324537043497677,
+        "obligation_violations_among_issued": {
+          "O1": 0,
+          "O2": 0,
+          "O3": 0,
+          "O4": 0,
+          "O5": 0,
+          "O6": 0,
+          "O7": 0
+        },
+        "repair": {
+          "n": 613,
+          "rmse_clean_same_rows": 0.20203243950539004,
+          "rmse_repaired": 0.2104394539859695,
+          "rmse_ungated_same_rows": 0.20203243950539004,
+          "share_within_tolerance": 0.9119086460032626
+        },
+        "unnecessary_deferral_share_of_deferrals": 0.35260839851165615,
+        "unnecessary_deferrals": 9287
+      },
+      "task_performance_issued_claims": {
+        "ci95_coverage": 0.9655126762428013,
+        "mae": 0.04347265878397392,
+        "n": 45321,
+        "rmse": 0.11373730406443915
+      },
+      "unwarranted_claims": {
+        "issued_with_injected_failure_not_flagged": 0,
+        "issued_wrong_total": 2147,
+        "issued_wrong_with_undetected_silent_optical_corruption": 0
+      }
+    },
+    "cloud_10": {
+      "checker": {
+        "embed_collapse_blocked": 0,
+        "optical_inconsistent": 857,
+        "optical_missing": 7151,
+        "sar_invalid": 248
+      },
+      "counts": {
+        "DEFER": 26573,
+        "PREDICT": 40173,
+        "REPAIR": 4913
+      },
+      "embedding_metrics": {
+        "land": {
+          "effective_rank": 7.443990013604382,
+          "mean_dim_std": 0.21675345199728535,
+          "mean_participation_ratio": 9.625197547812636,
+          "min_dim_std": 0.14491532285580574,
+          "n": 4913
+        },
+        "optical": {
+          "effective_rank": 0.0,
+          "mean_dim_std": 0.047385487423743045,
+          "mean_participation_ratio": 15.457588932804864,
+          "min_dim_std": 0.047385487423743045,
+          "n": 4913
+        },
+        "sar": {
+          "effective_rank": 9.88396803916231,
+          "mean_dim_std": 0.2202139457520173,
+          "mean_participation_ratio": 11.566845778884101,
+          "min_dim_std": 0.13482881271903666,
+          "n": 4913
+        },
+        "season": {
+          "effective_rank": 2.1310406879114003,
+          "mean_dim_std": 0.5027162037956525,
+          "mean_participation_ratio": 10.442066004748117,
+          "min_dim_std": 0.26309832364440267,
+          "n": 4913
+        },
+        "terrain": {
+          "effective_rank": 10.736592763661964,
+          "mean_dim_std": 0.2995312115858084,
+          "mean_participation_ratio": 11.30996648589039,
+          "min_dim_std": 0.1755176067269593,
+          "n": 4913
+        }
+      },
+      "injection": {
+        "cloud": 0.1
+      },
+      "policy": {
+        "deferral_rate": 0.3708257162394117,
+        "embed_collapse_blocked": 0,
+        "failure_detection_rate": {
+          "cloud": 1.0
+        },
+        "false_admission_rate_gated": 0.04866255600408109,
+        "false_admission_rate_ungated": 0.27216399893942145,
+        "false_flag_optical_inconsistent_on_clean_rows": null,
+        "issued_fraction": 0.6291742837605884,
+        "obligation_violations_among_issued": {
+          "O1": 0,
+          "O2": 0,
+          "O3": 0,
+          "O4": 0,
+          "O5": 0,
+          "O6": 0,
+          "O7": 0
+        },
+        "repair": {
+          "n": 4913,
+          "rmse_clean_same_rows": 0.12571985939673858,
+          "rmse_repaired": 0.14261548112499006,
+          "rmse_ungated_same_rows": 0.14437333439134412,
+          "share_within_tolerance": 0.9354773051088948
+        },
+        "unnecessary_deferral_share_of_deferrals": 0.3570541527113988,
+        "unnecessary_deferrals": 9488
+      },
+      "task_performance_issued_claims": {
+        "ci95_coverage": 0.9654881781484275,
+        "mae": 0.044360924393203896,
+        "n": 45086,
+        "rmse": 0.11518019058722256
+      },
+      "unwarranted_claims": {
+        "issued_with_injected_failure_not_flagged": 0,
+        "issued_wrong_total": 2194,
+        "issued_wrong_with_undetected_silent_optical_corruption": 0
+      }
+    },
+    "cloud_100": {
+      "checker": {
+        "embed_collapse_blocked": 0,
+        "optical_inconsistent": 0,
+        "optical_missing": 71659,
+        "sar_invalid": 248
+      },
+      "counts": {
+        "DEFER": 28649,
+        "PREDICT": 0,
+        "REPAIR": 43010
+      },
+      "embedding_metrics": {
+        "land": {
+          "effective_rank": 7.4274497758461955,
+          "mean_dim_std": 0.21286588249188731,
+          "mean_participation_ratio": 9.87932089861786,
+          "min_dim_std": 0.14491532285580574,
+          "n": 43010
+        },
+        "optical": {
+          "effective_rank": 0.0,
+          "mean_dim_std": 0.04738548742374304,
+          "mean_participation_ratio": 15.457588932804866,
+          "min_dim_std": 0.047385487423743045,
+          "n": 43010
+        },
+        "sar": {
+          "effective_rank": 9.85292703135014,
+          "mean_dim_std": 0.22157218142779292,
+          "mean_participation_ratio": 11.629457697099152,
+          "min_dim_std": 0.13333851868649899,
+          "n": 43010
+        },
+        "season": {
+          "effective_rank": 2.1055020113962746,
+          "mean_dim_std": 0.4849031218748046,
+          "mean_participation_ratio": 10.849693943969703,
+          "min_dim_std": 0.26309832364440267,
+          "n": 43010
+        },
+        "terrain": {
+          "effective_rank": 10.87136633541623,
+          "mean_dim_std": 0.30984811266388307,
+          "mean_participation_ratio": 11.477348218501392,
+          "min_dim_std": 0.1755176067269593,
+          "n": 43010
+        }
+      },
+      "injection": {
+        "cloud": 1.0
+      },
+      "policy": {
+        "deferral_rate": 0.39979625727403395,
+        "embed_collapse_blocked": 0,
+        "failure_detection_rate": {
+          "cloud": 1.0
+        },
+        "false_admission_rate_gated": 0.0594977912113462,
+        "false_admission_rate_ungated": 0.3078189759834773,
+        "false_flag_optical_inconsistent_on_clean_rows": null,
+        "issued_fraction": 0.600203742725966,
+        "obligation_violations_among_issued": {
+          "O1": 0,
+          "O2": 0,
+          "O3": 0,
+          "O4": 0,
+          "O5": 0,
+          "O6": 0,
+          "O7": 0
+        },
+        "repair": {
+          "n": 43010,
+          "rmse_clean_same_rows": 0.10375190985642072,
+          "rmse_repaired": 0.12266003973590126,
+          "rmse_ungated_same_rows": 0.12658708286700318,
+          "share_within_tolerance": 0.9405022087886538
+        },
+        "unnecessary_deferral_share_of_deferrals": 0.3939753569060002,
+        "unnecessary_deferrals": 11287
+      },
+      "task_performance_issued_claims": {
+        "ci95_coverage": 0.9625203441060218,
+        "mae": 0.05254442505641266,
+        "n": 43010,
+        "rmse": 0.12266003973590126
+      },
+      "unwarranted_claims": {
+        "issued_with_injected_failure_not_flagged": 0,
+        "issued_wrong_total": 2559,
+        "issued_wrong_with_undetected_silent_optical_corruption": 0
+      }
+    },
+    "cloud_20": {
+      "checker": {
+        "embed_collapse_blocked": 0,
+        "optical_inconsistent": 772,
+        "optical_missing": 14302,
+        "sar_invalid": 248
+      },
+      "counts": {
+        "DEFER": 26790,
+        "PREDICT": 35743,
+        "REPAIR": 9126
+      },
+      "embedding_metrics": {
+        "land": {
+          "effective_rank": 7.447271150536712,
+          "mean_dim_std": 0.2143996929732501,
+          "mean_participation_ratio": 9.766435925653848,
+          "min_dim_std": 0.14491532285580574,
+          "n": 9126
+        },
+        "optical": {
+          "effective_rank": 0.0,
+          "mean_dim_std": 0.04738548742374305,
+          "mean_participation_ratio": 15.457588932804862,
+          "min_dim_std": 0.047385487423743045,
+          "n": 9126
+        },
+        "sar": {
+          "effective_rank": 9.883538091487175,
+          "mean_dim_std": 0.2203073214546466,
+          "mean_participation_ratio": 11.640856415309656,
+          "min_dim_std": 0.13333851868649899,
+          "n": 9126
+        },
+        "season": {
+          "effective_rank": 2.1290334789241427,
+          "mean_dim_std": 0.4918955340555153,
+          "mean_participation_ratio": 10.644313615881746,
+          "min_dim_std": 0.26309832364440267,
+          "n": 9126
+        },
+        "terrain": {
+          "effective_rank": 10.721759172354902,
+          "mean_dim_std": 0.30549117279085564,
+          "mean_participation_ratio": 11.35183880325559,
+          "min_dim_std": 0.1755176067269593,
+          "n": 9126
+        }
+      },
+      "injection": {
+        "cloud": 0.2
+      },
+      "policy": {
+        "deferral_rate": 0.37385394716644105,
+        "embed_collapse_blocked": 0,
+        "failure_detection_rate": {
+          "cloud": 1.0
+        },
+        "false_admission_rate_gated": 0.05032427734070294,
+        "false_admission_rate_ungated": 0.2752759597538341,
+        "false_flag_optical_inconsistent_on_clean_rows": null,
+        "issued_fraction": 0.626146052833559,
+        "obligation_violations_among_issued": {
+          "O1": 0,
+          "O2": 0,
+          "O3": 0,
+          "O4": 0,
+          "O5": 0,
+          "O6": 0,
+          "O7": 0
+        },
+        "repair": {
+          "n": 9126,
+          "rmse_clean_same_rows": 0.1132761389010815,
+          "rmse_repaired": 0.13228948192046777,
+          "rmse_ungated_same_rows": 0.13506989701143643,
+          "share_within_tolerance": 0.9360070129300898
+        },
+        "unnecessary_deferral_share_of_deferrals": 0.36173945502053007,
+        "unnecessary_deferrals": 9691
+      },
+      "task_performance_issued_claims": {
+        "ci95_coverage": 0.9645412199959883,
+        "mae": 0.04538823425886543,
+        "n": 44869,
+        "rmse": 0.11581295765138186
+      },
+      "unwarranted_claims": {
+        "issued_with_injected_failure_not_flagged": 0,
+        "issued_wrong_total": 2258,
+        "issued_wrong_with_undetected_silent_optical_corruption": 0
+      }
+    },
+    "cloud_30": {
+      "checker": {
+        "embed_collapse_blocked": 0,
+        "optical_inconsistent": 649,
+        "optical_missing": 21451,
+        "sar_invalid": 248
+      },
+      "counts": {
+        "DEFER": 26999,
+        "PREDICT": 31284,
+        "REPAIR": 13376
+      },
+      "embedding_metrics": {
+        "land": {
+          "effective_rank": 7.423612208910883,
+          "mean_dim_std": 0.2138289196630369,
+          "mean_participation_ratio": 9.81916576553657,
+          "min_dim_std": 0.14491532285580574,
+          "n": 13376
+        },
+        "optical": {
+          "effective_rank": 0.0,
+          "mean_dim_std": 0.04738548742374305,
+          "mean_participation_ratio": 15.457588932804866,
+          "min_dim_std": 0.047385487423743045,
+          "n": 13376
+        },
+        "sar": {
+          "effective_rank": 9.902527026739465,
+          "mean_dim_std": 0.22149365808563726,
+          "mean_participation_ratio": 11.593184040609126,
+          "min_dim_std": 0.13359568890105644,
+          "n": 13376
+        },
+        "season": {
+          "effective_rank": 2.1253320274076777,
+          "mean_dim_std": 0.4869100371592309,
+          "mean_participation_ratio": 10.717113610584855,
+          "min_dim_std": 0.26309832364440267,
+          "n": 13376
+        },
+        "terrain": {
+          "effective_rank": 10.766796442401604,
+          "mean_dim_std": 0.3079386170552988,
+          "mean_participation_ratio": 11.39960377437651,
+          "min_dim_std": 0.1755176067269593,
+          "n": 13376
+        }
+      },
+      "injection": {
+        "cloud": 0.3
+      },
+      "policy": {
+        "deferral_rate": 0.37677053824362605,
+        "embed_collapse_blocked": 0,
+        "failure_detection_rate": {
+          "cloud": 1.0
+        },
+        "false_admission_rate_gated": 0.05154500671742051,
+        "false_admission_rate_ungated": 0.2815975662512734,
+        "false_flag_optical_inconsistent_on_clean_rows": null,
+        "issued_fraction": 0.623229461756374,
+        "obligation_violations_among_issued": {
+          "O1": 0,
+          "O2": 0,
+          "O3": 0,
+          "O4": 0,
+          "O5": 0,
+          "O6": 0,
+          "O7": 0
+        },
+        "repair": {
+          "n": 13376,
+          "rmse_clean_same_rows": 0.10788152811051867,
+          "rmse_repaired": 0.12770078830367404,
+          "rmse_ungated_same_rows": 0.1305060821828133,
+          "share_within_tolerance": 0.9386214114832536
+        },
+        "unnecessary_deferral_share_of_deferrals": 0.36560613356050226,
+        "unnecessary_deferrals": 9871
+      },
+      "task_performance_issued_claims": {
+        "ci95_coverage": 0.9639722346618899,
+        "mae": 0.046522216685897816,
+        "n": 44660,
+        "rmse": 0.11787789525239133
+      },
+      "unwarranted_claims": {
+        "issued_with_injected_failure_not_flagged": 0,
+        "issued_wrong_total": 2302,
+        "issued_wrong_with_undetected_silent_optical_corruption": 0
+      }
+    },
+    "cloud_40": {
+      "checker": {
+        "embed_collapse_blocked": 0,
+        "optical_inconsistent": 569,
+        "optical_missing": 28667,
+        "sar_invalid": 248
+      },
+      "counts": {
+        "DEFER": 27281,
+        "PREDICT": 26817,
+        "REPAIR": 17561
+      },
+      "embedding_metrics": {
+        "land": {
+          "effective_rank": 7.428519155160538,
+          "mean_dim_std": 0.21436033673850932,
+          "mean_participation_ratio": 9.789123757306655,
+          "min_dim_std": 0.14491532285580574,
+          "n": 17561
+        },
+        "optical": {
+          "effective_rank": 0.0,
+          "mean_dim_std": 0.04738548742374305,
+          "mean_participation_ratio": 15.457588932804864,
+          "min_dim_std": 0.047385487423743045,
+          "n": 17561
+        },
+        "sar": {
+          "effective_rank": 9.890473188613957,
+          "mean_dim_std": 0.220240875541227,
+          "mean_participation_ratio": 11.645526056164163,
+          "min_dim_std": 0.13333851868649899,
+          "n": 17561
+        },
+        "season": {
+          "effective_rank": 2.1108975174691813,
+          "mean_dim_std": 0.49039028802820417,
+          "mean_participation_ratio": 10.799644303697303,
+          "min_dim_std": 0.26309832364440267,
+          "n": 17561
+        },
+        "terrain": {
+          "effective_rank": 10.875577820505494,
+          "mean_dim_std": 0.30883549761306983,
+          "mean_participation_ratio": 11.411499329737843,
+          "min_dim_std": 0.1755176067269593,
+          "n": 17561
+        }
+      },
+      "injection": {
+        "cloud": 0.4
+      },
+      "policy": {
+        "deferral_rate": 0.38070584295064125,
+        "embed_collapse_blocked": 0,
+        "failure_detection_rate": {
+          "cloud": 1.0
+        },
+        "false_admission_rate_gated": 0.05178241470999144,
+        "false_admission_rate_ungated": 0.28402573298538913,
+        "false_flag_optical_inconsistent_on_clean_rows": null,
+        "issued_fraction": 0.6192941570493588,
+        "obligation_violations_among_issued": {
+          "O1": 0,
+          "O2": 0,
+          "O3": 0,
+          "O4": 0,
+          "O5": 0,
+          "O6": 0,
+          "O7": 0
+        },
+        "repair": {
+          "n": 17561,
+          "rmse_clean_same_rows": 0.10448564305147726,
+          "rmse_repaired": 0.1231542396079354,
+          "rmse_ungated_same_rows": 0.1269529685528715,
+          "share_within_tolerance": 0.9411195262228802
+        },
+        "unnecessary_deferral_share_of_deferrals": 0.37022103295333747,
+        "unnecessary_deferrals": 10100
+      },
+      "task_performance_issued_claims": {
+        "ci95_coverage": 0.9647573121817117,
+        "mae": 0.0466329360976927,
+        "n": 44378,
+        "rmse": 0.11591606427591826
+      },
+      "unwarranted_claims": {
+        "issued_with_injected_failure_not_flagged": 0,
+        "issued_wrong_total": 2298,
+        "issued_wrong_with_undetected_silent_optical_corruption": 0
+      }
+    },
+    "cloud_50": {
+      "checker": {
+        "embed_collapse_blocked": 0,
+        "optical_inconsistent": 445,
+        "optical_missing": 35627,
+        "sar_invalid": 248
+      },
+      "counts": {
+        "DEFER": 27531,
+        "PREDICT": 22478,
+        "REPAIR": 21650
+      },
+      "embedding_metrics": {
+        "land": {
+          "effective_rank": 7.44357351843347,
+          "mean_dim_std": 0.21329651793725513,
+          "mean_participation_ratio": 9.862729396742289,
+          "min_dim_std": 0.14491532285580574,
+          "n": 21650
+        },
+        "optical": {
+          "effective_rank": 0.0,
+          "mean_dim_std": 0.047385487423743045,
+          "mean_participation_ratio": 15.457588932804866,
+          "min_dim_std": 0.047385487423743045,
+          "n": 21650
+        },
+        "sar": {
+          "effective_rank": 9.864288144261362,
+          "mean_dim_std": 0.2213227748677945,
+          "mean_participation_ratio": 11.628940364510527,
+          "min_dim_std": 0.13333851868649899,
+          "n": 21650
+        },
+        "season": {
+          "effective_rank": 2.1183575063619253,
+          "mean_dim_std": 0.48556923636183175,
+          "mean_participation_ratio": 10.752444347999422,
+          "min_dim_std": 0.26309832364440267,
+          "n": 21650
+        },
+        "terrain": {
+          "effective_rank": 10.861651691669406,
+          "mean_dim_std": 0.308941779085969,
+          "mean_participation_ratio": 11.462371374178636,
+          "min_dim_std": 0.1755176067269593,
+          "n": 21650
+        }
+      },
+      "injection": {
+        "cloud": 0.5
+      },
+      "policy": {
+        "deferral_rate": 0.3841945882582788,
+        "embed_collapse_blocked": 0,
+        "failure_detection_rate": {
+          "cloud": 1.0
+        },
+        "false_admission_rate_gated": 0.05293691080493111,
+        "false_admission_rate_ungated": 0.2886587867539318,
+        "false_flag_optical_inconsistent_on_clean_rows": null,
+        "issued_fraction": 0.6158054117417212,
+        "obligation_violations_among_issued": {
+          "O1": 0,
+          "O2": 0,
+          "O3": 0,
+          "O4": 0,
+          "O5": 0,
+          "O6": 0,
+          "O7": 0
+        },
+        "repair": {
+          "n": 21650,
+          "rmse_clean_same_rows": 0.10665365756199217,
+          "rmse_repaired": 0.12492698737109868,
+          "rmse_ungated_same_rows": 0.12753527954390076,
+          "share_within_tolerance": 0.9407852193995381
+        },
+        "unnecessary_deferral_share_of_deferrals": 0.3739421016308888,
+        "unnecessary_deferrals": 10295
+      },
+      "task_performance_issued_claims": {
+        "ci95_coverage": 0.96464829586657,
+        "mae": 0.04752531902723189,
+        "n": 44128,
+        "rmse": 0.11777221378938844
+      },
+      "unwarranted_claims": {
+        "issued_with_injected_failure_not_flagged": 0,
+        "issued_wrong_total": 2336,
+        "issued_wrong_with_undetected_silent_optical_corruption": 0
+      }
+    },
+    "cloud_60": {
+      "checker": {
+        "embed_collapse_blocked": 0,
+        "optical_inconsistent": 371,
+        "optical_missing": 42941,
+        "sar_invalid": 248
+      },
+      "counts": {
+        "DEFER": 27771,
+        "PREDICT": 17900,
+        "REPAIR": 25988
+      },
+      "embedding_metrics": {
+        "land": {
+          "effective_rank": 7.427174444314159,
+          "mean_dim_std": 0.21306514318410527,
+          "mean_participation_ratio": 9.880036052278195,
+          "min_dim_std": 0.14491532285580574,
+          "n": 25988
+        },
+        "optical": {
+          "effective_rank": 0.0,
+          "mean_dim_std": 0.04738548742374305,
+          "mean_participation_ratio": 15.457588932804866,
+          "min_dim_std": 0.047385487423743045,
+          "n": 25988
+        },
+        "sar": {
+          "effective_rank": 9.854533475092918,
+          "mean_dim_std": 0.2209935886401057,
+          "mean_participation_ratio": 11.633304290800865,
+          "min_dim_std": 0.13333851868649899,
+          "n": 25988
+        },
+        "season": {
+          "effective_rank": 2.1109400690879183,
+          "mean_dim_std": 0.48731024192761246,
+          "mean_participation_ratio": 10.82005781227804,
+          "min_dim_std": 0.26309832364440267,
+          "n": 25988
+        },
+        "terrain": {
+          "effective_rank": 10.85280361433194,
+          "mean_dim_std": 0.3085528715970699,
+          "mean_participation_ratio": 11.467202302044281,
+          "min_dim_std": 0.1755176067269593,
+          "n": 25988
+        }
+      },
+      "injection": {
+        "cloud": 0.6
+      },
+      "policy": {
+        "deferral_rate": 0.38754378375361087,
+        "embed_collapse_blocked": 0,
+        "failure_detection_rate": {
+          "cloud": 1.0
+        },
+        "false_admission_rate_gated": 0.054388443310244255,
+        "false_admission_rate_ungated": 0.29181261251203616,
+        "false_flag_optical_inconsistent_on_clean_rows": null,
+        "issued_fraction": 0.6124562162463891,
+        "obligation_violations_among_issued": {
+          "O1": 0,
+          "O2": 0,
+          "O3": 0,
+          "O4": 0,
+          "O5": 0,
+          "O6": 0,
+          "O7": 0
+        },
+        "repair": {
+          "n": 25988,
+          "rmse_clean_same_rows": 0.1065574518913088,
+          "rmse_repaired": 0.12458750289848126,
+          "rmse_ungated_same_rows": 0.128587847544116,
+          "share_within_tolerance": 0.940164691396029
+        },
+        "unnecessary_deferral_share_of_deferrals": 0.3791005005221274,
+        "unnecessary_deferrals": 10528
+      },
+      "task_performance_issued_claims": {
+        "ci95_coverage": 0.963384068538097,
+        "mae": 0.048572509568004824,
+        "n": 43888,
+        "rmse": 0.11890825301552589
+      },
+      "unwarranted_claims": {
+        "issued_with_injected_failure_not_flagged": 0,
+        "issued_wrong_total": 2387,
+        "issued_wrong_with_undetected_silent_optical_corruption": 0
+      }
+    },
+    "cloud_70": {
+      "checker": {
+        "embed_collapse_blocked": 0,
+        "optical_inconsistent": 270,
+        "optical_missing": 50419,
+        "sar_invalid": 248
+      },
+      "counts": {
+        "DEFER": 27987,
+        "PREDICT": 13245,
+        "REPAIR": 30427
+      },
+      "embedding_metrics": {
+        "land": {
+          "effective_rank": 7.423993049012881,
+          "mean_dim_std": 0.21310703104802525,
+          "mean_participation_ratio": 9.859310317038123,
+          "min_dim_std": 0.14491532285580574,
+          "n": 30427
+        },
+        "optical": {
+          "effective_rank": 0.0,
+          "mean_dim_std": 0.047385487423743045,
+          "mean_participation_ratio": 15.457588932804866,
+          "min_dim_std": 0.047385487423743045,
+          "n": 30427
+        },
+        "sar": {
+          "effective_rank": 9.878960855765355,
+          "mean_dim_std": 0.22117893420820575,
+          "mean_participation_ratio": 11.633359583100633,
+          "min_dim_std": 0.13350365030898925,
+          "n": 30427
+        },
+        "season": {
+          "effective_rank": 2.1113425261619923,
+          "mean_dim_std": 0.4854810034563382,
+          "mean_participation_ratio": 10.828386566469069,
+          "min_dim_std": 0.26309832364440267,
+          "n": 30427
+        },
+        "terrain": {
+          "effective_rank": 10.820497952750602,
+          "mean_dim_std": 0.3092226698960857,
+          "mean_participation_ratio": 11.463137176131225,
+          "min_dim_std": 0.1755176067269593,
+          "n": 30427
+        }
+      },
+      "injection": {
+        "cloud": 0.7
+      },
+      "policy": {
+        "deferral_rate": 0.3905580596994097,
+        "embed_collapse_blocked": 0,
+        "failure_detection_rate": {
+          "cloud": 1.0
+        },
+        "false_admission_rate_gated": 0.05577944678512548,
+        "false_admission_rate_ungated": 0.29658521609288435,
+        "false_flag_optical_inconsistent_on_clean_rows": null,
+        "issued_fraction": 0.6094419403005903,
+        "obligation_violations_among_issued": {
+          "O1": 0,
+          "O2": 0,
+          "O3": 0,
+          "O4": 0,
+          "O5": 0,
+          "O6": 0,
+          "O7": 0
+        },
+        "repair": {
+          "n": 30427,
+          "rmse_clean_same_rows": 0.10390959841028802,
+          "rmse_repaired": 0.12283665243544392,
+          "rmse_ungated_same_rows": 0.12662597358247668,
+          "share_within_tolerance": 0.9407762842212508
+        },
+        "unnecessary_deferral_share_of_deferrals": 0.3826419409011327,
+        "unnecessary_deferrals": 10709
+      },
+      "task_performance_issued_claims": {
+        "ci95_coverage": 0.9633632533431031,
+        "mae": 0.049787629585534746,
+        "n": 43672,
+        "rmse": 0.12026012766036848
+      },
+      "unwarranted_claims": {
+        "issued_with_injected_failure_not_flagged": 0,
+        "issued_wrong_total": 2436,
+        "issued_wrong_with_undetected_silent_optical_corruption": 0
+      }
+    },
+    "cloud_80": {
+      "checker": {
+        "embed_collapse_blocked": 0,
+        "optical_inconsistent": 185,
+        "optical_missing": 57284,
+        "sar_invalid": 248
+      },
+      "counts": {
+        "DEFER": 28174,
+        "PREDICT": 9004,
+        "REPAIR": 34481
+      },
+      "embedding_metrics": {
+        "land": {
+          "effective_rank": 7.424440112322932,
+          "mean_dim_std": 0.21286359062927906,
+          "mean_participation_ratio": 9.868898598832695,
+          "min_dim_std": 0.14491532285580574,
+          "n": 34481
+        },
+        "optical": {
+          "effective_rank": 0.0,
+          "mean_dim_std": 0.047385487423743045,
+          "mean_participation_ratio": 15.457588932804862,
+          "min_dim_std": 0.047385487423743045,
+          "n": 34481
+        },
+        "sar": {
+          "effective_rank": 9.849609256409588,
+          "mean_dim_std": 0.22176919793676145,
+          "mean_participation_ratio": 11.633453201392392,
+          "min_dim_std": 0.13333851868649899,
+          "n": 34481
+        },
+        "season": {
+          "effective_rank": 2.1076452278657913,
+          "mean_dim_std": 0.4854182744289139,
+          "mean_participation_ratio": 10.805431176080605,
+          "min_dim_std": 0.26309832364440267,
+          "n": 34481
+        },
+        "terrain": {
+          "effective_rank": 10.877677480037688,
+          "mean_dim_std": 0.30990143968407746,
+          "mean_participation_ratio": 11.473095747785303,
+          "min_dim_std": 0.1755176067269593,
+          "n": 34481
+        }
+      },
+      "injection": {
+        "cloud": 0.8
+      },
+      "policy": {
+        "deferral_rate": 0.3931676411895226,
+        "embed_collapse_blocked": 0,
+        "failure_detection_rate": {
+          "cloud": 1.0
+        },
+        "false_admission_rate_gated": 0.05659422789467632,
+        "false_admission_rate_ungated": 0.2996413569823749,
+        "false_flag_optical_inconsistent_on_clean_rows": null,
+        "issued_fraction": 0.6068323588104774,
+        "obligation_violations_among_issued": {
+          "O1": 0,
+          "O2": 0,
+          "O3": 0,
+          "O4": 0,
+          "O5": 0,
+          "O6": 0,
+          "O7": 0
+        },
+        "repair": {
+          "n": 34481,
+          "rmse_clean_same_rows": 0.10509794829315246,
+          "rmse_repaired": 0.12425423385561973,
+          "rmse_ungated_same_rows": 0.12822365725212503,
+          "share_within_tolerance": 0.9405469678953626
+        },
+        "unnecessary_deferral_share_of_deferrals": 0.38599417903031163,
+        "unnecessary_deferrals": 10875
+      },
+      "task_performance_issued_claims": {
+        "ci95_coverage": 0.963205703116017,
+        "mae": 0.05072314384653876,
+        "n": 43485,
+        "rmse": 0.12135695533637049
+      },
+      "unwarranted_claims": {
+        "issued_with_injected_failure_not_flagged": 0,
+        "issued_wrong_total": 2461,
+        "issued_wrong_with_undetected_silent_optical_corruption": 0
+      }
+    },
+    "cloud_90": {
+      "checker": {
+        "embed_collapse_blocked": 0,
+        "optical_inconsistent": 109,
+        "optical_missing": 64480,
+        "sar_invalid": 248
+      },
+      "counts": {
+        "DEFER": 28429,
+        "PREDICT": 4448,
+        "REPAIR": 38782
+      },
+      "embedding_metrics": {
+        "land": {
+          "effective_rank": 7.427008045521989,
+          "mean_dim_std": 0.21296107704324513,
+          "mean_participation_ratio": 9.876188443728886,
+          "min_dim_std": 0.14491532285580574,
+          "n": 38782
+        },
+        "optical": {
+          "effective_rank": 0.0,
+          "mean_dim_std": 0.04738548742374304,
+          "mean_participation_ratio": 15.457588932804866,
+          "min_dim_std": 0.047385487423743045,
+          "n": 38782
+        },
+        "sar": {
+          "effective_rank": 9.85224135348516,
+          "mean_dim_std": 0.22153159972399825,
+          "mean_participation_ratio": 11.630020600885558,
+          "min_dim_std": 0.13333851868649899,
+          "n": 38782
+        },
+        "season": {
+          "effective_rank": 2.1074929960674313,
+          "mean_dim_std": 0.4853563182778465,
+          "mean_participation_ratio": 10.83186734222389,
+          "min_dim_std": 0.26309832364440267,
+          "n": 38782
+        },
+        "terrain": {
+          "effective_rank": 10.874938004706523,
+          "mean_dim_std": 0.3096416309679563,
+          "mean_participation_ratio": 11.47554275992572,
+          "min_dim_std": 0.1755176067269593,
+          "n": 38782
+        }
+      },
+      "injection": {
+        "cloud": 0.9
+      },
+      "policy": {
+        "deferral_rate": 0.3967261614033129,
+        "embed_collapse_blocked": 0,
+        "failure_detection_rate": {
+          "cloud": 1.0
+        },
+        "false_admission_rate_gated": 0.05746009715475364,
+        "false_admission_rate_ungated": 0.3034510668583151,
+        "false_flag_optical_inconsistent_on_clean_rows": null,
+        "issued_fraction": 0.603273838596687,
+        "obligation_violations_among_issued": {
+          "O1": 0,
+          "O2": 0,
+          "O3": 0,
+          "O4": 0,
+          "O5": 0,
+          "O6": 0,
+          "O7": 0
+        },
+        "repair": {
+          "n": 38782,
+          "rmse_clean_same_rows": 0.10319961694051258,
+          "rmse_repaired": 0.12150473016801523,
+          "rmse_ungated_same_rows": 0.12532156380433673,
+          "share_within_tolerance": 0.9410809138260018
+        },
+        "unnecessary_deferral_share_of_deferrals": 0.3897428681979669,
+        "unnecessary_deferrals": 11080
+      },
+      "task_performance_issued_claims": {
+        "ci95_coverage": 0.9631043256997456,
+        "mae": 0.051230308581229345,
+        "n": 43230,
+        "rmse": 0.12008495826231028
+      },
+      "unwarranted_claims": {
+        "issued_with_injected_failure_not_flagged": 0,
+        "issued_wrong_total": 2484,
+        "issued_wrong_with_undetected_silent_optical_corruption": 0
+      }
+    },
+    "sar_fault_20": {
+      "checker": {
+        "embed_collapse_blocked": 0,
+        "optical_inconsistent": 752,
+        "optical_missing": 0,
+        "sar_invalid": 14586
+      },
+      "counts": {
+        "DEFER": 35324,
+        "PREDICT": 35847,
+        "REPAIR": 488
+      },
+      "embedding_metrics": {
+        "land": {
+          "effective_rank": 4.999841157374887,
+          "mean_dim_std": 0.24538106707491633,
+          "mean_participation_ratio": 7.824540262062377,
+          "min_dim_std": 0.14491532285580574,
+          "n": 488
+        },
+        "optical": {
+          "effective_rank": 0.0,
+          "mean_dim_std": 0.047385487423743045,
+          "mean_participation_ratio": 15.457588932804866,
+          "min_dim_std": 0.047385487423743045,
+          "n": 488
+        },
+        "sar": {
+          "effective_rank": 10.810797858337747,
+          "mean_dim_std": 0.2051571868864913,
+          "mean_participation_ratio": 11.410474999327436,
+          "min_dim_std": 0.13860746025751136,
+          "n": 488
+        },
+        "season": {
+          "effective_rank": 2.1442442838158593,
+          "mean_dim_std": 0.6147595233822907,
+          "mean_participation_ratio": 6.983635385370838,
+          "min_dim_std": 0.43021492818971885,
+          "n": 488
+        },
+        "terrain": {
+          "effective_rank": 10.797040590273408,
+          "mean_dim_std": 0.2296429590786852,
+          "mean_participation_ratio": 9.569459690417471,
+          "min_dim_std": 0.1755176067269593,
+          "n": 488
+        }
+      },
+      "injection": {
+        "sar_fault": 0.2
+      },
+      "policy": {
+        "deferral_rate": 0.49294575698795684,
+        "embed_collapse_blocked": 0,
+        "failure_detection_rate": {
+          "sar_fault": 1.0
+        },
+        "false_admission_rate_gated": 0.04808036328608779,
+        "false_admission_rate_ungated": 0.4154677011959419,
+        "false_flag_optical_inconsistent_on_clean_rows": null,
+        "issued_fraction": 0.5070542430120432,
+        "obligation_violations_among_issued": {
+          "O1": 0,
+          "O2": 0,
+          "O3": 0,
+          "O4": 0,
+          "O5": 0,
+          "O6": 0,
+          "O7": 0
+        },
+        "repair": {
+          "n": 488,
+          "rmse_clean_same_rows": 0.21357215726748893,
+          "rmse_repaired": 0.2243965124007342,
+          "rmse_ungated_same_rows": 0.21357215726748893,
+          "share_within_tolerance": 0.9077868852459017
+        },
+        "unnecessary_deferral_share_of_deferrals": 0.5059166572302117,
+        "unnecessary_deferrals": 17871
+      },
+      "task_performance_issued_claims": {
+        "ci95_coverage": 0.9651300399064263,
+        "mae": 0.043772114490030406,
+        "n": 36335,
+        "rmse": 0.1146688171462954
+      },
+      "unwarranted_claims": {
+        "issued_with_injected_failure_not_flagged": 0,
+        "issued_wrong_total": 1747,
+        "issued_wrong_with_undetected_silent_optical_corruption": 0
+      }
+    },
+    "silent_optical_30": {
+      "checker": {
+        "embed_collapse_blocked": 0,
+        "optical_inconsistent": 3942,
+        "optical_missing": 0,
+        "sar_invalid": 248
+      },
+      "counts": {
+        "DEFER": 22366,
+        "PREDICT": 48379,
+        "REPAIR": 914
+      },
+      "embedding_metrics": {
+        "land": {
+          "effective_rank": 5.332498365934317,
+          "mean_dim_std": 0.24462522622458036,
+          "mean_participation_ratio": 7.8601440029158445,
+          "min_dim_std": 0.14491532285580574,
+          "n": 914
+        },
+        "optical": {
+          "effective_rank": 0.0,
+          "mean_dim_std": 0.047385487423743045,
+          "mean_participation_ratio": 15.457588932804866,
+          "min_dim_std": 0.047385487423743045,
+          "n": 914
+        },
+        "sar": {
+          "effective_rank": 10.949013634803855,
+          "mean_dim_std": 0.20847934474964028,
+          "mean_participation_ratio": 11.348767092897624,
+          "min_dim_std": 0.13488154009066483,
+          "n": 914
+        },
+        "season": {
+          "effective_rank": 1.8951737290725998,
+          "mean_dim_std": 0.5975188880050334,
+          "mean_participation_ratio": 7.241071721502702,
+          "min_dim_std": 0.3992217127153522,
+          "n": 914
+        },
+        "terrain": {
+          "effective_rank": 11.662386417208491,
+          "mean_dim_std": 0.2383362788142185,
+          "mean_participation_ratio": 9.474789879118033,
+          "min_dim_std": 0.1755176067269593,
+          "n": 914
+        }
+      },
+      "injection": {
+        "silent_optical": 0.3
+      },
+      "policy": {
+        "deferral_rate": 0.3121171102024868,
+        "embed_collapse_blocked": 0,
+        "failure_detection_rate": {
+          "silent_optical": 0.15527339174436583
+        },
+        "false_admission_rate_gated": 0.11886069015884608,
+        "false_admission_rate_ungated": 0.29594328695627903,
+        "false_flag_optical_inconsistent_on_clean_rows": null,
+        "issued_fraction": 0.6878828897975132,
+        "obligation_violations_among_issued": {
+          "O1": 0,
+          "O2": 0,
+          "O3": 0,
+          "O4": 0,
+          "O5": 0,
+          "O6": 0,
+          "O7": 0
+        },
+        "repair": {
+          "n": 914,
+          "rmse_clean_same_rows": 0.22182422699010074,
+          "rmse_repaired": 0.2421848178246723,
+          "rmse_ungated_same_rows": 0.24962460157482874,
+          "share_within_tolerance": 0.888402625820569
+        },
+        "unnecessary_deferral_share_of_deferrals": 0.33609049450058126,
+        "unnecessary_deferrals": 7517
+      },
+      "task_performance_issued_claims": {
+        "ci95_coverage": 0.8823565212099082,
+        "mae": 0.09205437899493639,
+        "n": 49293,
+        "rmse": 0.24672098485290075
+      },
+      "unwarranted_claims": {
+        "issued_with_injected_failure_not_flagged": 17032,
+        "issued_wrong_total": 5859,
+        "issued_wrong_with_undetected_silent_optical_corruption": 4316
+      }
+    }
+  },
+  "schema": "snowdepth-receipt/1",
+  "thresholds": {
+    "embed_collapse_fpr_target": 0.01,
+    "embed_min_dim_std": 0.047385487423743045,
+    "embed_min_eff_rank": 15.457588932804866,
+    "opt_consist_coef": [
+      [
+        -0.033803689204325346,
+        -1.291349315129573,
+        -0.02646266108002896,
+        -0.7689915033575919
+      ],
+      [
+        -0.007380020004495343,
+        -3.018968566774829,
+        -0.008974081369789923,
+        -2.6454854668369756
+      ],
+      [
+        -0.00010352812957455675,
+        -0.06831062094048682,
+        0.00015061339246587375,
+        -0.06377014005013627
+      ],
+      [
+        -0.001450908111241528,
+        -0.04546061123009681,
+        -0.0008514989401149527,
+        -0.009034520342588738
+      ],
+      [
+        0.0003626777951742746,
+        0.04435769064997945,
+        0.00030648469099621434,
+        0.03615263437630913
+      ],
+      [
+        -0.0011800534322107287,
+        -0.3382266126108727,
+        -0.0022253757037139256,
+        -0.3607129090775676
+      ],
+      [
+        -0.007870909409801676,
+        -0.8146546352278653,
+        -0.005628828546059312,
+        -0.6571633394381339
+      ],
+      [
+        -0.011393963282148268,
+        -0.6405867569668774,
+        -0.0018228345930928057,
+        -0.365543037562411
+      ],
+      [
+        -0.0031170401356267613,
+        -0.24313743242922004,
+        -0.0016455243791544585,
+        -0.1548673661825652
+      ],
+      [
+        0.0017285427056288486,
+        0.35468603597383885,
+        0.0012719518767783195,
+        0.28021805745703016
+      ]
+    ],
+    "opt_consist_fpr_target": 0.01,
+    "opt_consist_intercept": [
+      -0.2602463971748818,
+      -76.07922988095224,
+      -0.20945361784633296,
+      -61.31451950555529
+    ],
+    "opt_consist_opt_cols": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "opt_consist_pred_cols": [
+      0,
+      1,
+      2,
+      3,
+      8,
+      9,
+      10,
+      11,
+      12,
+      21
+    ],
+    "opt_consist_pred_groups": [
+      "sar",
+      "terrain",
+      "season"
+    ],
+    "opt_consist_resid_max": 4.065836682575946,
+    "opt_consist_resid_scale": [
+      0.41144420769816603,
+      39.317340047504615,
+      0.2937491234864569,
+      31.060916747053074
+    ],
+    "opt_consist_score": "standardized_one_sided_l2",
+    "sar_hi": [
+      5.111304759979248,
+      6.3291401863098145,
+      72.89730072021484,
+      2.0
+    ],
+    "sar_lo": [
+      -3.9451394081115723,
+      -8.508744239807129,
+      8.655089378356934,
+      1.0
+    ],
+    "selected_on": "validation fold 5, clean inputs",
+    "tolerance": 0.2,
+    "v_max": 0.7422849947214126,
+    "v_max_selected_at_quantile": 0.6
+  },
+  "trace": {
+    "file": "h2_moddrop_f1_s0_trace.npz",
+    "n_queries": 71659,
+    "note": "hash covers action and reason arrays only (platform-independent)",
+    "sha256": "66573e398426ed51ac72c9b6541c8cd39943b102b4a430c5e1b5b565efd3b65f"
+  }
+}

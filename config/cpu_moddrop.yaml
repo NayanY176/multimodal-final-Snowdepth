@@ -1,0 +1,50 @@
+# Full CPU evaluation on the Alps in-situ dataset (Dunmire et al., Zenodo 13342108): put training_data.p in data/raw/.
+# 930 sites, 2015-2021; `fold` column = 5 spatial folds by site. Test on whole held-out folds.
+name: cpu
+seed: 0
+seeds: [0, 1, 2]
+threads: 4
+data:
+  source: alps
+  path: data/raw/training_data.p
+  test_folds: [5]
+  val_folds: [4]          # thresholds (v_max) are tuned here, never on the test fold
+  max_train_samples: 150000
+model:
+  hidden: 32
+train:
+  epochs: 10
+  batch_size: 1024
+  lr: 0.001
+  weight_decay: 0.0001
+  optical_drop_prob: 0.5
+  group_drop_prob: 0.3     # moddrop_all: each group dropped independently
+eval:
+  methods: [concat, moddrop, smil, no_optical]
+  cloud_levels: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+out_dir: experiments
+smil:
+  missing_frac: 0.5      # share of training rows treated as modality-incomplete (D_m)
+  n_priors: 8            # K-means modality priors (our choice; not specified in the paper)
+  inner_lr: 0.01
+  kl_weight: 0.001
+system:
+  model: moddrop
+  tolerance: 0.2          # |error| above this makes an issued claim a false admission
+  receipt: experiments/receipt_moddrop.json
+  trace: experiments/trace_moddrop.npz
+  scenarios:
+    - {name: clean}
+    - {name: cloud_10, cloud: 0.1}
+    - {name: cloud_20, cloud: 0.2}
+    - {name: cloud_30, cloud: 0.3}
+    - {name: cloud_40, cloud: 0.4}
+    - {name: cloud_50, cloud: 0.5}
+    - {name: cloud_60, cloud: 0.6}
+    - {name: cloud_70, cloud: 0.7}
+    - {name: cloud_80, cloud: 0.8}
+    - {name: cloud_90, cloud: 0.9}
+    - {name: cloud_100, cloud: 1.0}
+    - {name: sar_fault_20, sar_fault: 0.2}
+    - {name: cloud_50_sar_fault_20, cloud: 0.5, sar_fault: 0.2}
+    - {name: silent_optical_30, silent_optical: 0.3}

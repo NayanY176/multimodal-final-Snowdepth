@@ -1,0 +1,57 @@
+# Five-fold × 5-seed H1/H2 evidence (Alps). Thresholds refit per rotation on val only.
+# Fold rule: val = ((test - 2) mod 5) + 1. Never fit/tune on the test fold.
+# Runtime projection (4 threads): ~45–75 min, << 4 h budget; 5×5 retained (no silent cut).
+name: h1h2
+seed: 0
+seeds: [0, 1, 2, 3, 4]
+threads: 4
+reuse_checkpoints: false
+data:
+  source: alps
+  path: data/raw/training_data.p
+  max_train_samples: 150000
+model:
+  hidden: 32
+train:
+  epochs: 10
+  batch_size: 1024
+  lr: 0.001
+  weight_decay: 0.0001
+  optical_drop_prob: 0.5
+  group_drop_prob: 0.3
+eval:
+  methods: [concat, moddrop, smil, gradblend, no_optical]
+  cloud_levels: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+out_dir: experiments
+smil:
+  missing_frac: 0.5
+  n_priors: 8
+  inner_lr: 0.01
+  kl_weight: 0.001
+smil_tune:
+  # Small grid on val fold 4 only (test fold 5 held out); then freeze.
+  grid:
+    kl_weight: [0.0001, 0.001, 0.01]
+    n_priors: [4, 8]
+    missing_frac: [0.5]
+system:
+  # repair model chosen after val-only SMIL-vs-concat check (see h1h2_smil_tune.json)
+  tolerance: 0.2
+  optical_consistency_fpr: 0.01
+  embed_collapse_fpr: 0.01
+  receipt: experiments/receipt.json
+  trace: experiments/trace.npz
+  scenarios:
+    - {name: clean}
+    - {name: cloud_10, cloud: 0.1}
+    - {name: cloud_20, cloud: 0.2}
+    - {name: cloud_30, cloud: 0.3}
+    - {name: cloud_40, cloud: 0.4}
+    - {name: cloud_50, cloud: 0.5}
+    - {name: cloud_60, cloud: 0.6}
+    - {name: cloud_70, cloud: 0.7}
+    - {name: cloud_80, cloud: 0.8}
+    - {name: cloud_90, cloud: 0.9}
+    - {name: cloud_100, cloud: 1.0}
+    - {name: sar_fault_20, sar_fault: 0.2}
+    - {name: silent_optical_30, silent_optical: 0.3}
